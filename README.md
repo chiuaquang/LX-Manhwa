@@ -371,7 +371,7 @@ tôi cũng nhớ lắm chắc bằng này người đã ủng hộ tôi trên Di
 
 | Tên | GitHub / Alias |
 |---|---|
-| Dex Bill | Chìu Quảng |
+| Dex Bill | Quang |
 | Kaizen | Phan Toàn |
 ---
 
