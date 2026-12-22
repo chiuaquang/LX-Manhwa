@@ -1,0 +1,23 @@
+/Truyen
+├── app.py                 (File chạy chính)
+├── templates/             (Chứa giao diện HTML)
+│   ├── index.html         (Trang chủ)
+│   ├── detail.html        (Trang thông tin truyện). Chỉnh sửa lại Danh sách chương đúng 01 02
+lưu ý nếu có 0.1 vậy số nó sẽ lớn hơn 01 vậy nó sẽ ở trên đầu 
+vì t tìm hiểu kĩ rồi truyện tranh ít có kiểu 01 hay 010
+t không biết rõ được 
+│   ├── chapters.html      (Danh sách chương)
+│   ├── viewer.html        (Trình đọc truyện)
+│   ├── login.html         (Đăng nhập)
+│   ├── followed.html      (Truyện đang theo dõi)
+│   └── request.html       (Yêu cầu truyện)
+└── static/                (Dữ liệu tĩnh & Tài nguyên)
+    ├── css/               (Nên tách file CSS riêng nếu có)
+    ├── js/                (Nên tách file Javascript riêng)
+    └── comics/            (Kho lưu trữ truyện)
+        └── Ten_Truyen_1/
+            ├── cover.jpg  (Ảnh đại diện)
+            ├── info.txt   (Mô tả/Thông tin)
+            ├── Chapter_01/
+            ├── Chapter_02/
+            └── Chapter 1.zip

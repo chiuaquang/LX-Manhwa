@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Quản Lý Cache — LX MANHWA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root{--bg:#09080E;--surface:#110F1C;--card:#151225;--border:rgba(220,30,60,0.12);--accent:#FF1744;--accent2:#FF5252;--gold:#FFB800;--lavender:#C4B5FD;--cyan:#22D3EE;--green:#10B981;--orange:#F59E0B;--text:#F0ECFF;--text-dim:#7A7590;--text-muted:#3C3850;--radius:14px;--radius-sm:9px}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 40% at 90% 5%,rgba(255,23,68,0.07) 0%,transparent 60%),radial-gradient(ellipse 40% 45% at 5% 90%,rgba(196,181,253,0.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+        .header{background:rgba(9,8,14,0.93);backdrop-filter:blur(24px);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(220,30,60,0.12)}
+        .header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent 0%,var(--accent) 25%,var(--gold) 50%,var(--accent) 75%,transparent 100%);background-size:200% 100%;animation:hdr-sweep 5s linear infinite}
+        @keyframes hdr-sweep{0%{background-position:-100% 0}100%{background-position:200% 0}}
+        .header-main{padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between}
+        .logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+        .logo-badge{width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,23,68,0.5);box-shadow:0 0 22px rgba(255,23,68,0.45)}
+        .logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+        .logo-text-wrap{display:flex;flex-direction:column;line-height:1}
+        .logo-line1{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:4px;color:var(--text)}
+        .logo-line1 span{color:var(--accent)}
+        .logo-line2{font-size:0.5rem;letter-spacing:3px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-top:1px}
+        .hbtn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);cursor:pointer;transition:all 0.22s;border:none;background:none}
+        .hbtn-menu{background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.2)!important;color:var(--accent)!important}
+
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);display:none;z-index:2500}
+        .sidebar{position:fixed;top:0;right:-310px;width:288px;height:100%;background:rgba(12,10,22,0.99);z-index:4000;transition:right 0.38s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(255,23,68,0.12);display:flex;flex-direction:column;box-shadow:-20px 0 80px rgba(0,0,0,0.85);backdrop-filter:blur(20px)}
+        .sidebar.active{right:0}
+        .sidebar-header{padding:30px 20px 24px;text-align:center;border-bottom:1px solid rgba(255,23,68,0.1);background:linear-gradient(180deg,rgba(255,23,68,0.06) 0%,transparent 100%)}
+        .sidebar-logo-wrap{position:relative;width:72px;height:72px;margin:0 auto 14px}
+        .sidebar-logo-wrap::before{content:'';position:absolute;inset:-3px;border-radius:22px;background:conic-gradient(from 0deg,var(--accent),var(--gold),var(--lavender),var(--accent));animation:spin-ring 5s linear infinite;opacity:0.75}
+        @keyframes spin-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .sidebar-logo-wrap img{width:72px;height:72px;border-radius:20px;position:relative;z-index:1;object-fit:cover}
+        .sidebar-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:4px;color:var(--text)}
+        .sidebar-title span{color:var(--accent)}
+        .sidebar-sub{font-size:0.68rem;color:var(--text-muted);margin-top:4px;letter-spacing:2.5px}
+        .side-nav{padding:12px 10px;flex:1;overflow-y:auto}
+        .side-link{display:flex;align-items:center;gap:13px;padding:12px 14px;color:var(--text-dim);text-decoration:none;border-radius:12px;margin-bottom:3px;transition:all 0.2s;font-size:0.9rem;font-weight:500}
+        .side-link:hover{background:rgba(255,23,68,0.07);color:var(--text)}
+        .side-link.active-link{background:rgba(255,23,68,0.1);color:var(--accent)}
+        .s-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.88rem;flex-shrink:0}
+        .ic-blue{background:rgba(34,211,238,0.12);color:var(--cyan);border:1px solid rgba(34,211,238,0.2)}
+        .ic-pink{background:rgba(255,82,82,0.14);color:var(--accent2);border:1px solid rgba(255,82,82,0.22)}
+        .ic-purple{background:rgba(196,181,253,0.12);color:var(--lavender);border:1px solid rgba(196,181,253,0.2)}
+        .ic-green{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+        .ic-orange{background:rgba(255,184,0,0.12);color:var(--gold);border:1px solid rgba(255,184,0,0.2)}
+        .ic-teal{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.18)}
+        .ic-red{background:rgba(255,23,68,0.12);color:var(--accent);border:1px solid rgba(255,23,68,0.2)}
+        .sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,23,68,0.08);text-align:center;font-size:0.74rem;color:var(--text-muted)}
+
+        /* PAGE */
+        .page-wrap{position:relative;z-index:1;padding:20px 14px 80px;max-width:480px;margin:0 auto}
+        .page-heading{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+        .page-heading-icon{width:50px;height:50px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,var(--cyan),#0E9AC8);display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:#fff;box-shadow:0 6px 22px rgba(34,211,238,0.3)}
+        .page-heading-text h1{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:2px;margin-bottom:3px}
+        .page-heading-text p{font-size:0.78rem;color:var(--text-muted);font-weight:500}
+
+        /* STATS */
+        .stats-card{background:var(--card);border:1px solid rgba(255,23,68,0.1);border-radius:var(--radius);padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+        .stats-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,23,68,0.2),transparent)}
+        .stats-label{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:13px}
+        .stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+        .stat-item{background:var(--surface);border:1px solid rgba(255,23,68,0.08);border-radius:var(--radius-sm);padding:13px 8px;text-align:center}
+        .stat-item i{font-size:1.2rem;margin-bottom:6px;display:block}
+        .stat-val{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800}
+        .stat-name{font-size:0.67rem;color:var(--text-muted);margin-top:2px}
+
+        /* DROP ZONE */
+        .drop-zone{background:var(--card);border:2px dashed rgba(255,23,68,0.22);border-radius:var(--radius);padding:30px 16px;text-align:center;cursor:pointer;transition:all 0.25s;margin-bottom:14px}
+        .drop-zone:hover,.drop-zone.dragover{border-color:var(--accent);background:rgba(255,23,68,0.05);box-shadow:0 0 24px rgba(255,23,68,0.1)}
+        .drop-icon{width:58px;height:58px;border-radius:16px;margin:0 auto 12px;background:linear-gradient(135deg,rgba(255,23,68,0.15),rgba(196,181,253,0.1));display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:var(--accent)}
+        .drop-title{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;letter-spacing:1.5px;color:var(--text);margin-bottom:5px}
+        .drop-sub{font-size:0.78rem;color:var(--text-muted)}
+
+        /* STATUS BAR */
+        .status-bar{background:var(--surface);border:1px solid rgba(255,23,68,0.1);border-radius:var(--radius-sm);padding:11px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:0.82rem;color:var(--text-dim)}
+        .status-bar i{font-size:0.9rem;flex-shrink:0}
+
+        /* BUTTONS */
+        .btn-group{display:flex;flex-direction:column;gap:9px}
+        .btn{width:100%;padding:14px;border-radius:var(--radius-sm);font-weight:800;font-size:0.9rem;cursor:pointer;font-family:'Outfit',sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:0.5px;transition:all 0.22s;border:none}
+        .btn-export{background:linear-gradient(135deg,var(--green),#059669);color:#fff;box-shadow:0 4px 18px rgba(16,185,129,0.35)}
+        .btn-export:hover{box-shadow:0 6px 26px rgba(16,185,129,0.5);transform:translateY(-1px)}
+        .btn-clear{background:transparent;border:1.5px solid rgba(255,23,68,0.35)!important;color:var(--accent)}
+        .btn-clear:hover{background:var(--accent);color:#fff;box-shadow:0 4px 18px rgba(255,23,68,0.4)}
+        .btn-back{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)!important;color:var(--text-dim);font-size:0.82rem}
+        .btn-back:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+
+        ::-webkit-scrollbar{width:4px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--gold));border-radius:4px}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-main">
+        <a href="/" class="logo-wrap">
+            <div class="logo-badge"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg" alt="REM"></div>
+            <div class="logo-text-wrap">
+                <div class="logo-line1">LX<span>MANHWA</span></div>
+                <div class="logo-line2">Đọc truyện miễn phí</div>
+            </div>
+        </a>
+        <button class="hbtn hbtn-menu" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo-wrap"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg"></div>
+        <div class="sidebar-title">LX <span>MANHWA</span></div>
+        <div class="sidebar-sub">✦ ĐỌC MIỄN PHÍ ✦</div>
+    </div>
+    <div class="side-nav">
+        <a href="/" class="side-link"><div class="s-icon ic-blue"><i class="fa-solid fa-house"></i></div>Trang chủ</a>
+        <a href="/theodoi" class="side-link"><div class="s-icon ic-pink"><i class="fa-solid fa-bookmark"></i></div>Đang theo dõi</a>
+        <a href="/thongbao" class="side-link"><div class="s-icon ic-orange"><i class="fa-solid fa-bell"></i></div>Thông báo</a>
+        <a href="/lichsu" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-clock-rotate-left"></i></div>Lịch sử đọc</a>
+        <a href="/theloai" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-tags"></i></div>Thể loại</a>
+        <a href="/request" class="side-link"><div class="s-icon ic-purple"><i class="fa-solid fa-paper-plane"></i></div>Yêu cầu truyện</a>
+        <a href="/cache" class="side-link active-link"><div class="s-icon ic-green"><i class="fa-solid fa-database"></i></div>Quản lý Cache</a>
+        <a href="/contact" class="side-link"><div class="s-icon ic-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>Báo lỗi</a>
+        <a href="/soucode" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-code"></i></div>Project Structure</a>
+    </div>
+    <div class="sidebar-footer">Made with 💙 by LX 098 🌸</div>
+</div>
+
+<div class="page-wrap">
+    <div class="page-heading">
+        <div class="page-heading-icon"><i class="fa-solid fa-database"></i></div>
+        <div class="page-heading-text"><h1>QUẢN LÝ CACHE</h1><p>Sao lưu, khôi phục & xóa lịch sử đọc</p></div>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-label">Thống kê bộ nhớ</div>
+        <div class="stats-grid">
+            <div class="stat-item"><i class="fa-solid fa-book-open" style="color:var(--accent)"></i><div class="stat-val" id="stat-comics">—</div><div class="stat-name">Truyện</div></div>
+            <div class="stat-item"><i class="fa-solid fa-layer-group" style="color:var(--cyan)"></i><div class="stat-val" id="stat-chaps">—</div><div class="stat-name">Chương đọc</div></div>
+            <div class="stat-item"><i class="fa-solid fa-database" style="color:var(--green)"></i><div class="stat-val" id="stat-size">—</div><div class="stat-name">Dung lượng</div></div>
+        </div>
+    </div>
+
+    <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+        <div class="drop-icon"><i class="fa-solid fa-file-import"></i></div>
+        <div class="drop-title">NHẬP CACHE.TXT</div>
+        <div class="drop-sub">Nhấn để chọn file hoặc kéo thả vào đây</div>
+    </div>
+    <input type="file" id="fileInput" accept=".txt" style="display:none">
+
+    <div class="status-bar" id="statusBar">
+        <i class="fa-solid fa-circle-check" style="color:var(--green)"></i>
+        <span id="statusText">Sẵn sàng xử lý...</span>
+    </div>
+
+    <div class="btn-group">
+        <button onclick="exportCache()" class="btn btn-export"><i class="fa-solid fa-cloud-arrow-down"></i> SAO LƯU DỮ LIỆU</button>
+        <button onclick="clearCache()" class="btn btn-clear"><i class="fa-solid fa-trash-can"></i> XÓA TOÀN BỘ CACHE</button>
+        <button onclick="location.href='/'" class="btn btn-back"><i class="fa-solid fa-arrow-left"></i> VỀ TRANG CHỦ</button>
+    </div>
+</div>
+
+<script>
+    function toggleMenu(){const sb=document.getElementById('sidebar');const ov=document.getElementById('overlay');sb.classList.toggle('active');ov.style.display=sb.classList.contains('active')?'block':'none'}
+    function setStatus(icon,color,msg){document.querySelector('#statusBar i').className='fa-solid '+icon;document.querySelector('#statusBar i').style.color=color;document.getElementById('statusText').textContent=msg}
+    function loadStats(){let c=0,ch=0,tc=0;for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const v=localStorage.getItem(k);tc+=k.length+v.length;if(k.startsWith('read_history_')){c++;try{ch+=JSON.parse(v).length}catch(e){}}}document.getElementById('stat-comics').textContent=c;document.getElementById('stat-chaps').textContent=ch;document.getElementById('stat-size').textContent=(tc*2/1024).toFixed(1)+' KB'}
+    const fileInput=document.getElementById('fileInput');
+    fileInput.addEventListener('change',function(e){const file=e.target.files[0];if(!file)return;setStatus('spinner','var(--cyan)','Đang nạp dữ liệu...');const reader=new FileReader();reader.onload=function(e){try{const data=JSON.parse(e.target.result);localStorage.clear();Object.keys(data).forEach(k=>localStorage.setItem(k,data[k]));setStatus('circle-check','var(--green)','Thành công! Đang tải lại...');setTimeout(()=>location.reload(),1200)}catch(err){setStatus('circle-xmark','var(--accent)','Lỗi: File không hợp lệ!')}};reader.readAsText(file)});
+    const dropZone=document.getElementById('dropZone');
+    dropZone.addEventListener('dragover',e=>{e.preventDefault();dropZone.classList.add('dragover')});
+    dropZone.addEventListener('dragleave',()=>dropZone.classList.remove('dragover'));
+    dropZone.addEventListener('drop',e=>{e.preventDefault();dropZone.classList.remove('dragover');const file=e.dataTransfer.files[0];if(file){fileInput.files=e.dataTransfer.files;fileInput.dispatchEvent(new Event('change'))}});
+    function exportCache(){if(localStorage.length===0){setStatus('circle-info','var(--orange)','Không có dữ liệu để sao lưu!');return}const data=JSON.stringify(localStorage,null,2);const blob=new Blob([data],{type:"text/plain"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=`dex-cache-${new Date().toLocaleDateString('vi-VN').replace(/\//g,'-')}.txt`;a.click();setStatus('cloud-arrow-down','var(--green)','Đã xuất file thành công!')}
+    function clearCache(){if(confirm('CẢNH BÁO: Toàn bộ lịch sử đọc và cài đặt sẽ bị xóa sạch. Bạn có chắc chắn không?')){localStorage.clear();setStatus('trash-can','var(--accent)','Đã xóa toàn bộ dữ liệu!');setTimeout(()=>{loadStats()},500)}}
+    document.addEventListener('DOMContentLoaded',loadStats);
+</script>
+<!-- ══════════════════════════════════════════
+     KIỂM TRA CHẾ ĐỘ BẢO TRÌ
+     Tự động chuyển sang /baotri nếu admin BẬT bảo trì
+══════════════════════════════════════════ -->
+<script>
+(function(){
+    function _kiemTraBaoTri(){
+        fetch('/api/maintenance', {cache: 'no-store'})
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+                if (d && d.enabled) {
+                    window.location.href = '/baotri';
+                }
+            })
+            .catch(function(){});
+    }
+    _kiemTraBaoTri();
+    setInterval(_kiemTraBaoTri, 30000); // kiểm tra lại mỗi 30 giây
+})();
+</script>
+
+</body>
+</html>

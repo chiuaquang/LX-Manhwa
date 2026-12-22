@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Quản Trị Tài Khoản — LX MANHWA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{--bg:#09080E;--surface:#110F1C;--card:#151225;--accent:#FF1744;--gold:#FFB800;--lavender:#C4B5FD;--cyan:#22D3EE;--green:#10B981;--text:#F0ECFF;--text-dim:#7A7590;--text-muted:#3C3850;--radius:14px;--radius-sm:9px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 40% at 90% 5%,rgba(255,23,68,.07) 0%,transparent 60%),radial-gradient(ellipse 40% 45% at 5% 90%,rgba(196,181,253,.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+.header{background:rgba(9,8,14,.93);backdrop-filter:blur(24px);position:sticky;top:0;z-index:100;border-bottom:1px solid rgba(255,23,68,.12);padding:0 16px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent,var(--accent),var(--gold),var(--accent),transparent);background-size:200% 100%;animation:sweep 5s linear infinite}
+@keyframes sweep{0%{background-position:-100% 0}100%{background-position:200% 0}}
+.hdr-title{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:2px}
+.hdr-title span{color:var(--accent)}
+.back-btn{width:38px;height:38px;border-radius:10px;background:rgba(255,23,68,.08);border:1px solid rgba(255,23,68,.18);color:var(--accent);display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.9rem;transition:all .2s}
+.back-btn:hover{background:rgba(255,23,68,.18)}
+
+.page{position:relative;z-index:1;padding:18px 14px 80px;max-width:500px;margin:0 auto}
+
+/* SEARCH */
+.search-box{background:var(--card);border:1px solid rgba(255,23,68,.12);border-radius:var(--radius);padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.search-box i{color:var(--text-muted);font-size:.85rem;flex-shrink:0}
+.search-box input{background:none;border:none;outline:none;color:var(--text);font-family:'Outfit',sans-serif;font-size:.9rem;flex:1}
+.search-box input::placeholder{color:var(--text-muted)}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px}
+.stat-card{background:var(--card);border:1px solid rgba(255,23,68,.1);border-radius:var(--radius-sm);padding:12px;text-align:center}
+.stat-num{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;margin-bottom:3px}
+.stat-num.gold{color:var(--gold)}
+.stat-num.green{color:var(--green)}
+.stat-num.accent{color:var(--accent)}
+.stat-label{font-size:.65rem;color:var(--text-muted);letter-spacing:1px;text-transform:uppercase}
+
+/* USER LIST */
+.user-card{background:var(--card);border:1px solid rgba(255,23,68,.1);border-radius:var(--radius);padding:14px;margin-bottom:10px;position:relative;overflow:hidden;transition:border-color .2s}
+.user-card.is-vip{border-color:rgba(255,184,0,.25)}
+.user-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,23,68,.15),transparent)}
+.user-card.is-vip::before{background:linear-gradient(90deg,transparent,rgba(255,184,0,.3),transparent)}
+
+.user-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.user-avatar{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,rgba(255,23,68,.15),rgba(196,181,253,.1));border:1px solid rgba(255,23,68,.2);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;color:var(--accent);flex-shrink:0;text-transform:uppercase}
+.user-card.is-vip .user-avatar{border-color:rgba(255,184,0,.4);color:var(--gold);background:linear-gradient(135deg,rgba(255,184,0,.1),rgba(196,181,253,.08))}
+.user-info{flex:1;min-width:0}
+.user-name{font-weight:700;font-size:.92rem;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-meta{font-size:.72rem;color:var(--text-muted)}
+.user-badges{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.badge{font-size:.62rem;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:.5px;white-space:nowrap}
+.badge-dt{background:rgba(122,117,144,.12);border:1px solid rgba(122,117,144,.2);color:var(--text-dim)}
+.badge-vip{background:rgba(255,184,0,.12);border:1px solid rgba(255,184,0,.3);color:var(--gold)}
+.vip-exp{font-size:.72rem;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:5px}
+.vip-exp i{font-size:.65rem}
+
+.user-actions{display:flex;gap:6px;flex-wrap:wrap}
+.btn-vip{background:linear-gradient(135deg,rgba(255,184,0,.12),rgba(255,184,0,.06));border:1px solid rgba(255,184,0,.3);color:var(--gold);padding:6px 12px;border-radius:8px;font-size:.75rem;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px}
+.btn-vip:hover{background:rgba(255,184,0,.2);border-color:rgba(255,184,0,.5)}
+.btn-remove{background:rgba(255,23,68,.06);border:1px solid rgba(255,23,68,.18);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:.75rem;font-weight:600;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:5px}
+.btn-remove:hover{background:rgba(255,23,68,.18)}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);backdrop-filter:blur(8px);z-index:9998;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-box{background:linear-gradient(135deg,#1c1a32,#0f0d1e);border:1px solid rgba(255,184,0,.25);border-radius:18px;padding:24px 20px 20px;max-width:320px;width:calc(100% - 32px);position:relative;box-shadow:0 24px 64px rgba(0,0,0,.7);animation:popIn .3s ease}
+@keyframes popIn{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.modal-close{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:rgba(255,255,255,.4);width:28px;height:28px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s}
+.modal-close:hover{background:rgba(255,23,68,.35);color:#fff}
+.modal-title{font-family:'Syne',sans-serif;font-size:1rem;font-weight:800;margin-bottom:4px;color:var(--gold)}
+.modal-sub{font-size:.78rem;color:var(--text-muted);margin-bottom:16px}
+.dur-list{display:flex;flex-direction:column;gap:6px}
+.dur-btn{background:rgba(255,184,0,.06);border:1px solid rgba(255,184,0,.18);color:var(--text);padding:10px 14px;border-radius:10px;font-size:.85rem;font-family:'Outfit',sans-serif;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:space-between;font-weight:500}
+.dur-btn:hover{background:rgba(255,184,0,.14);border-color:rgba(255,184,0,.4);color:var(--gold)}
+.dur-btn .dur-icon{font-size:.7rem;color:var(--text-muted)}
+
+/* TOAST */
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);color:#6EE7B7;padding:10px 18px;border-radius:30px;font-size:.82rem;font-weight:600;z-index:9999;opacity:0;transition:all .3s;white-space:nowrap;pointer-events:none}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.err{background:rgba(255,23,68,.12);border-color:rgba(255,23,68,.3);color:var(--accent)}
+
+.empty-state{text-align:center;padding:40px 20px;color:var(--text-muted)}
+.empty-state i{font-size:2rem;margin-bottom:10px;display:block;opacity:.4}
+
+.filter-tabs{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px}
+.filter-tab{padding:6px 14px;border-radius:20px;font-size:.78rem;font-weight:600;border:1px solid rgba(255,255,255,.08);color:var(--text-dim);background:none;cursor:pointer;white-space:nowrap;transition:all .2s;font-family:'Outfit',sans-serif}
+.filter-tab.active{background:rgba(255,23,68,.12);border-color:rgba(255,23,68,.3);color:var(--accent)}
+.filter-tab.vip-tab.active{background:rgba(255,184,0,.12);border-color:rgba(255,184,0,.3);color:var(--gold)}
+
+.loading{text-align:center;padding:30px;color:var(--text-muted);font-size:.85rem}
+.loading i{font-size:1.4rem;animation:spin .8s linear infinite;display:block;margin-bottom:8px}
+@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/quanly" class="back-btn"><i class="fa fa-chevron-left"></i></a>
+    <div class="hdr-title">QUẢN TRỊ <span>TÀI KHOẢN</span></div>
+    <div style="width:38px"></div>
+</div>
+
+<div class="page">
+    <!-- Stats -->
+    <div class="stats-row" id="statsRow">
+        <div class="stat-card"><div class="stat-num accent" id="statTotal">—</div><div class="stat-label">Tổng TK</div></div>
+        <div class="stat-card"><div class="stat-num gold" id="statVip">—</div><div class="stat-label">VIP</div></div>
+        <div class="stat-card"><div class="stat-num green" id="statNormal">—</div><div class="stat-label">Dân thường</div></div>
+    </div>
+
+    <!-- Filter -->
+    <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter('all')">Tất cả</button>
+        <button class="filter-tab vip-tab" onclick="setFilter('vip')"><i class="fa fa-crown" style="margin-right:5px;font-size:.7rem"></i>VIP</button>
+        <button class="filter-tab" onclick="setFilter('normal')">Dân thường</button>
+    </div>
+
+    <!-- Search -->
+    <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Tìm tài khoản..." oninput="renderList()">
+    </div>
+
+    <!-- List -->
+    <div id="userList"><div class="loading"><i class="fa fa-circle-notch"></i>Đang tải...</div></div>
+</div>
+
+<!-- Modal cộng VIP -->
+<div class="modal-overlay" id="vipModal">
+    <div class="modal-box">
+        <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+        <div class="modal-title"><i class="fa fa-crown" style="margin-right:6px"></i>Cộng VIP</div>
+        <div class="modal-sub" id="modalSub">Chọn thời hạn VIP</div>
+        <div class="dur-list">
+            <button class="dur-btn" onclick="confirmVip('7d')">7 ngày <span class="dur-icon"><i class="fa fa-chevron-right"></i></span></button>
+            <button class="dur-btn" onclick="confirmVip('1m')">1 tháng <span class="dur-icon"><i class="fa fa-chevron-right"></i></span></button>
+            <button class="dur-btn" onclick="confirmVip('2m')">2 tháng <span class="dur-icon"><i class="fa fa-chevron-right"></i></span></button>
+            <button class="dur-btn" onclick="confirmVip('3m')">3 tháng <span class="dur-icon"><i class="fa fa-chevron-right"></i></span></button>
+            <button class="dur-btn" onclick="confirmVip('6m')">6 tháng <span class="dur-icon"><i class="fa fa-chevron-right"></i></span></button>
+            <button class="dur-btn" onclick="confirmVip('9m')">9 tháng <span class="dur-icon"><i class="fa fa-chevron-right"></i></span></button>
+            <button class="dur-btn" onclick="confirmVip('1y')">1 năm <span class="dur-icon"><i class="fa fa-chevron-right"></i></span></button>
+            <button class="dur-btn" onclick="confirmVip('vinh_vien')" style="border-color:rgba(255,184,0,.5);color:var(--gold)">
+                ♾ Vĩnh viễn <span class="dur-icon"><i class="fa fa-infinity" style="color:var(--gold)"></i></span>
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let allUsers = [];
+let currentFilter = 'all';
+let targetUser = null;
+
+function showToast(msg, isErr) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(t._t);
+    t._t = setTimeout(() => { t.className = 'toast'; }, 2500);
+}
+
+async function loadUsers() {
+    try {
+        const r = await fetch('/api/admin/users');
+        const d = await r.json();
+        if (!d.ok) { showToast(d.msg || 'Lỗi tải dữ liệu', true); return; }
+        allUsers = d.users;
+        updateStats();
+        renderList();
+    } catch(e) {
+        document.getElementById('userList').innerHTML = '<div class="empty-state"><i class="fa fa-wifi"></i>Lỗi kết nối</div>';
+    }
+}
+
+function updateStats() {
+    const total = allUsers.length;
+    const vip = allUsers.filter(u => u.vip_active).length;
+    document.getElementById('statTotal').textContent = total;
+    document.getElementById('statVip').textContent = vip;
+    document.getElementById('statNormal').textContent = total - vip;
+}
+
+function setFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-tab').forEach((b,i) => {
+        const filters = ['all','vip','normal'];
+        b.classList.toggle('active', filters[i] === f);
+    });
+    renderList();
+}
+
+function renderList() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    let list = allUsers;
+    if (currentFilter === 'vip') list = list.filter(u => u.vip_active);
+    else if (currentFilter === 'normal') list = list.filter(u => !u.vip_active);
+    if (q) list = list.filter(u => u.username.toLowerCase().includes(q) || (u.uid||'').includes(q));
+
+    const el = document.getElementById('userList');
+    if (!list.length) {
+        el.innerHTML = '<div class="empty-state"><i class="fa fa-users-slash"></i>Không có tài khoản nào</div>';
+        return;
+    }
+    el.innerHTML = list.map(u => {
+        const isVip = u.vip_active;
+        const avatar = u.username.charAt(0).toUpperCase();
+        const createdDate = u.createdAt ? new Date(u.createdAt*1000).toLocaleDateString('vi-VN') : '—';
+        const vipBadge = isVip
+            ? `<span class="badge badge-vip"><i class="fa fa-crown" style="font-size:.55rem;margin-right:3px"></i>VIP</span>`
+            : `<span class="badge badge-dt">Dân thường</span>`;
+        const vipExp = isVip
+            ? `<div class="vip-exp"><i class="fa fa-clock"></i>Còn: ${u.vip_status || 'Vĩnh viễn'}</div>`
+            : '';
+        const removeBtn = isVip
+            ? `<button class="btn-remove" onclick="removeVip('${u.username}')"><i class="fa fa-ban"></i> Hủy VIP</button>`
+            : '';
+        return `<div class="user-card ${isVip ? 'is-vip' : ''}">
+            <div class="user-top">
+                <div class="user-avatar">${avatar}</div>
+                <div class="user-info">
+                    <div class="user-name">${u.username}</div>
+                    <div class="user-meta">UID: #${u.uid || '—'} · Đăng ký: ${createdDate}</div>
+                </div>
+                <div class="user-badges">${vipBadge}</div>
+            </div>
+            ${vipExp}
+            <div class="user-actions">
+                <button class="btn-vip" onclick="openVipModal('${u.username}')"><i class="fa fa-crown"></i> Cộng VIP</button>
+                ${removeBtn}
+            </div>
+        </div>`;
+    }).join('');
+}
+
+function openVipModal(username) {
+    targetUser = username;
+    document.getElementById('modalSub').textContent = `Tài khoản: ${username}`;
+    document.getElementById('vipModal').classList.add('open');
+}
+
+function closeModal() {
+    document.getElementById('vipModal').classList.remove('open');
+    targetUser = null;
+}
+
+document.getElementById('vipModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+});
+
+async function confirmVip(duration) {
+    if (!targetUser) return;
+    const username = targetUser; // Lưu lại trước khi closeModal() xóa targetUser
+    closeModal();
+    try {
+        const r = await fetch('/api/admin/set_vip', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username: username, duration})
+        });
+        const d = await r.json();
+        showToast(d.msg || (d.ok ? 'Đã cộng VIP!' : 'Lỗi!'), !d.ok);
+        if (d.ok) await loadUsers();
+    } catch(e) { showToast('Lỗi kết nối!', true); }
+}
+
+async function removeVip(username) {
+    if (!confirm(`Hủy VIP của "${username}"?`)) return;
+    try {
+        const r = await fetch('/api/admin/remove_vip', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({username})
+        });
+        const d = await r.json();
+        showToast(d.msg || (d.ok ? 'Đã hủy VIP!' : 'Lỗi!'), !d.ok);
+        if (d.ok) await loadUsers();
+    } catch(e) { showToast('Lỗi kết nối!', true); }
+}
+
+loadUsers();
+</script>
+</body>
+</html>

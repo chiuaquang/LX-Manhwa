@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FAQ — LX MANHWA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root{--bg:#09080E;--surface:#110F1C;--card:#151225;--border:rgba(220,30,60,0.12);--accent:#FF1744;--accent2:#FF5252;--gold:#FFB800;--lavender:#C4B5FD;--cyan:#22D3EE;--green:#10B981;--orange:#F59E0B;--text:#F0ECFF;--text-dim:#7A7590;--text-muted:#3C3850;--input-bg:#0E0C1A;--radius:14px;--radius-sm:10px}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 40% at 90% 5%,rgba(255,23,68,0.07) 0%,transparent 60%),radial-gradient(ellipse 40% 45% at 5% 90%,rgba(196,181,253,0.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+        .header{background:rgba(9,8,14,0.93);backdrop-filter:blur(24px);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(220,30,60,0.12)}
+        .header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent 0%,var(--accent) 25%,var(--gold) 50%,var(--accent) 75%,transparent 100%);background-size:200% 100%;animation:hdr-sweep 5s linear infinite}
+        @keyframes hdr-sweep{0%{background-position:-100% 0}100%{background-position:200% 0}}
+        .header-main{padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between}
+        .logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+        .logo-badge{width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,23,68,0.5);box-shadow:0 0 22px rgba(255,23,68,0.45)}
+        .logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+        .logo-text-wrap{display:flex;flex-direction:column;line-height:1}
+        .logo-line1{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:4px;color:var(--text)}
+        .logo-line1 span{color:var(--accent)}
+        .logo-line2{font-size:0.5rem;letter-spacing:3px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-top:1px}
+        .hbtn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);cursor:pointer;transition:all 0.22s;border:none;background:none}
+        .hbtn-menu{background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.2)!important;color:var(--accent)!important}
+
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);display:none;z-index:2500}
+        .sidebar{position:fixed;top:0;right:-310px;width:288px;height:100%;background:rgba(12,10,22,0.99);z-index:4000;transition:right 0.38s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(255,23,68,0.12);display:flex;flex-direction:column;box-shadow:-20px 0 80px rgba(0,0,0,0.85);backdrop-filter:blur(20px)}
+        .sidebar.active{right:0}
+        .sidebar-header{padding:30px 20px 24px;text-align:center;border-bottom:1px solid rgba(255,23,68,0.1);background:linear-gradient(180deg,rgba(255,23,68,0.06) 0%,transparent 100%)}
+        .sidebar-logo-wrap{position:relative;width:72px;height:72px;margin:0 auto 14px}
+        .sidebar-logo-wrap::before{content:'';position:absolute;inset:-3px;border-radius:22px;background:conic-gradient(from 0deg,var(--accent),var(--gold),var(--lavender),var(--accent));animation:spin-ring 5s linear infinite;opacity:0.75}
+        @keyframes spin-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .sidebar-logo-wrap img{width:72px;height:72px;border-radius:20px;position:relative;z-index:1;object-fit:cover}
+        .sidebar-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:4px;color:var(--text)}
+        .sidebar-title span{color:var(--accent)}
+        .sidebar-sub{font-size:0.68rem;color:var(--text-muted);margin-top:4px;letter-spacing:2.5px}
+        .side-nav{padding:12px 10px;flex:1;overflow-y:auto}
+        .side-link{display:flex;align-items:center;gap:13px;padding:12px 14px;color:var(--text-dim);text-decoration:none;border-radius:12px;margin-bottom:3px;transition:all 0.2s;font-size:0.9rem;font-weight:500}
+        .side-link:hover{background:rgba(255,23,68,0.07);color:var(--text)}
+        .side-link.active-link{background:rgba(255,23,68,0.1);color:var(--accent)}
+        .s-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.88rem;flex-shrink:0}
+        .ic-blue{background:rgba(34,211,238,0.12);color:var(--cyan);border:1px solid rgba(34,211,238,0.2)}
+        .ic-pink{background:rgba(255,82,82,0.14);color:var(--accent2);border:1px solid rgba(255,82,82,0.22)}
+        .ic-purple{background:rgba(196,181,253,0.12);color:var(--lavender);border:1px solid rgba(196,181,253,0.2)}
+        .ic-green{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+        .ic-orange{background:rgba(255,184,0,0.12);color:var(--gold);border:1px solid rgba(255,184,0,0.2)}
+        .ic-teal{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.18)}
+        .ic-red{background:rgba(255,23,68,0.12);color:var(--accent);border:1px solid rgba(255,23,68,0.2)}
+        .sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,23,68,0.08);text-align:center;font-size:0.74rem;color:var(--text-muted)}
+
+        .page-wrap{position:relative;z-index:1;padding:20px 14px 80px;max-width:560px;margin:0 auto}
+
+        .breadcrumb{display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--text-muted);margin-bottom:18px}
+        .breadcrumb a{color:var(--text-dim);text-decoration:none}
+        .breadcrumb a:hover{color:var(--accent)}
+        .breadcrumb i{font-size:0.55rem}
+
+        /* HERO */
+        .faq-hero{background:linear-gradient(135deg,rgba(196,181,253,0.06) 0%,rgba(255,23,68,0.04) 100%);border:1px solid rgba(196,181,253,0.12);border-radius:var(--radius);padding:24px 20px;margin-bottom:20px;text-align:center;position:relative;overflow:hidden}
+        .faq-hero::before{content:'?';position:absolute;right:-10px;top:-15px;font-size:8rem;font-family:'Bebas Neue',sans-serif;color:rgba(196,181,253,0.04);line-height:1}
+        .faq-hero-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--lavender),#9B73FF);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;margin:0 auto 14px;box-shadow:0 6px 28px rgba(196,181,253,0.35)}
+        .faq-hero h1{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;letter-spacing:1.5px;margin-bottom:7px}
+        .faq-hero p{font-size:0.82rem;color:var(--text-dim);line-height:1.6;max-width:320px;margin:0 auto}
+
+        /* SEARCH */
+        .faq-search{background:var(--card);border:1px solid rgba(196,181,253,0.15);border-radius:12px;padding:0 14px;display:flex;align-items:center;gap:10px;margin-bottom:20px;transition:all 0.22s}
+        .faq-search:focus-within{border-color:var(--lavender);box-shadow:0 0 0 3px rgba(196,181,253,0.08)}
+        .faq-search i{color:var(--text-muted);font-size:0.88rem}
+        .faq-search input{flex:1;background:none;border:none;padding:13px 0;color:var(--text);outline:none;font-size:0.88rem;font-family:'Outfit',sans-serif}
+        .faq-search input::placeholder{color:var(--text-muted)}
+
+        /* CATEGORY TABS */
+        .cat-tabs{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:20px;scrollbar-width:none}
+        .cat-tabs::-webkit-scrollbar{display:none}
+        .cat-tab{flex-shrink:0;padding:7px 14px;border-radius:20px;border:1.5px solid var(--border);background:var(--card);color:var(--text-dim);font-size:0.78rem;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+        .cat-tab.active{border-color:var(--lavender);color:var(--lavender);background:rgba(196,181,253,0.08)}
+
+        /* SECTION */
+        .faq-section{margin-bottom:22px}
+        .faq-section-title{display:flex;align-items:center;gap:10px;font-family:'Syne',sans-serif;font-size:0.8rem;font-weight:800;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+        .faq-section-title i{font-size:0.9rem}
+
+        /* ACCORDION */
+        .faq-item{background:var(--card);border:1px solid var(--border);border-radius:12px;margin-bottom:8px;overflow:hidden;transition:border-color 0.2s}
+        .faq-item.open{border-color:rgba(196,181,253,0.25)}
+        .faq-q{display:flex;align-items:center;justify-content:space-between;padding:15px 16px;cursor:pointer;gap:12px}
+        .faq-q-text{font-size:0.88rem;font-weight:600;color:var(--text);line-height:1.4;flex:1}
+        .faq-q-icon{width:24px;height:24px;border-radius:7px;background:var(--input-bg);display:flex;align-items:center;justify-content:center;font-size:0.65rem;color:var(--text-muted);flex-shrink:0;transition:all 0.25s}
+        .faq-item.open .faq-q-icon{background:rgba(196,181,253,0.12);color:var(--lavender);transform:rotate(45deg)}
+        .faq-a{max-height:0;overflow:hidden;transition:max-height 0.32s ease,padding 0.2s}
+        .faq-item.open .faq-a{max-height:500px}
+        .faq-a-inner{padding:0 16px 16px;font-size:0.84rem;color:var(--text-dim);line-height:1.7;border-top:1px solid var(--border)}
+        .faq-a-inner p{margin-top:12px}
+        .faq-a-inner ul{margin:10px 0 0 16px;display:flex;flex-direction:column;gap:5px}
+        .faq-a-inner li{list-style:disc}
+        .faq-a-inner a{color:var(--cyan);text-decoration:none}
+        .faq-a-inner .tag{display:inline-block;padding:2px 8px;border-radius:6px;font-size:0.72rem;font-weight:600;margin:2px 3px 2px 0}
+        .tag-green{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+        .tag-red{background:rgba(255,23,68,0.1);color:var(--accent);border:1px solid rgba(255,23,68,0.18)}
+        .tag-cyan{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.18)}
+        .tag-gold{background:rgba(255,184,0,0.1);color:var(--gold);border:1px solid rgba(255,184,0,0.18)}
+
+        /* CTA */
+        .faq-cta{background:var(--card);border:1px solid rgba(255,23,68,0.12);border-radius:var(--radius);padding:20px;text-align:center;margin-top:24px}
+        .faq-cta p{font-size:0.85rem;color:var(--text-dim);margin-bottom:14px;line-height:1.6}
+        .faq-cta a{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,var(--accent),#C4001A);color:#fff;text-decoration:none;padding:11px 22px;border-radius:10px;font-size:0.85rem;font-weight:700;box-shadow:0 4px 18px rgba(255,23,68,0.35)}
+
+        /* FOOTER */
+        .site-footer{position:relative;z-index:1;background:var(--surface);border-top:1px solid var(--border);padding:28px 16px 24px;text-align:center}
+        .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:5px;margin-bottom:16px;display:block;text-decoration:none;color:var(--text)}
+        .footer-logo span{color:var(--accent)}
+        .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:18px}
+        .footer-links a{font-size:0.8rem;color:var(--text-dim);text-decoration:none;padding:4px 0;transition:color 0.2s}
+        .footer-links a:hover{color:var(--accent)}
+        .footer-links a.active-page{color:var(--accent);font-weight:600}
+        .footer-divider{height:1px;background:var(--border);margin:0 0 16px}
+        .footer-copy{font-size:0.72rem;color:var(--text-muted)}
+
+        .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,8,14,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,23,68,0.1);display:flex;z-index:900;padding-bottom:env(safe-area-inset-bottom)}
+        .bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px;text-decoration:none;color:var(--text-muted);font-size:0.6rem;font-weight:600;letter-spacing:0.5px;gap:4px;transition:all 0.2s}
+        .bnav-item i{font-size:1.1rem}
+        .bnav-item.active{color:var(--accent)}
+
+        .no-result{text-align:center;padding:30px 20px;color:var(--text-muted);font-size:0.85rem;display:none}
+        .no-result i{font-size:2rem;margin-bottom:10px;display:block;opacity:0.4}
+
+        ::-webkit-scrollbar{width:4px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--gold));border-radius:4px}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-main">
+        <a href="/" class="logo-wrap">
+            <div class="logo-badge"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg" alt="LX"></div>
+            <div class="logo-text-wrap">
+                <div class="logo-line1">LX<span>MANHWA</span></div>
+                <div class="logo-line2">Đọc truyện miễn phí</div>
+            </div>
+        </a>
+        <button class="hbtn hbtn-menu" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo-wrap"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg"></div>
+        <div class="sidebar-title">LX <span>MANHWA</span></div>
+        <div class="sidebar-sub">✦ ĐỌC MIỄN PHÍ ✦</div>
+    </div>
+        <div class="side-nav">
+        <a href="/" class="side-link"><div class="s-icon ic-blue"><i class="fa-solid fa-house"></i></div>Trang chủ</a>
+        <a href="/dangtruyen" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-pen-to-square"></i></div>Đăng truyện</a>
+        <a href="/theodoi" class="side-link"><div class="s-icon ic-pink"><i class="fa-solid fa-bookmark"></i></div>Đang theo dõi</a>
+        <a href="#" class="side-link" onclick="toggleMenu();toggleNotifPopup();return false;"><div class="s-icon ic-orange"><i class="fa-solid fa-bell"></i></div>Thông báo</a>
+        <a href="/lichsu" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-clock-rotate-left"></i></div>Lịch sử đọc</a>
+        <a href="/theloai" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-tags"></i></div>Thể loại</a>
+        <a href="/request" class="side-link"><div class="s-icon ic-purple"><i class="fa-solid fa-paper-plane"></i></div>Yêu cầu truyện</a>
+        <a href="/cache" class="side-link"><div class="s-icon ic-green"><i class="fa-solid fa-database"></i></div>Quản lý Cache</a>
+        <a href="/contact" class="side-link"><div class="s-icon ic-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>Báo lỗi</a>
+        <a href="/soucode" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-code"></i></div>Project Structure</a>
+        <a href="/faq" class="side-link active-link"><div class="s-icon ic-purple"><i class="fa-solid fa-circle-question"></i></div>FAQ</a>
+        <a href="/introduce" class="side-link"><div class="s-icon ic-blue"><i class="fa-solid fa-circle-info"></i></div>Giới thiệu</a>
+        <a href="/privacy" class="side-link"><div class="s-icon ic-green"><i class="fa-solid fa-shield-halved"></i></div>Quyền riêng tư</a>
+        <a href="/dmca" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-scale-balanced"></i></div>DMCA</a>
+    </div>
+    <div class="sidebar-footer">Made with 💙 by LX 098 🌸</div>
+</div>
+
+<div class="page-wrap">
+    <div class="breadcrumb">
+        <a href="/">Trang chủ</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span style="color:var(--lavender)">FAQ</span>
+    </div>
+
+    <div class="faq-hero">
+        <div class="faq-hero-icon"><i class="fa-solid fa-circle-question"></i></div>
+        <h1>CÂU HỎI THƯỜNG GẶP</h1>
+        <p>Tìm câu trả lời nhanh cho những thắc mắc phổ biến nhất về LX Manhwa</p>
+    </div>
+
+    <div class="faq-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Tìm kiếm câu hỏi..." oninput="filterFAQ()">
+    </div>
+
+    <div class="cat-tabs" id="catTabs">
+        <div class="cat-tab active" onclick="filterCat('all',this)">Tất cả</div>
+        <div class="cat-tab" onclick="filterCat('doc',this)">Đọc truyện</div>
+        <div class="cat-tab" onclick="filterCat('loi',this)">Xử lý lỗi</div>
+        <div class="cat-tab" onclick="filterCat('tk',this)">Tài khoản</div>
+        <div class="cat-tab" onclick="filterCat('noidung',this)">Nội dung</div>
+    </div>
+
+    <!-- SECTION: ĐỌC TRUYỆN -->
+    <div class="faq-section" data-cat="doc">
+        <div class="faq-section-title" style="color:var(--cyan)"><i class="fa-solid fa-book-open" style="color:var(--cyan)"></i> Đọc Truyện</div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">LX Manhwa có hoàn toàn miễn phí không?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p><span class="tag tag-green">✓ Miễn phí 100%</span></p>
+                    <p>Toàn bộ nội dung trên LX Manhwa đều miễn phí, không yêu cầu đăng ký, không mua coin hay VIP. Chúng tôi duy trì website thông qua quảng cáo không xâm phạm để mang lại trải nghiệm đọc tốt nhất cho bạn.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Làm sao để đọc truyện không bị gián đoạn?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Để có trải nghiệm đọc tốt nhất:</p>
+                    <ul>
+                        <li>Dùng trình duyệt Chrome hoặc Firefox phiên bản mới nhất</li>
+                        <li>Bật chế độ "Lưu dữ liệu" (Data Saver) nếu mạng yếu</li>
+                        <li>Thêm web vào màn hình chính điện thoại để mở nhanh</li>
+                        <li>Sử dụng chức năng <strong>Lịch sử đọc</strong> để tiếp tục từ chỗ dang dở</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Tôi có thể đọc offline không?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Hiện tại LX Manhwa chưa hỗ trợ đọc offline. Tuy nhiên, bạn có thể:</p>
+                    <ul>
+                        <li>Tải về bằng tính năng "Lưu trang" của Chrome (lưu toàn bộ)</li>
+                        <li>Dùng trình duyệt có chế độ đọc offline như Kiwi Browser</li>
+                    </ul>
+                    <p>Tính năng offline chính thức đang được nghiên cứu phát triển.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Tôi có thể yêu cầu thêm truyện mới không?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Được! Chúng tôi luôn lắng nghe yêu cầu từ cộng đồng. Bạn có thể gửi yêu cầu qua:</p>
+                    <ul>
+                        <li>Trang <a href="/contact">Liên hệ / Báo lỗi</a> — chọn loại "Yêu cầu truyện"</li>
+                        <li>Trang <a href="/request">Yêu cầu truyện</a> (nếu có)</li>
+                        <li>Nhóm Discord hoặc Telegram của chúng tôi</li>
+                    </ul>
+                    <p>Truyện có nhiều lượt yêu cầu sẽ được ưu tiên thêm trước.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: XỬ LÝ LỖI -->
+    <div class="faq-section" data-cat="loi">
+        <div class="faq-section-title" style="color:var(--orange)"><i class="fa-solid fa-triangle-exclamation" style="color:var(--orange)"></i> Xử Lý Lỗi</div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Ảnh truyện không hiển thị, tôi phải làm gì?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Thử các bước sau theo thứ tự:</p>
+                    <ul>
+                        <li><strong>Bước 1:</strong> Tải lại trang (kéo xuống để refresh trên mobile)</li>
+                        <li><strong>Bước 2:</strong> Xóa cache trình duyệt — Cài đặt → Quyền riêng tư → Xóa dữ liệu</li>
+                        <li><strong>Bước 3:</strong> Thử chuyển sang mạng khác (WiFi ↔ 4G)</li>
+                        <li><strong>Bước 4:</strong> Mở trên trình duyệt khác (Chrome, Firefox, Edge)</li>
+                        <li><strong>Bước 5:</strong> Nếu vẫn lỗi → <a href="/contact">Báo lỗi cho chúng tôi</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Chương bị thiếu hoặc sai thứ tự?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Lỗi sai chương thường xảy ra khi nguồn gốc có cập nhật bất thường. Vui lòng <a href="/contact">báo lỗi</a> kèm theo:</p>
+                    <ul>
+                        <li>Tên truyện chính xác</li>
+                        <li>Số chương bị lỗi</li>
+                        <li>Mô tả cụ thể (thiếu trang, sai thứ tự, nội dung không khớp...)</li>
+                    </ul>
+                    <p>Chúng tôi sẽ kiểm tra và sửa trong vòng 24 giờ.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Trang web bị lỗi trắng / không load được?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Trang trắng thường do JavaScript bị chặn hoặc xung đột extension:</p>
+                    <ul>
+                        <li>Tắt các extension AdBlock tạm thời</li>
+                        <li>Thử chế độ Ẩn danh (Incognito) — Ctrl+Shift+N</li>
+                        <li>Kiểm tra kết nối mạng, thử dùng DNS 8.8.8.8 hoặc 1.1.1.1</li>
+                        <li>Kiểm tra nếu trang đang bảo trì tại <a href="/baotri">/baotri</a></li>
+                    </ul>
+                    <p>Nếu nhiều người cùng gặp → có thể server đang bảo trì. Hãy thử lại sau 15–30 phút.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Video / Quảng cáo xâm phạm, tôi cần báo ở đâu?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Chúng tôi cam kết không đặt quảng cáo khiêu dâm, chuyển hướng cưỡng bức hoặc cài malware. Nếu bạn gặp quảng cáo xấu:</p>
+                    <ul>
+                        <li>Chụp màn hình lại URL quảng cáo đó</li>
+                        <li>Gửi về <a href="/contact">Liên hệ</a> — chọn loại "Góp ý giao diện"</li>
+                    </ul>
+                    <p>Chúng tôi sẽ xử lý ngay với nhà cung cấp quảng cáo. Cảm ơn bạn đã giúp làm sạch môi trường đọc!</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: TÀI KHOẢN -->
+    <div class="faq-section" data-cat="tk">
+        <div class="faq-section-title" style="color:var(--green)"><i class="fa-solid fa-user-circle" style="color:var(--green)"></i> Tài Khoản & Dữ Liệu</div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Tôi có cần đăng ký tài khoản không?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p><span class="tag tag-green">Không bắt buộc</span></p>
+                    <p>Bạn có thể đọc toàn bộ truyện mà không cần đăng ký. Tuy nhiên, một số tính năng yêu cầu tài khoản:</p>
+                    <ul>
+                        <li><span class="tag tag-cyan">Không cần TK</span> Đọc truyện, lịch sử đọc (lưu local)</li>
+                        <li><span class="tag tag-gold">Cần TK</span> Đồng bộ lịch sử giữa các thiết bị, thông báo chương mới</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Lịch sử đọc / danh sách theo dõi của tôi bị mất?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Nếu bạn chưa đăng nhập, dữ liệu được lưu trong bộ nhớ trình duyệt (localStorage). Dữ liệu có thể mất khi:</p>
+                    <ul>
+                        <li>Xóa dữ liệu trình duyệt / cache</li>
+                        <li>Đổi trình duyệt hoặc thiết bị mới</li>
+                        <li>Trình duyệt tự dọn dữ liệu (một số trình duyệt tự động xóa sau 7 ngày)</li>
+                    </ul>
+                    <p>Để tránh mất dữ liệu, hãy đăng nhập để đồng bộ lên server.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">LX Manhwa có lưu thông tin cá nhân của tôi không?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Chúng tôi tôn trọng quyền riêng tư của bạn. Chi tiết đầy đủ tại trang <a href="/privacy">Chính sách Quyền riêng tư</a>. Tóm lại:</p>
+                    <ul>
+                        <li>Không bán dữ liệu người dùng cho bên thứ ba</li>
+                        <li>Chỉ thu thập dữ liệu cần thiết để cải thiện dịch vụ</li>
+                        <li>Bạn có quyền xóa tài khoản và toàn bộ dữ liệu bất kỳ lúc nào</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION: NỘI DUNG -->
+    <div class="faq-section" data-cat="noidung">
+        <div class="faq-section-title" style="color:var(--accent)"><i class="fa-solid fa-book" style="color:var(--accent)"></i> Nội Dung & Bản Quyền</div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Nội dung trên LX Manhwa từ đâu?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>LX Manhwa tổng hợp và dịch lại nội dung manhwa/manga từ nhiều nguồn công khai trên internet nhằm mục đích phi lợi nhuận, phục vụ cộng đồng yêu truyện tranh Việt Nam. Chúng tôi không sở hữu bản quyền gốc của bất kỳ tác phẩm nào.</p>
+                    <p>Nếu bạn là tác giả/nhà xuất bản và muốn gỡ nội dung, vui lòng xem trang <a href="/dmca">DMCA</a> của chúng tôi.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Tại sao một số truyện bị gắn nhãn 18+?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Một số manhwa chứa nội dung người lớn (bạo lực, tình dục, v.v.) theo xếp loại của tác giả gốc. Các tác phẩm này được gắn nhãn <span class="tag tag-red">18+</span> để bạn đọc tự cân nhắc.</p>
+                    <p>Chúng tôi khuyến nghị phụ huynh giám sát nội dung con em truy cập. Nếu phát hiện nội dung không phù hợp không có nhãn cảnh báo, hãy <a href="/contact">báo cáo cho chúng tôi</a>.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-q" onclick="toggleFAQ(this)">
+                <div class="faq-q-text">Truyện tôi muốn đọc bị gỡ xuống, tại sao?</div>
+                <div class="faq-q-icon"><i class="fa-solid fa-plus"></i></div>
+            </div>
+            <div class="faq-a">
+                <div class="faq-a-inner">
+                    <p>Truyện có thể bị gỡ vì các lý do:</p>
+                    <ul>
+                        <li>Nhận khiếu nại bản quyền (DMCA) từ tác giả / nhà xuất bản</li>
+                        <li>Nguồn ảnh gốc không còn hoạt động</li>
+                        <li>Vi phạm chính sách nội dung của chúng tôi</li>
+                    </ul>
+                    <p>Chúng tôi tôn trọng quyết định của tác giả và tuân thủ các yêu cầu gỡ bài hợp lệ.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="no-result" id="noResult">
+        <i class="fa-solid fa-face-meh-blank"></i>
+        Không tìm thấy câu hỏi phù hợp.<br>Hãy <a href="/contact" style="color:var(--accent)">liên hệ trực tiếp</a> với chúng tôi nhé!
+    </div>
+
+    <div class="faq-cta">
+        <p>Không tìm thấy câu trả lời bạn cần? Đội ngũ hỗ trợ của chúng tôi luôn sẵn sàng giúp đỡ bạn.</p>
+        <a href="/contact"><i class="fa-solid fa-envelope"></i> Liên hệ ngay</a>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <a href="/" class="footer-logo">LX<span>MANHWA</span></a>
+        <div class="footer-links">
+        <a href="/">Truyện</a>
+        <a href="/theloai">Thể loại</a>
+        <a href="/introduce">Giới thiệu</a>
+        <a href="/faq" class="active-page">FAQ</a>
+        <a href="/contact">Liên hệ</a>
+        <a href="/privacy">Quyền riêng tư</a>
+        <a href="/dmca">DMCA</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">© 2026 LX Manhwa. Made with 💙 by LX 098</div>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item"><i class="fa-solid fa-house"></i>Trang chủ</a>
+    <a href="/theodoi" class="bnav-item"><i class="fa-solid fa-bookmark"></i>Theo dõi</a>
+    <a href="/lichsu" class="bnav-item"><i class="fa-solid fa-clock-rotate-left"></i>Lịch sử</a>
+    <a href="/theloai" class="bnav-item"><i class="fa-solid fa-tags"></i>Thể loại</a>
+</nav>
+
+<script>
+function toggleMenu(){const sb=document.getElementById('sidebar');const ov=document.getElementById('overlay');sb.classList.toggle('active');ov.style.display=sb.classList.contains('active')?'block':'none'}
+
+function toggleFAQ(el){
+    const item=el.closest('.faq-item');
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+    if(!isOpen)item.classList.add('open');
+}
+
+function filterCat(cat,tabEl){
+    document.querySelectorAll('.cat-tab').forEach(t=>t.classList.remove('active'));
+    tabEl.classList.add('active');
+    document.querySelectorAll('.faq-section').forEach(s=>{
+        s.style.display=(cat==='all'||s.dataset.cat===cat)?'block':'none';
+    });
+}
+
+function filterFAQ(){
+    const q=document.getElementById('searchInput').value.toLowerCase().trim();
+    let found=0;
+    document.querySelectorAll('.faq-item').forEach(item=>{
+        const text=item.querySelector('.faq-q-text').textContent.toLowerCase();
+        const ans=item.querySelector('.faq-a-inner')?.textContent.toLowerCase()||'';
+        const match=!q||text.includes(q)||ans.includes(q);
+        item.style.display=match?'block':'none';
+        if(match)found++;
+    });
+    document.querySelectorAll('.faq-section').forEach(s=>{
+        const visible=Array.from(s.querySelectorAll('.faq-item')).some(i=>i.style.display!=='none');
+        s.style.display=visible?'block':'none';
+    });
+    document.getElementById('noResult').style.display=(found===0&&q)?'block':'none';
+}
+</script>
+<script>
+(function(){function _k(){fetch('/api/maintenance',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.enabled)window.location.href='/baotri';}).catch(()=>{})}
+_k();setInterval(_k,30000);})();
+</script>
+</body>
+</html>

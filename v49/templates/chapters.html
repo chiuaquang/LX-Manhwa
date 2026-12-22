@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{{ comic_name }}</title>
+    <style>
+        body { background: #0b0e14; color: white; text-align: center; font-family: sans-serif; }
+        ul { list-style: none; padding: 0; }
+        li { margin: 10px; }
+        .btn { display: inline-block; padding: 10px 20px; background: #161b22; border: 1px solid #00f2ff; color: #00f2ff; text-decoration: none; width: 80%; max-width: 400px; }
+        .btn:hover { background: #00f2ff; color: black; }
+    </style>
+</head>
+<body>
+    <h1>{{ comic_name }}</h1>
+    <ul>
+        {% for chap in chapters %}
+        <li><a class="btn" href="/comic/{{ comic_name }}/{{ chap }}">{{ chap }}</a></li>
+        {% endfor %}
+    </ul>
+    <br>
+    <a href="/" style="color: #ff00ff;">[ Quay lại trang chủ ]</a>
+</body>
+</html>

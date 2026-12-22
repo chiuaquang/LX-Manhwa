@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Đăng nhập — LX MANHWA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --bg: #09080E; --surface: #110F1C; --card: #151225;
+    --accent: #FF1744; --gold: #FFB800; --lavender: #C4B5FD;
+    --text: #F0ECFF; --text-dim: #7A7590; --text-muted: #3C3850;
+    --radius: 16px; --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Outfit', sans-serif; min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 20px;
+}
+body::before {
+    content: ''; position: fixed; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(255,23,68,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 45% 45% at 10% 85%, rgba(196,181,253,0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+.back-btn {
+    position: fixed; top: 14px; left: 14px; z-index: 100;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(9,8,14,0.82); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,23,68,0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); text-decoration: none; font-size: 0.95rem;
+    transition: all 0.25s;
+}
+.back-btn:hover { background: rgba(255,23,68,0.15); }
+
+.logo { text-align: center; margin-bottom: 28px; position: relative; z-index: 1; }
+.logo-title { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--text); }
+.logo-title span { color: var(--accent); }
+.logo-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; letter-spacing: 2px; text-transform: uppercase; }
+
+.card {
+    width: 100%; max-width: 380px;
+    background: var(--card);
+    border: 1px solid rgba(255,23,68,0.12);
+    border-radius: var(--radius); padding: 28px 24px;
+    position: relative; overflow: hidden; z-index: 1;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+}
+.card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--gold), var(--accent), transparent);
+    background-size: 200% 100%; animation: shimmer 4s linear infinite;
+}
+@keyframes shimmer { 0%{background-position:-100% 0} 100%{background-position:200% 0} }
+
+.tabs { display: flex; gap: 0; margin-bottom: 24px; border-radius: var(--radius-sm); overflow: hidden; border: 1px solid rgba(255,23,68,0.15); }
+.tab-btn {
+    flex: 1; padding: 10px; background: none; border: none; cursor: pointer;
+    color: var(--text-dim); font-size: 0.88rem; font-weight: 600;
+    font-family: 'Outfit', sans-serif; transition: all 0.2s;
+}
+.tab-btn.active { background: linear-gradient(135deg, var(--accent), #C4001A); color: #fff; }
+
+.form-group { margin-bottom: 16px; }
+.form-label { font-size: 0.78rem; color: var(--text-dim); margin-bottom: 7px; display: block; font-weight: 600; letter-spacing: 0.5px; }
+.form-input {
+    width: 100%; padding: 12px 14px;
+    background: var(--surface); border: 1.5px solid rgba(255,23,68,0.15);
+    border-radius: var(--radius-sm); color: var(--text);
+    font-size: 0.9rem; font-family: 'Outfit', sans-serif;
+    outline: none; transition: border-color 0.2s;
+}
+.form-input:focus { border-color: rgba(255,23,68,0.5); }
+.form-input::placeholder { color: var(--text-muted); }
+
+.btn-submit {
+    width: 100%; padding: 13px;
+    background: linear-gradient(135deg, var(--accent), #C4001A);
+    border: none; border-radius: var(--radius-sm);
+    color: #fff; font-size: 0.92rem; font-weight: 700;
+    font-family: 'Outfit', sans-serif; cursor: pointer;
+    margin-top: 6px; transition: all 0.25s;
+    box-shadow: 0 4px 20px rgba(255,23,68,0.35);
+}
+.btn-submit:hover { box-shadow: 0 6px 28px rgba(255,23,68,0.55); transform: translateY(-1px); }
+.btn-submit:active { transform: scale(0.98); }
+
+.msg { margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-sm); font-size: 0.83rem; display: none; }
+.msg.success { background: rgba(16,185,129,0.12); border: 1px solid rgba(16,185,129,0.25); color: #6EE7B7; }
+.msg.error   { background: rgba(255,23,68,0.10); border: 1px solid rgba(255,23,68,0.25); color: var(--accent); }
+.msg.show    { display: block; }
+
+.form-panel { display: none; }
+.form-panel.active { display: block; }
+</style>
+</head>
+<body>
+<a href="/" class="back-btn"><i class="fa fa-chevron-left"></i></a>
+
+<div class="logo">
+    <div class="logo-title">LX<span>MANHWA</span></div>
+    <div class="logo-sub">Đọc truyện miễn phí</div>
+</div>
+
+<div class="card">
+    <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchTab('login')">Đăng nhập</button>
+        <button class="tab-btn" id="tabReg" onclick="switchTab('reg')">Đăng ký</button>
+    </div>
+
+    <!-- Đăng nhập -->
+    <div class="form-panel active" id="panelLogin">
+        <div class="form-group">
+            <label class="form-label">Tên đăng nhập</label>
+            <input class="form-input" type="text" id="loginUser" placeholder="Nhập tên đăng nhập...">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Mật khẩu</label>
+            <input class="form-input" type="password" id="loginPass" placeholder="Nhập mật khẩu...">
+        </div>
+        <button class="btn-submit" onclick="doLogin()"><i class="fa fa-right-to-bracket"></i> Đăng nhập</button>
+        <div class="msg" id="loginMsg"></div>
+    </div>
+
+    <!-- Đăng ký -->
+    <div class="form-panel" id="panelReg">
+        <div class="form-group">
+            <label class="form-label">Tên đăng nhập</label>
+            <input class="form-input" type="text" id="regUser" placeholder="Tạo tên đăng nhập...">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Mật khẩu</label>
+            <input class="form-input" type="password" id="regPass" placeholder="Tạo mật khẩu...">
+        </div>
+        <div class="form-group">
+            <label class="form-label">Xác nhận mật khẩu</label>
+            <input class="form-input" type="password" id="regPass2" placeholder="Nhập lại mật khẩu...">
+        </div>
+        <button class="btn-submit" onclick="doRegister()"><i class="fa fa-user-plus"></i> Đăng ký</button>
+        <div class="msg" id="regMsg"></div>
+    </div>
+</div>
+
+<script src="/static/js/usersync.js?v=4"></script>
+<script>
+const USER_KEY = 'kirito2_user';
+
+function switchTab(tab) {
+    document.getElementById('tabLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('tabReg').classList.toggle('active', tab === 'reg');
+    document.getElementById('panelLogin').classList.toggle('active', tab === 'login');
+    document.getElementById('panelReg').classList.toggle('active', tab === 'reg');
+}
+
+function showMsg(id, text, type) {
+    const el = document.getElementById(id);
+    el.textContent = text;
+    el.className = 'msg ' + type + ' show';
+}
+
+async function doLogin() {
+    const user = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value;
+    if (!user || !pass) { showMsg('loginMsg', 'Vui lòng điền đầy đủ thông tin!', 'error'); return; }
+    try {
+        const res  = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+        });
+        const data = await res.json();
+        if (!data.ok) { showMsg('loginMsg', data.msg || 'Đăng nhập thất bại!', 'error'); return; }
+        localStorage.setItem(USER_KEY, JSON.stringify({ username: data.username, uid: data.uid }));
+        // Kéo lịch sử đọc / theo dõi đã lưu trên server về máy này (đổi domain/máy vẫn thấy)
+        await UserSync.syncPullAll();
+        showMsg('loginMsg', 'Đăng nhập thành công! Đang chuyển hướng...', 'success');
+        setTimeout(() => { location.href = '/hosocanhan'; }, 900);
+    } catch(e) {
+        showMsg('loginMsg', 'Lỗi kết nối server!', 'error');
+    }
+}
+
+async function doRegister() {
+    const user  = document.getElementById('regUser').value.trim();
+    const pass  = document.getElementById('regPass').value;
+    const pass2 = document.getElementById('regPass2').value;
+    if (!user || !pass) { showMsg('regMsg', 'Vui lòng điền đầy đủ thông tin!', 'error'); return; }
+    if (pass !== pass2) { showMsg('regMsg', 'Mật khẩu xác nhận không khớp!', 'error'); return; }
+    try {
+        const res  = await fetch('/api/register', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: user, password: pass })
+        });
+        const data = await res.json();
+        if (!data.ok) { showMsg('regMsg', data.msg || 'Đăng ký thất bại!', 'error'); return; }
+        localStorage.setItem(USER_KEY, JSON.stringify({ username: data.username, uid: data.uid }));
+        showMsg('regMsg', `Đăng ký thành công! ID của bạn: #${data.uid}`, 'success');
+        setTimeout(() => { location.href = '/hosocanhan'; }, 1200);
+    } catch(e) {
+        showMsg('regMsg', 'Lỗi kết nối server!', 'error');
+    }
+}
+
+// Hiển thị thông báo khi bị đăng xuất tự động do tài khoản bị xóa
+(function() {
+    const params = new URLSearchParams(location.search);
+    if (params.get('reason') === 'deleted') {
+        // Đã bị đăng xuất bởi usersync.js → hiện thông báo đỏ
+        setTimeout(() => {
+            showMsg('loginMsg', '⚠️ Tài khoản của bạn đã bị xóa bởi quản trị viên. Vui lòng đăng ký tài khoản mới.', 'error');
+        }, 100);
+        return; // Không redirect về hosocanhan
+    }
+    // Nếu đã đăng nhập → chuyển thẳng về hồ sơ
+    if (localStorage.getItem(USER_KEY)) {
+        location.href = '/hosocanhan';
+    }
+})();
+</script>
+</body>
+</html>

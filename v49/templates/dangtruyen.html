@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Đăng Truyện — LX MANHWA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* ══════════════════════════════════════════
+           DESIGN SYSTEM — MANHWA CRIMSON NOIR
+        ══════════════════════════════════════════ */
+        :root {
+            --bg:          #09080E;
+            --bg2:         #0D0B18;
+            --surface:     #110F1C;
+            --card:        #151225;
+            --card-hover:  #1C1935;
+            --border:      rgba(220, 30, 60, 0.12);
+            --border-glow: rgba(255, 23, 68, 0.30);
+            --accent:      #FF1744;
+            --accent2:     #FF5252;
+            --gold:        #FFB800;
+            --cyan:        #22D3EE;
+            --green:       #10B981;
+            --lavender:    #C4B5FD;
+            --text:        #F0ECFF;
+            --text-dim:    #7A7590;
+            --text-muted:  #3C3850;
+            --radius:      14px;
+            --radius-sm:   8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Ambient glow ── */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 55% 40% at 90% 5%,  rgba(255,23,68,0.07)   0%, transparent 60%),
+                radial-gradient(ellipse 40% 45% at 5%  90%, rgba(196,181,253,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 35% 30% at 50% 50%, rgba(34,211,238,0.03)  0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ── HEADER ── */
+        .header {
+            background: rgba(9,8,14,0.93);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(220,30,60,0.12);
+        }
+        .header::after {
+            content: '';
+            position: absolute; bottom: -1px; left: 0; right: 0; height: 1.5px;
+            background: linear-gradient(90deg,
+                transparent 0%, var(--accent) 25%,
+                var(--gold) 50%, var(--accent) 75%, transparent 100%);
+            background-size: 200% 100%;
+            animation: hdr-sweep 5s linear infinite;
+        }
+        @keyframes hdr-sweep {
+            0%   { background-position: -100% 0; }
+            100% { background-position: 200%  0; }
+        }
+        .header-main {
+            padding: 0 16px; height: 58px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo-wrap {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none;
+        }
+        .logo-badge {
+            width: 38px; height: 38px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #C4001A);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 18px rgba(255,23,68,0.4), inset 0 1px 0 rgba(255,255,255,0.1);
+            font-size: 1rem; color: #fff; flex-shrink: 0;
+        }
+        .logo-text-wrap { display: flex; flex-direction: column; line-height: 1; }
+        .logo-line1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.2rem; letter-spacing: 4px; color: var(--text);
+        }
+        .logo-line1 span { color: var(--accent); }
+        .logo-line2 {
+            font-size: 0.45rem; letter-spacing: 3px; font-weight: 600;
+            color: var(--text-muted); text-transform: uppercase; margin-top: 2px;
+        }
+        .header-right { display: flex; align-items: center; gap: 8px; }
+        .user-chip {
+            display: flex; align-items: center; gap: 6px;
+            background: rgba(255,23,68,0.08);
+            border: 1px solid rgba(255,23,68,0.2);
+            border-radius: 20px; padding: 5px 12px;
+            font-size: 0.78rem; color: var(--accent2);
+        }
+        .role-badge {
+            font-size: 0.65rem; letter-spacing: 1px;
+            background: rgba(255,183,0,0.12);
+            border: 1px solid rgba(255,183,0,0.25);
+            color: var(--gold);
+            border-radius: 5px; padding: 1px 6px;
+        }
+        .logout-btn {
+            background: rgba(255,68,68,0.08);
+            border: 1px solid rgba(255,68,68,0.22);
+            color: #ff6b6b;
+            border-radius: 8px; padding: 7px 12px;
+            cursor: pointer; font-size: 0.78rem; font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover { background: rgba(255,68,68,0.18); color: #fff; }
+        .home-btn {
+            width: 38px; height: 38px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-dim); text-decoration: none;
+            border: 1px solid rgba(255,255,255,0.06);
+            background: rgba(255,255,255,0.03);
+            transition: all 0.2s; font-size: 0.9rem;
+        }
+        .home-btn:hover { color: var(--accent); border-color: rgba(255,23,68,0.3); }
+
+        /* ══════════════════════════════════════════
+           LOGIN PAGE
+        ══════════════════════════════════════════ */
+        .login-wrap {
+            min-height: calc(100vh - 58px);
+            display: flex; align-items: center; justify-content: center;
+            padding: 24px 16px;
+            position: relative; z-index: 1;
+        }
+        .login-card {
+            background: var(--card);
+            border: 1px solid var(--border-glow);
+            border-radius: 22px;
+            padding: 36px 28px 28px;
+            width: 100%; max-width: 390px;
+            box-shadow:
+                0 0 0 1px rgba(255,23,68,0.06),
+                0 8px 40px rgba(0,0,0,0.6),
+                0 0 60px rgba(255,23,68,0.08);
+            text-align: center;
+            animation: fadeInUp 0.4s ease;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        .login-icon {
+            width: 64px; height: 64px; border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent), #A50018);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.6rem; color: #fff;
+            margin: 0 auto 16px;
+            box-shadow: 0 0 32px rgba(255,23,68,0.45), inset 0 1px 0 rgba(255,255,255,0.15);
+        }
+        .login-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem; letter-spacing: 4px; color: var(--text);
+            margin-bottom: 4px;
+        }
+        .login-title span { color: var(--accent); }
+        .login-sub {
+            font-size: 0.72rem; color: var(--text-dim);
+            letter-spacing: 2px; text-transform: uppercase;
+            margin-bottom: 28px;
+        }
+
+        /* ── Error alert ── */
+        .alert-box {
+            display: flex; align-items: center; gap: 10px;
+            border-radius: 10px; padding: 10px 14px;
+            font-size: 0.84rem; font-weight: 500;
+            margin-bottom: 18px; text-align: left;
+        }
+        .alert-error {
+            background: rgba(255,23,68,0.08);
+            border: 1px solid rgba(255,23,68,0.28);
+            color: var(--accent2);
+        }
+        .alert-error i { color: var(--accent); flex-shrink: 0; }
+
+        /* ══════════════════════════════════════════
+           SHARED FORM ELEMENTS
+        ══════════════════════════════════════════ */
+        .field-group { margin-bottom: 14px; text-align: left; }
+        .field-label {
+            display: block; font-size: 0.72rem; font-weight: 600;
+            color: var(--text-dim); margin-bottom: 6px;
+            letter-spacing: 1.2px; text-transform: uppercase;
+        }
+        .field-label i { margin-right: 4px; }
+        .field-input {
+            width: 100%;
+            background: var(--surface);
+            border: 1px solid rgba(255,23,68,0.14);
+            color: var(--text);
+            padding: 12px 14px;
+            border-radius: 10px;
+            font-size: 1rem; /* prevents iOS zoom */
+            font-family: 'Outfit', sans-serif;
+            transition: border-color 0.22s, box-shadow 0.22s;
+            outline: none;
+            -webkit-appearance: none;
+        }
+        .field-input::placeholder { color: var(--text-muted); }
+        .field-input:focus {
+            border-color: rgba(255,23,68,0.45);
+            box-shadow: 0 0 0 3px rgba(255,23,68,0.08);
+        }
+        select.field-input { cursor: pointer; }
+        textarea.field-input { resize: vertical; min-height: 80px; line-height: 1.5; }
+        input[type="file"].field-input {
+            padding: 10px 12px; font-size: 0.82rem; cursor: pointer;
+        }
+
+        /* ── Buttons ── */
+        .btn {
+            width: 100%; padding: 14px;
+            border: none; border-radius: 12px; cursor: pointer;
+            font-weight: 700; font-size: 0.9rem; font-family: 'Outfit', sans-serif;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            transition: all 0.22s; display: flex; align-items: center;
+            justify-content: center; gap: 8px; text-decoration: none;
+            margin-top: 8px;
+        }
+        .btn-red {
+            background: linear-gradient(135deg, var(--accent), #A80018);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(255,23,68,0.32);
+        }
+        .btn-red:hover   { box-shadow: 0 6px 28px rgba(255,23,68,0.5); transform: translateY(-1px); }
+        .btn-red:active  { transform: translateY(0); }
+        .btn-cyan {
+            background: linear-gradient(135deg, #22D3EE, #0891B2);
+            color: #000;
+            box-shadow: 0 4px 20px rgba(34,211,238,0.28);
+        }
+        .btn-cyan:hover  { box-shadow: 0 6px 28px rgba(34,211,238,0.45); transform: translateY(-1px); }
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(239,68,68,0.3);
+        }
+        .btn-danger:hover { box-shadow: 0 6px 20px rgba(239,68,68,0.45); transform: translateY(-1px); }
+        .btn-dark-red {
+            background: linear-gradient(135deg, #7f1d1d, #450a0a);
+            color: #fca5a5;
+            box-shadow: 0 4px 14px rgba(127,29,29,0.35);
+        }
+        .btn-dark-red:hover { box-shadow: 0 6px 20px rgba(127,29,29,0.5); transform: translateY(-1px); }
+        .btn-sm { padding: 10px 14px; margin-top: 0; border-radius: 10px; }
+
+        /* ══════════════════════════════════════════
+           MANAGEMENT LAYOUT
+        ══════════════════════════════════════════ */
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 16px 14px 80px;
+            position: relative; z-index: 1;
+        }
+        .page-hero {
+            text-align: center;
+            padding: 20px 0 12px;
+        }
+        .page-hero h2 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem; letter-spacing: 5px; color: var(--text);
+        }
+        .page-hero h2 span { color: var(--accent); }
+        .page-hero p {
+            font-size: 0.7rem; color: var(--text-dim);
+            letter-spacing: 2.5px; text-transform: uppercase; margin-top: 4px;
+        }
+
+        /* ── Section card ── */
+        .section-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px;
+            margin-bottom: 14px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.45);
+            position: relative; overflow: hidden;
+        }
+        .section-card::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0.6;
+        }
+        .section-title {
+            display: flex; align-items: center; gap: 9px;
+            font-size: 0.95rem; font-weight: 700;
+            color: var(--cyan); margin-bottom: 16px;
+            border-left: 3px solid var(--accent);
+            padding-left: 10px;
+        }
+        .section-title i { color: var(--accent); font-size: 0.85rem; }
+
+        /* ── Grid ── */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+
+        /* ── Section divider ── */
+        .sec-divider {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 0.9rem; font-weight: 700; color: var(--text);
+            margin: 20px 0 12px;
+        }
+        .sec-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: linear-gradient(90deg, rgba(255,23,68,0.15), transparent);
+        }
+        .sec-divider i { color: var(--accent); font-size: 0.8rem; }
+
+        /* ── Search box ── */
+        .search-wrap { position: relative; margin-bottom: 12px; }
+        .search-wrap i {
+            position: absolute; left: 13px; top: 50%; transform: translateY(-50%);
+            color: var(--text-dim); font-size: 0.82rem; pointer-events: none;
+        }
+        .search-wrap .field-input { padding-left: 36px; }
+
+        /* ── Comic list ── */
+        .comic-item {
+            background: var(--surface);
+            border: 1px solid rgba(220,30,60,0.08);
+            border-radius: var(--radius-sm);
+            padding: 13px;
+            margin-bottom: 10px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .comic-item:hover {
+            border-color: rgba(255,23,68,0.2);
+            box-shadow: 0 2px 12px rgba(255,23,68,0.06);
+        }
+        .comic-name {
+            font-weight: 700; font-size: 0.95rem;
+            color: var(--accent2); margin-bottom: 4px;
+        }
+        .comic-meta { font-size: 0.74rem; color: var(--text-dim); line-height: 1.6; }
+        .comic-meta i { margin-right: 3px; }
+        .comic-actions {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 8px; margin-top: 11px;
+        }
+        .action-btn {
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
+            border: 1px solid;
+            text-decoration: none;
+            font-size: 0.76rem; font-weight: 700;
+            text-align: center; cursor: pointer;
+            transition: all 0.2s; letter-spacing: 0.8px;
+            display: block; text-transform: uppercase;
+        }
+        .action-btn i { margin-right: 3px; font-size: 0.7rem; }
+        .action-edit {
+            color: var(--cyan); border-color: rgba(34,211,238,0.28);
+            background: rgba(34,211,238,0.05);
+        }
+        .action-edit:hover { background: rgba(34,211,238,0.12); border-color: rgba(34,211,238,0.5); }
+        .action-del {
+            color: #fb7185; border-color: rgba(251,113,133,0.25);
+            background: rgba(251,113,133,0.05);
+        }
+        .action-del:hover { background: rgba(251,113,133,0.12); border-color: rgba(251,113,133,0.45); }
+
+        /* ── Empty state ── */
+        .empty-state {
+            text-align: center; padding: 36px 20px;
+            color: var(--text-dim);
+        }
+        .empty-state i {
+            font-size: 2.2rem; display: block;
+            margin-bottom: 10px; color: var(--text-muted);
+        }
+        .empty-state p { font-size: 0.88rem; }
+
+        /* ══════════════════════════════════════════
+           TOAST NOTIFICATION
+        ══════════════════════════════════════════ */
+        .toast {
+            position: fixed; bottom: 24px; left: 50%;
+            transform: translateX(-50%) translateY(110px);
+            z-index: 9999;
+            padding: 12px 20px; border-radius: 12px;
+            font-size: 0.86rem; font-weight: 600;
+            display: flex; align-items: center; gap: 9px;
+            transition: transform 0.38s cubic-bezier(.34,1.56,.64,1);
+            white-space: nowrap; max-width: 92vw;
+            pointer-events: none;
+        }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .toast-success {
+            background: rgba(16,185,129,0.14);
+            border: 1px solid rgba(16,185,129,0.38);
+            color: #34d399;
+            box-shadow: 0 4px 24px rgba(16,185,129,0.18);
+        }
+        .toast-error {
+            background: rgba(255,23,68,0.12);
+            border: 1px solid rgba(255,23,68,0.35);
+            color: var(--accent2);
+            box-shadow: 0 4px 24px rgba(255,23,68,0.18);
+        }
+        .toast-info {
+            background: rgba(34,211,238,0.1);
+            border: 1px solid rgba(34,211,238,0.3);
+            color: var(--cyan);
+            box-shadow: 0 4px 24px rgba(34,211,238,0.15);
+        }
+
+        /* ── Password toggle ── */
+        .pass-wrap { position: relative; }
+        .pass-wrap .field-input { padding-right: 44px; }
+        .pass-eye {
+            position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+            color: var(--text-dim); cursor: pointer; font-size: 0.85rem;
+            background: none; border: none; padding: 4px;
+        }
+        .pass-eye:hover { color: var(--accent2); }
+
+        /* ── Form reset helper ── */
+        .reset-link {
+            font-size: 0.76rem; color: var(--text-dim);
+            text-decoration: none; display: inline-flex;
+            align-items: center; gap: 4px; margin-top: 6px;
+            cursor: pointer;
+        }
+        .reset-link:hover { color: var(--accent2); }
+
+        /* ── Scrollbar ── */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,23,68,0.3); border-radius: 4px; }
+    </style>
+</head>
+<body>
+
+<!-- ── TOAST ── -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+     HEADER
+══════════════════════════════════════════ -->
+<header class="header">
+    <div class="header-main">
+        <a href="/" class="logo-wrap">
+            <div class="logo-badge" style="background:none;padding:0;overflow:hidden;">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg"
+                     style="width:38px;height:38px;border-radius:10px;object-fit:cover;display:block;">
+            </div>
+            <div class="logo-text-wrap">
+                <div class="logo-line1">LX <span>MANHWA</span></div>
+                <div class="logo-line2">Management Panel</div>
+            </div>
+        </a>
+
+        <div class="header-right">
+            {% if user %}
+            <div class="user-chip">
+                <i class="fa-solid fa-circle-user fa-xs"></i>
+                <span>{{ user.name }}</span>
+                <span class="role-badge">{{ user.role }}</span>
+            </div>
+            <a href="/api/dang_logout" class="logout-btn" title="Đăng xuất">
+                <i class="fa-solid fa-right-from-bracket"></i>
+            </a>
+            {% endif %}
+            <a href="/" class="home-btn" title="Về trang chủ">
+                <i class="fa-solid fa-house"></i>
+            </a>
+        </div>
+    </div>
+</header>
+
+{% if not user %}
+<!-- ══════════════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════════════ -->
+<div class="login-wrap">
+    <div class="login-card">
+        <div class="login-icon">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <div class="login-title">ĐĂNG <span>NHẬP</span></div>
+        <div class="login-sub">Quản lý · Upload · LX MANHWA</div>
+
+        {% if request.args.get('err') %}
+        <div class="alert-box alert-error">
+            <i class="fa-solid fa-circle-exclamation"></i>
+            <span>Sai tên đăng nhập hoặc mật khẩu. Vui lòng thử lại!</span>
+        </div>
+        {% endif %}
+
+        <form action="/api/dang_login" method="POST">
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-user fa-xs"></i>Tên đăng nhập</label>
+                <input class="field-input" type="text" name="username"
+                       placeholder="Nhập username..." autocomplete="username" required>
+            </div>
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-lock fa-xs"></i>Mật khẩu</label>
+                <div class="pass-wrap">
+                    <input class="field-input" type="password" name="password" id="pw-field"
+                           placeholder="••••••••" autocomplete="current-password" required>
+                    <button type="button" class="pass-eye" onclick="togglePw()">
+                        <i class="fa-solid fa-eye" id="pw-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-red">
+                <i class="fa-solid fa-right-to-bracket"></i> ĐĂNG NHẬP
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+function togglePw() {
+    const f = document.getElementById('pw-field');
+    const e = document.getElementById('pw-eye');
+    const show = f.type === 'password';
+    f.type = show ? 'text' : 'password';
+    e.className = show ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye';
+}
+</script>
+
+{% else %}
+<!-- ══════════════════════════════════════════
+     MANAGEMENT PAGE
+══════════════════════════════════════════ -->
+<div class="container">
+
+    <div class="page-hero">
+        <h2>ĐĂNG <span>TRUYỆN</span></h2>
+        <p>Upload · Quản lý · Cập nhật nội dung</p>
+    </div>
+
+    <!-- ─────────────────────────────────────
+         FORM: TẠO / SỬA TRUYỆN
+    ───────────────────────────────────── -->
+    <div class="section-card" id="form-card">
+        <div class="section-title">
+            <i class="fa-solid fa-circle-plus"></i>
+            <span id="form-title-text">Đăng / Sửa Truyện</span>
+            <span id="reset-btn" class="reset-link" onclick="resetForm()" style="margin-left:auto; display:none">
+                <i class="fa-solid fa-rotate-left"></i> Đặt lại
+            </span>
+        </div>
+
+        <form action="/api/save_comic" method="POST" enctype="multipart/form-data" id="comic-form">
+            <input type="hidden" name="old_name" id="old_name">
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-folder"></i>Tên thư mục (chính) *</label>
+                <input class="field-input" type="text" name="name_main" id="name_main"
+                       placeholder="VD: Solo-Leveling" required>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-font"></i>Tên khác (tùy chọn)</label>
+                <input class="field-input" type="text" name="othername" id="othername"
+                       placeholder="Tên tiếng Anh, tên phụ...">
+            </div>
+
+            <div class="grid-2">
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-pen-nib"></i>Tác giả</label>
+                    <input class="field-input" type="text" name="author" id="author" placeholder="Tên tác giả">
+                </div>
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-calendar-days"></i>Lịch cập nhật</label>
+                    <input class="field-input" type="text" name="update_status" id="update_status"
+                           placeholder="VD: Mỗi thứ 2">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-tags"></i>Thể loại (Tags)</label>
+                <input class="field-input" type="text" name="tags" id="tags"
+                       placeholder="Action, Fantasy, Romance, ...">
+            </div>
+
+            <div class="grid-2">
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-signal"></i>Trạng thái</label>
+                    <select class="field-input" name="status" id="status">
+                        <option value="Đang tiến hành">Đang tiến hành</option>
+                        <option value="Hoàn thành">Hoàn thành</option>
+                        <option value="Tạm dừng">Tạm dừng</option>
+                        <option value="Dừng dịch">Dừng dịch</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-users"></i>Nhóm dịch</label>
+                    <input class="field-input" type="text" name="trans" id="trans" placeholder="Tên nhóm dịch">
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-user-pen"></i>Người dịch</label>
+                <input class="field-input" type="text" name="translator" id="translator" placeholder="Tên dịch giả">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-align-left"></i>Mô tả / Tóm tắt</label>
+                <textarea class="field-input" name="desc" id="desc" rows="3"
+                          placeholder="Tóm tắt nội dung truyện..."></textarea>
+            </div>
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-image"></i>Ảnh bìa (cover)</label>
+                <input class="field-input" type="file" name="cover_file" accept="image/*">
+            </div>
+
+            <button type="submit" class="btn btn-red" id="submit-btn">
+                <i class="fa-solid fa-cloud-arrow-up"></i> TẠO TRUYỆN MỚI
+            </button>
+        </form>
+    </div>
+
+    <!-- ─────────────────────────────────────
+         HỒ SƠ NGƯỜI ĐĂNG / THÀNH VIÊN ĐÓNG GÓP
+         Tối đa {{ max_profiles }} hồ sơ
+    ───────────────────────────────────── -->
+    {% set profile_labels = ['Hồ sơ chính', 'Hồ sơ 2', 'Hồ sơ 3', 'Hồ sơ 4', 'Hồ sơ 5'] %}
+    {% set filled_count = my_profiles | selectattr('name') | list | length %}
+
+    {% for p in my_profiles %}
+    {% set idx = loop.index %}
+    {% set is_first = (idx == 1) %}
+    {# Ẩn slot trống nếu không phải slot tiếp theo cần điền (chỉ hiện tối đa filled_count+1) #}
+    {% if p and p.name %}
+    {# Slot đã có hồ sơ: luôn hiện #}
+    <div class="section-card profile-slot" id="profile-slot-{{ idx }}">
+        <div class="section-title">
+            <i class="fa-solid fa-id-card"></i>
+            {{ profile_labels[idx-1] }} — Thành viên đóng góp &amp; NXB
+            <span style="margin-left:auto; font-size:0.7rem; color:var(--text-dim); font-weight:400; letter-spacing:1px;">
+                {{ idx }}/{{ max_profiles }}
+            </span>
+        </div>
+
+        <form action="/api/save_profile/{{ idx }}" method="POST" enctype="multipart/form-data">
+            {% if p.avatar %}
+            <div class="field-group" style="align-items:center; display:flex; gap:14px;">
+                <img src="/info/{{ p.avatar }}?v={{ p.avatar_mtime }}" alt="avatar"
+                     style="width:58px; height:58px; border-radius:50%; object-fit:cover; border:2.5px solid var(--accent);">
+                <span style="color:var(--text-dim); font-size:0.85rem;">Ảnh đại diện hiện tại</span>
+            </div>
+            {% endif %}
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-image"></i>Ảnh đại diện</label>
+                <input class="field-input" type="file" name="avatar_file" accept="image/*">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-user"></i>Tên hiển thị</label>
+                <input class="field-input" type="text" name="profile_name"
+                       value="{{ p.name or (user.name if is_first else '') }}"
+                       placeholder="Tên hiển thị trên trang truyện">
+            </div>
+
+            <div class="grid-2">
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-share-nodes"></i>Nền tảng liên hệ</label>
+                    <select class="field-input" name="social_platform">
+                        <option value="">— Không chọn —</option>
+                        <option value="facebook"  {% if p.platform == 'facebook' %}selected{% endif %}>Facebook</option>
+                        <option value="gmail"     {% if p.platform == 'gmail' %}selected{% endif %}>Gmail</option>
+                        <option value="telegram"  {% if p.platform == 'telegram' %}selected{% endif %}>Telegram</option>
+                        <option value="messenger" {% if p.platform == 'messenger' %}selected{% endif %}>Messenger</option>
+                        <option value="patreon"   {% if p.platform == 'patreon' %}selected{% endif %}>Patreon</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-link"></i>Link liên hệ</label>
+                    <input class="field-input" type="text" name="social_link"
+                           value="{{ p.link or '' }}"
+                           placeholder="VD: https://facebook.com/abc">
+                </div>
+            </div>
+
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="submit" class="btn btn-cyan" style="flex:1">
+                    <i class="fa-solid fa-floppy-disk"></i> LƯU HỒ SƠ
+                </button>
+                <a href="/api/delete_profile/{{ idx }}" class="btn"
+                   style="flex:0 0 auto; background:#c0392b; color:#fff; width:auto; padding:14px 18px;"
+                   onclick="return confirm('Xóa hồ sơ {{ profile_labels[idx-1] }}?')">
+                    <i class="fa-solid fa-trash"></i> XÓA
+                </a>
+            </div>
+        </form>
+    </div>
+
+    {% elif idx <= filled_count + 1 and filled_count < max_profiles %}
+    {# Slot trống kế tiếp: hiện dạng "thêm mới" #}
+    <div class="section-card profile-slot" id="profile-slot-{{ idx }}"
+         style="border-style: dashed; border-color: rgba(255,23,68,0.20); opacity:0.75;">
+        <div class="section-title">
+            <i class="fa-solid fa-circle-plus"></i>
+            Thêm hồ sơ {{ idx }} — Thành viên đóng góp &amp; NXB
+            <span style="margin-left:auto; font-size:0.7rem; color:var(--text-dim); font-weight:400; letter-spacing:1px;">
+                {{ idx }}/{{ max_profiles }}
+            </span>
+        </div>
+
+        <form action="/api/save_profile/{{ idx }}" method="POST" enctype="multipart/form-data">
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-image"></i>Ảnh đại diện</label>
+                <input class="field-input" type="file" name="avatar_file" accept="image/*">
+            </div>
+
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-user"></i>Tên hiển thị</label>
+                <input class="field-input" type="text" name="profile_name"
+                       placeholder="Tên hiển thị trên trang truyện">
+            </div>
+
+            <div class="grid-2">
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-share-nodes"></i>Nền tảng liên hệ</label>
+                    <select class="field-input" name="social_platform">
+                        <option value="">— Không chọn —</option>
+                        <option value="facebook">Facebook</option>
+                        <option value="gmail">Gmail</option>
+                        <option value="telegram">Telegram</option>
+                        <option value="messenger">Messenger</option>
+                        <option value="patreon">Patreon</option>
+                    </select>
+                </div>
+                <div class="field-group">
+                    <label class="field-label"><i class="fa-solid fa-link"></i>Link liên hệ</label>
+                    <input class="field-input" type="text" name="social_link"
+                           placeholder="VD: https://facebook.com/abc">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-red">
+                <i class="fa-solid fa-circle-plus"></i> THÊM HỒ SƠ {{ idx }}
+            </button>
+        </form>
+    </div>
+    {% endif %}
+    {% endfor %}
+
+    {% if filled_count >= max_profiles %}
+    <div style="text-align:center; color:var(--text-dim); font-size:0.8rem; margin: -4px 0 14px; letter-spacing:1px;">
+        <i class="fa-solid fa-lock fa-xs"></i> Đã đạt giới hạn {{ max_profiles }} hồ sơ
+    </div>
+    {% endif %}
+
+    <!-- ─────────────────────────────────────
+         UPLOAD CHƯƠNG
+    ───────────────────────────────────── -->
+    <div class="section-card">
+        <div class="section-title">
+            <i class="fa-solid fa-file-zipper"></i>
+            Thêm Chương
+        </div>
+
+        <form action="/api/upload_chapter" method="POST" enctype="multipart/form-data">
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-book"></i>Chọn truyện</label>
+                <select class="field-input" name="comic_target" required>
+                    <option value="">— Chọn truyện —</option>
+                    {% for c in my_comics %}
+                    <option value="{{ c.name }}">{{ c.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="field-group">
+                <label class="field-label"><i class="fa-solid fa-folder-open"></i>File chương (.zip / .cbz / .rar)</label>
+                <input class="field-input" type="file" name="files" multiple required>
+            </div>
+            <button type="submit" class="btn btn-cyan">
+                <i class="fa-solid fa-upload"></i> UPLOAD CHƯƠNG
+            </button>
+        </form>
+    </div>
+
+    <!-- ─────────────────────────────────────
+         XÓA CHƯƠNG
+    ───────────────────────────────────── -->
+    <div class="section-card">
+        <div class="section-title">
+            <i class="fa-solid fa-trash-can"></i>
+            Xóa Chương
+        </div>
+
+        <div class="field-group">
+            <label class="field-label"><i class="fa-solid fa-book"></i>Chọn truyện</label>
+            <select class="field-input" id="del_comic_select" onchange="loadChaptersForDelete()">
+                <option value="">— Chọn truyện —</option>
+                {% for c in my_comics %}
+                <option value="{{ c.name }}">{{ c.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="field-group">
+            <label class="field-label"><i class="fa-solid fa-list"></i>Chọn chương</label>
+            <select class="field-input" id="del_chap_select">
+                <option value="">— Chọn chương —</option>
+            </select>
+        </div>
+
+        <div class="btn-row">
+            <button class="btn btn-danger btn-sm" onclick="deleteSingleChap()">
+                <i class="fa-solid fa-trash"></i> XÓA CHƯƠNG
+            </button>
+            <button class="btn btn-dark-red btn-sm" onclick="deleteAllChaps()">
+                <i class="fa-solid fa-bomb"></i> XÓA HẾT
+            </button>
+        </div>
+    </div>
+
+    {% if user.role == 'Quản lý' %}
+    <!-- ─────────────────────────────────────
+         QUẢN LÝ HỆ THỐNG (BẢO TRÌ)
+    ───────────────────────────────────── -->
+    <div class="sec-divider">
+        <i class="fa-solid fa-screwdriver-wrench"></i>
+        Quản lý hệ thống
+    </div>
+    <div class="section-card">
+        <div class="section-title">
+            <i class="fa-solid fa-toolbox"></i>
+            Chế độ bảo trì website
+        </div>
+        <a href="/quanly" class="btn btn-cyan"><i class="fa-solid fa-screwdriver-wrench"></i> MỞ TRANG QUẢN LÝ BẢO TRÌ</a>
+    </div>
+    {% endif %}
+
+    <!-- ─────────────────────────────────────
+         DANH SÁCH TRUYỆN
+    ───────────────────────────────────── -->
+
+    {% if user.role == 'Quản lý' and all_users %}
+    <!-- ─────────────────────────────────────
+         QUẢN LÝ USER
+    ───────────────────────────────────── -->
+    <div class="sec-divider">
+        <i class="fa-solid fa-users-gear"></i>
+        Quản lý tài khoản
+        <span style="color:var(--text-dim); font-size:0.8rem; font-weight:400">
+            ({{ all_users|length }})
+        </span>
+    </div>
+    <div class="section-card">
+        <div class="section-title">
+            <i class="fa-solid fa-user-shield"></i>
+            Danh sách người dùng
+        </div>
+        <div id="user-list">
+            {% for u in all_users %}
+            <div class="comic-item" style="display:flex; align-items:center; justify-content:space-between; gap:0.7rem;">
+                <div>
+                    <div class="comic-name" style="font-size:0.95rem">
+                        {{ u.name or u.username }}
+                        {% if u.username %}
+                        <span style="font-size:0.75rem; color:var(--text-dim); font-weight:400">({{ u.username }})</span>
+                        {% endif %}
+                    </div>
+                    <div class="comic-meta">
+                        <i class="fa-solid fa-id-badge fa-xs"></i> {{ u.role or 'Nhân viên' }}
+                    </div>
+                </div>
+                {% if u.virtual %}
+                <span style="font-size:0.75rem; color:var(--text-dim); font-style:italic">Chưa có tài khoản</span>
+                {% elif u.username != user.username %}
+                <a href="/api/delete_user/{{ u.username }}"
+                   class="action-btn action-del"
+                   style="white-space:nowrap"
+                   onclick="return confirm('Xóa tài khoản «{{ u.name or u.username }}»?\nToàn bộ hồ sơ của họ cũng sẽ bị xóa!')">
+                    <i class="fa-solid fa-user-xmark"></i> XÓA
+                </a>
+                {% else %}
+                <span style="font-size:0.75rem; color:var(--text-dim); font-style:italic">Bạn</span>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="sec-divider">
+        <i class="fa-solid fa-layer-group"></i>
+        Truyện của bạn
+        <span style="color:var(--text-dim); font-size:0.8rem; font-weight:400">
+            ({{ my_comics|length }})
+        </span>
+    </div>
+
+    <div class="search-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input class="field-input" type="text" id="searchInput"
+               placeholder="Tìm kiếm truyện nhanh..." oninput="filterComics()">
+    </div>
+
+    <div id="comic-list">
+        {% for c in my_comics %}
+        <div class="comic-item" data-name="{{ c.name|lower }}">
+            <div class="comic-name">{{ c.name }}</div>
+            <div class="comic-meta">
+                <i class="fa-solid fa-book-open fa-xs"></i> {{ c.chaps|length }} chương
+                &nbsp;·&nbsp;
+                <i class="fa-solid fa-circle-dot fa-xs"></i>
+                {{ c.status or 'Đang tiến hành' }}
+                {% if c.latest_chap and c.latest_chap != '0' %}
+                &nbsp;·&nbsp;
+                <i class="fa-solid fa-bolt fa-xs" style="color:var(--gold)"></i>
+                Chap {{ c.latest_chap }}
+                {% endif %}
+                &nbsp;·&nbsp;
+                <i class="fa-solid fa-user fa-xs"></i>
+                {% if c.uploader %}
+                    {{ c.uploader }}
+                {% elif first_admin %}
+                    {{ first_admin.name }} ({{ first_admin.username }})
+                {% else %}
+                    —
+                {% endif %}
+            </div>
+            <div class="comic-actions">
+                <a href="javascript:void(0)"
+                   class="action-btn action-edit"
+                   onclick='editComic({{ c|tojson }})'>
+                    <i class="fa-solid fa-pen-to-square"></i> SỬA
+                </a>
+                <a href="/api/delete_comic/{{ c.name }}"
+                   class="action-btn action-del"
+                   onclick="return confirm('Xóa SẠCH truyện «{{ c.name }}»?\nHành động này không thể hoàn tác!')">
+                    <i class="fa-solid fa-trash"></i> XÓA
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+
+        {% if not my_comics %}
+        <div class="empty-state">
+            <i class="fa-solid fa-box-open"></i>
+            <p>Chưa có truyện nào. Hãy tạo truyện đầu tiên!</p>
+        </div>
+        {% endif %}
+    </div>
+
+</div><!-- /container -->
+
+<script>
+/* ════════════════════════════════════════
+   TOAST
+════════════════════════════════════════ */
+let _toastTimer;
+function showToast(type, msg) {
+    const t = document.getElementById('toast');
+    clearTimeout(_toastTimer);
+    t.className = 'toast toast-' + type;
+    const icon = type === 'success' ? 'fa-circle-check' :
+                 type === 'error'   ? 'fa-circle-xmark'  : 'fa-circle-info';
+    t.innerHTML = `<i class="fa-solid ${icon}"></i> ${msg}`;
+    requestAnimationFrame(() => { t.classList.add('show'); });
+    _toastTimer = setTimeout(() => t.classList.remove('show'), 3600);
+}
+
+/* ── Auto toast on load (query param) ── */
+(function() {
+    const p = new URLSearchParams(location.search);
+    const ok  = p.get('ok');
+    const err = p.get('err');
+    const n   = p.get('n');
+    if (ok === 'created')  showToast('success', '✅ Tạo truyện thành công!');
+    else if (ok === 'updated') showToast('success', '✅ Cập nhật truyện thành công!');
+    else if (ok === 'uploaded') showToast('success', `✅ Đã upload ${n || ''} chương!`);
+    else if (ok === 'deleted_all') showToast('info', '🗑️ Đã xóa toàn bộ chương!');
+    else if (ok === 'chap_deleted') showToast('success', '🗑️ Đã xóa chương thành công!');
+    else if (ok === 'deleted') showToast('success', '🗑️ Đã xóa truyện thành công!');
+    else if (ok === 'profile_saved') showToast('success', '✅ Đã lưu hồ sơ thành viên!');
+    else if (ok === 'profile_deleted') showToast('info', '🗑️ Đã xóa hồ sơ thành viên!');
+    else if (ok === 'user_deleted') showToast('success', '🗑️ Đã xóa tài khoản thành công!');
+    if (err) showToast('error', '❌ ' + decodeURIComponent(err));
+    // Dọn query string để tránh trigger lại khi F5
+    if (ok || err) window.history.replaceState({}, '', location.pathname);
+})();
+
+/* ════════════════════════════════════════
+   EDIT COMIC — điền form
+════════════════════════════════════════ */
+function editComic(data) {
+    document.getElementById('form-title-text').textContent = '✏️ Sửa: ' + data.name;
+    document.getElementById('submit-btn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> LƯU CẬP NHẬT';
+    document.getElementById('submit-btn').className = 'btn btn-cyan';
+    document.getElementById('reset-btn').style.display = 'inline-flex';
+
+    document.getElementById('old_name').value       = data.name;
+    document.getElementById('name_main').value      = data.name;
+    document.getElementById('othername').value      = data.other_name   || '';
+    document.getElementById('tags').value           = (data.tags || []).join(', ');
+    document.getElementById('desc').value           = data.desc         || '';
+    document.getElementById('status').value         = data.status       || 'Đang tiến hành';
+    document.getElementById('author').value         = data.author       || '';
+    document.getElementById('translator').value     = data.translator   || '';
+    document.getElementById('trans').value          = data.trans        || '';
+    document.getElementById('update_status').value  = data.update_status|| '';
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    showToast('info', '✏️ Đang sửa: ' + data.name);
+}
+
+function resetForm() {
+    document.getElementById('comic-form').reset();
+    document.getElementById('old_name').value = '';
+    document.getElementById('form-title-text').textContent = 'Đăng / Sửa Truyện';
+    document.getElementById('submit-btn').innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i> TẠO TRUYỆN MỚI';
+    document.getElementById('submit-btn').className = 'btn btn-red';
+    document.getElementById('reset-btn').style.display = 'none';
+    showToast('info', 'Form đã được đặt lại');
+}
+
+/* ════════════════════════════════════════
+   SEARCH FILTER
+════════════════════════════════════════ */
+function filterComics() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    document.querySelectorAll('.comic-item').forEach(el => {
+        el.style.display = el.dataset.name.includes(q) ? '' : 'none';
+    });
+}
+
+/* ════════════════════════════════════════
+   DELETE CHAPTER
+════════════════════════════════════════ */
+const allComics = {{ my_comics|tojson }};
+
+function loadChaptersForDelete() {
+    const name = document.getElementById('del_comic_select').value;
+    const sel  = document.getElementById('del_chap_select');
+    sel.innerHTML = '<option value="">— Chọn chương —</option>';
+    const comic = allComics.find(c => c.name === name);
+    if (comic && comic.chaps) {
+        comic.chaps.forEach(ch => {
+            const opt = document.createElement('option');
+            opt.value = ch.id;
+            opt.textContent = ch.name;
+            sel.appendChild(opt);
+        });
+    }
+}
+
+function deleteSingleChap() {
+    const name = document.getElementById('del_comic_select').value;
+    const chap = document.getElementById('del_chap_select').value;
+    if (!name || !chap) { showToast('error', 'Chưa chọn truyện hoặc chương!'); return; }
+    if (confirm(`Xóa chương «${chap}» khỏi «${name}»?`)) {
+        window.location.href = `/api/delete_chapter/${encodeURIComponent(name)}/${encodeURIComponent(chap)}?ref=dangtruyen`;
+    }
+}
+
+function deleteAllChaps() {
+    const name = document.getElementById('del_comic_select').value;
+    if (!name) { showToast('error', 'Chưa chọn truyện!'); return; }
+    if (confirm(`Xóa TOÀN BỘ chương của «${name}»?\n⚠️ Hành động không thể hoàn tác!`)) {
+        window.location.href = `/api/delete_all_chapters/${encodeURIComponent(name)}`;
+    }
+}
+</script>
+
+{% endif %}
+<!-- ══════════════════════════════════════════
+     KIỂM TRA CHẾ ĐỘ BẢO TRÌ
+     Tự động chuyển sang /baotri nếu admin BẬT bảo trì
+══════════════════════════════════════════ -->
+<script>
+(function(){
+    function _kiemTraBaoTri(){
+        fetch('/api/maintenance', {cache: 'no-store'})
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+                if (d && d.enabled) {
+                    window.location.href = '/baotri';
+                }
+            })
+            .catch(function(){});
+    }
+    _kiemTraBaoTri();
+    setInterval(_kiemTraBaoTri, 30000); // kiểm tra lại mỗi 30 giây
+})();
+</script>
+
+</body>
+</html>

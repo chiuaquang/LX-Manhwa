@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Khóa Truyện VIP — LX MANHWA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --bg: #09080E;
+    --surface: #110F1C;
+    --card: #151225;
+    --card-hover: #1b1730;
+    --accent: #FF1744;
+    --gold: #FFB800;
+    --gold-dim: rgba(255, 184, 0, 0.15);
+    --gold-border: rgba(255, 184, 0, 0.35);
+    --lavender: #C4B5FD;
+    --cyan: #22D3EE;
+    --green: #10B981;
+    --text: #F0ECFF;
+    --text-dim: #7A7590;
+    --text-muted: #4A4660;
+    --radius: 14px;
+    --radius-sm: 9px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 55% 40% at 90% 5%, rgba(255, 184, 0, 0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 45% at 5% 90%, rgba(255, 23, 68, 0.07) 0%, transparent 60%);
+    pointer-events: none; z-index: 0;
+}
+
+/* HEADER */
+.header {
+    background: rgba(9, 8, 14, 0.94);
+    backdrop-filter: blur(24px);
+    position: sticky; top: 0; z-index: 100;
+    border-bottom: 1px solid rgba(255, 184, 0, 0.15);
+    padding: 0 16px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between;
+}
+.header::after {
+    content: '';
+    position: absolute; bottom: -1px; left: 0; right: 0; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--accent), var(--gold), transparent);
+    background-size: 200% 100%;
+    animation: sweep 5s linear infinite;
+}
+@keyframes sweep { 0% { background-position: -100% 0 } 100% { background-position: 200% 0 } }
+.hdr-title { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 800; letter-spacing: 1.5px; }
+.hdr-title span { color: var(--gold); }
+.back-btn, .hdr-btn {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: rgba(255, 184, 0, 0.08);
+    border: 1px solid rgba(255, 184, 0, 0.22);
+    color: var(--gold); display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 0.9rem; transition: all 0.2s;
+}
+.back-btn:hover, .hdr-btn:hover { background: rgba(255, 184, 0, 0.2); }
+
+.page {
+    position: relative; z-index: 1;
+    padding: 16px 14px 80px;
+    max-width: 620px; margin: 0 auto;
+}
+
+/* NAV SWITCH TABS */
+.admin-tabs {
+    display: flex; gap: 8px; margin-bottom: 16px;
+    background: var(--surface); padding: 5px; border-radius: var(--radius);
+    border: 1px solid rgba(255, 184, 0, 0.15);
+}
+.admin-tab {
+    flex: 1; padding: 10px 12px; border-radius: 10px;
+    text-align: center; font-size: 0.82rem; font-weight: 700;
+    color: var(--text-dim); text-decoration: none;
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    transition: all 0.2s;
+}
+.admin-tab:hover { color: var(--text); background: rgba(255, 255, 255, 0.04); }
+.admin-tab.active {
+    background: linear-gradient(135deg, rgba(255, 184, 0, 0.2), rgba(255, 23, 68, 0.15));
+    border: 1px solid var(--gold-border);
+    color: var(--gold);
+    box-shadow: 0 4px 14px rgba(255, 184, 0, 0.15);
+}
+
+/* STATS ROW */
+.stats-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 9px; margin-bottom: 16px;
+}
+.stat-card {
+    background: var(--card);
+    border: 1px solid rgba(255, 184, 0, 0.12);
+    border-radius: var(--radius-sm);
+    padding: 12px 10px; text-align: center;
+}
+.stat-num {
+    font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800;
+    margin-bottom: 2px;
+}
+.stat-num.gold { color: var(--gold); }
+.stat-num.accent { color: var(--accent); }
+.stat-num.green { color: var(--green); }
+.stat-lbl {
+    font-size: 0.65rem; color: var(--text-muted);
+    letter-spacing: 0.8px; text-transform: uppercase; font-weight: 600;
+}
+
+/* COMIC SELECTOR CARD */
+.section-card {
+    background: var(--card);
+    border: 1px solid rgba(255, 184, 0, 0.15);
+    border-radius: var(--radius);
+    padding: 16px; margin-bottom: 16px;
+    position: relative; overflow: hidden;
+}
+.section-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255, 184, 0, 0.4), transparent);
+}
+.card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 12px;
+}
+.card-title {
+    font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 800;
+    color: var(--gold); display: flex; align-items: center; gap: 8px;
+}
+.card-badge {
+    font-size: 0.68rem; font-weight: 700; padding: 3px 8px; border-radius: 20px;
+    background: rgba(255, 184, 0, 0.12); border: 1px solid var(--gold-border);
+    color: var(--gold);
+}
+
+.selector-wrap { position: relative; margin-bottom: 10px; }
+.comic-select {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid rgba(255, 184, 0, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    color: var(--text); font-family: 'Outfit', sans-serif;
+    font-size: 0.9rem; font-weight: 600;
+    outline: none; cursor: pointer; transition: all 0.2s;
+    appearance: none; -webkit-appearance: none;
+}
+.comic-select:focus { border-color: var(--gold); box-shadow: 0 0 16px rgba(255, 184, 0, 0.2); }
+.selector-wrap i {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    color: var(--gold); pointer-events: none; font-size: 0.85rem;
+}
+
+/* COMIC INFO BANNER */
+.comic-info-banner {
+    display: none; align-items: center; gap: 14px;
+    background: rgba(255, 184, 0, 0.05);
+    border: 1px dashed rgba(255, 184, 0, 0.25);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px; margin-top: 10px;
+}
+.cib-cover {
+    width: 48px; height: 64px; border-radius: 8px;
+    object-fit: cover; border: 1px solid rgba(255, 184, 0, 0.3);
+    flex-shrink: 0; background: #000;
+}
+.cib-meta { flex: 1; min-width: 0; }
+.cib-name {
+    font-weight: 700; font-size: 0.95rem; color: #fff;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px;
+}
+.cib-stats {
+    font-size: 0.76rem; color: var(--text-dim);
+    display: flex; gap: 10px; flex-wrap: wrap;
+}
+.cib-stats span { display: inline-flex; align-items: center; gap: 4px; }
+.cib-stats b { color: var(--gold); font-weight: 700; }
+
+/* BATCH ACTIONS ACCORDION */
+.batch-box {
+    margin-top: 14px; padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.batch-title {
+    font-size: 0.78rem; font-weight: 700; color: var(--text-dim);
+    margin-bottom: 10px; display: flex; align-items: center; gap: 6px;
+    text-transform: uppercase; letter-spacing: 0.8px;
+}
+.batch-buttons {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; margin-bottom: 12px;
+}
+.btn-batch {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--text); padding: 9px 12px;
+    border-radius: 9px; font-size: 0.78rem; font-weight: 600;
+    font-family: 'Outfit', sans-serif; cursor: pointer;
+    transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-batch:hover { background: rgba(255, 184, 0, 0.12); border-color: rgba(255, 184, 0, 0.35); color: var(--gold); }
+.btn-batch.btn-batch-lock {
+    background: rgba(255, 184, 0, 0.08); border-color: rgba(255, 184, 0, 0.25); color: var(--gold);
+}
+.btn-batch.btn-batch-lock:hover {
+    background: rgba(255, 184, 0, 0.2); border-color: rgba(255, 184, 0, 0.5);
+}
+.btn-batch.btn-batch-unlock {
+    background: rgba(16, 185, 129, 0.08); border-color: rgba(16, 185, 129, 0.25); color: var(--green);
+}
+.btn-batch.btn-batch-unlock:hover {
+    background: rgba(16, 185, 129, 0.2); border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* RANGE LOCK FORM */
+.range-form {
+    background: var(--surface); padding: 10px 12px; border-radius: var(--radius-sm);
+    border: 1px solid rgba(255, 184, 0, 0.15);
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.range-form span { font-size: 0.78rem; color: var(--text-dim); }
+.range-input {
+    width: 68px; background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 184, 0, 0.2);
+    border-radius: 6px; padding: 6px 8px;
+    color: #fff; font-size: 0.85rem; font-family: 'Outfit', sans-serif;
+    outline: none; text-align: center;
+}
+.range-input:focus { border-color: var(--gold); }
+.btn-range-apply {
+    margin-left: auto; background: var(--gold); color: #000;
+    border: none; padding: 7px 14px; border-radius: 7px;
+    font-size: 0.78rem; font-weight: 800; cursor: pointer;
+    font-family: 'Outfit', sans-serif; transition: all 0.2s;
+}
+.btn-range-apply:hover { background: #ffc933; transform: translateY(-1px); }
+
+/* CHAPTER SEARCH & FILTER */
+.toolbar-row {
+    display: flex; gap: 8px; margin-bottom: 12px; align-items: center;
+}
+.search-chap-box {
+    flex: 1; background: var(--card);
+    border: 1px solid rgba(255, 184, 0, 0.15);
+    border-radius: var(--radius-sm);
+    padding: 10px 12px; display: flex; align-items: center; gap: 8px;
+}
+.search-chap-box i { color: var(--text-muted); font-size: 0.82rem; }
+.search-chap-box input {
+    background: none; border: none; outline: none;
+    color: var(--text); font-family: 'Outfit', sans-serif;
+    font-size: 0.88rem; flex: 1;
+}
+.search-chap-box input::placeholder { color: var(--text-muted); }
+
+.filter-pills {
+    display: flex; gap: 6px; overflow-x: auto; margin-bottom: 12px;
+    padding-bottom: 2px;
+}
+.filter-pill {
+    padding: 5px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;
+    border: 1px solid rgba(255, 255, 255, 0.08); color: var(--text-dim);
+    background: none; cursor: pointer; white-space: nowrap; transition: all 0.2s;
+    font-family: 'Outfit', sans-serif;
+}
+.filter-pill.active {
+    background: rgba(255, 184, 0, 0.15); border-color: rgba(255, 184, 0, 0.4);
+    color: var(--gold);
+}
+
+/* CHAPTER LIST */
+.chap-list { display: flex; flex-direction: column; gap: 8px; }
+.chap-card {
+    background: var(--card);
+    border: 1px solid rgba(255, 184, 0, 0.1);
+    border-radius: var(--radius-sm);
+    padding: 12px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.2s;
+}
+.chap-card:hover { background: var(--card-hover); border-color: rgba(255, 184, 0, 0.25); }
+.chap-card.is-locked {
+    border-color: rgba(255, 184, 0, 0.35);
+    background: linear-gradient(135deg, rgba(255, 184, 0, 0.06), rgba(21, 18, 37, 0.95));
+}
+
+.chap-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+.chap-icon-badge {
+    width: 36px; height: 36px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.88rem; flex-shrink: 0;
+}
+.chap-icon-badge.free {
+    background: rgba(16, 185, 129, 0.12); color: var(--green);
+    border: 1px solid rgba(16, 185, 129, 0.25);
+}
+.chap-icon-badge.locked {
+    background: linear-gradient(135deg, rgba(255, 184, 0, 0.25), rgba(255, 23, 68, 0.2));
+    color: var(--gold);
+    border: 1px solid rgba(255, 184, 0, 0.45);
+    box-shadow: 0 0 12px rgba(255, 184, 0, 0.25);
+}
+
+.chap-name-wrap { min-width: 0; flex: 1; }
+.chap-title-text {
+    font-weight: 700; font-size: 0.9rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+.chap-card.is-locked .chap-title-text { color: #fff; }
+.chap-status-tag {
+    font-size: 0.68rem; font-weight: 700; display: inline-flex; align-items: center; gap: 4px;
+}
+.chap-status-tag.free { color: var(--green); }
+.chap-status-tag.locked { color: var(--gold); }
+
+.chap-action-btn {
+    padding: 7px 14px; border-radius: 8px;
+    font-size: 0.78rem; font-weight: 700; font-family: 'Outfit', sans-serif;
+    cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+    border: none; flex-shrink: 0;
+}
+.btn-toggle-lock {
+    background: rgba(255, 184, 0, 0.12);
+    border: 1px solid rgba(255, 184, 0, 0.35)!important;
+    color: var(--gold);
+}
+.btn-toggle-lock:hover {
+    background: var(--gold); color: #000;
+}
+.btn-toggle-unlock {
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35)!important;
+    color: var(--green);
+}
+.btn-toggle-unlock:hover {
+    background: var(--green); color: #fff;
+}
+
+/* EMPTY & LOADING */
+.empty-state { text-align: center; padding: 45px 20px; color: var(--text-muted); }
+.empty-state i { font-size: 2.2rem; margin-bottom: 12px; display: block; opacity: 0.4; }
+.loading { text-align: center; padding: 35px; color: var(--text-muted); font-size: 0.88rem; }
+.loading i { font-size: 1.5rem; animation: spin 0.8s linear infinite; display: block; margin-bottom: 8px; color: var(--gold); }
+@keyframes spin { from { transform: rotate(0) } to { transform: rotate(360deg) } }
+
+/* TOAST */
+.toast {
+    position: fixed; bottom: 28px; left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(255, 184, 0, 0.15);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--gold-border);
+    color: #FFE082; padding: 10px 20px; border-radius: 30px;
+    font-size: 0.82rem; font-weight: 700; z-index: 9999;
+    opacity: 0; transition: all 0.3s; white-space: nowrap; pointer-events: none;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.toast.err {
+    background: rgba(255, 23, 68, 0.15);
+    border-color: rgba(255, 23, 68, 0.4);
+    color: #FF8A80;
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/quantri" class="back-btn" title="Quay lại Quản trị"><i class="fa fa-chevron-left"></i></a>
+    <div class="hdr-title">QUẢN LÝ <span>KHÓA TRUYỆN VIP</span></div>
+    <a href="/quantri" class="hdr-btn" title="Quản trị Tài Khoản VIP"><i class="fa-solid fa-crown"></i></a>
+</div>
+
+<div class="page">
+    <!-- Navigation Switch -->
+    <div class="admin-tabs">
+        <a href="/quantri" class="admin-tab">
+            <i class="fa-solid fa-crown"></i> Quản trị tài khoản VIP
+        </a>
+        <a href="/khoatruyenvip" class="admin-tab active">
+            <i class="fa-solid fa-lock"></i> Khóa Chapter VIP
+        </a>
+    </div>
+
+    <!-- Stats Overview -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-num accent" id="statTotalComics">—</div>
+            <div class="stat-lbl">Tổng truyện</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num gold" id="statLockedComics">—</div>
+            <div class="stat-lbl">Truyện có khóa</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-num green" id="statTotalLockedChaps">—</div>
+            <div class="stat-lbl">Tổng chap khóa</div>
+        </div>
+    </div>
+
+    <!-- Comic Selector Card -->
+    <div class="section-card">
+        <div class="card-header">
+            <div class="card-title">
+                <i class="fa-solid fa-book-bookmark"></i> Chọn truyện cần quản lý
+            </div>
+            <div class="card-badge" id="selectedBadge">Chưa chọn</div>
+        </div>
+
+        <div class="selector-wrap">
+            <select class="comic-select" id="comicSelect" onchange="onSelectComic()">
+                <option value="">-- Đang nạp danh sách truyện... --</option>
+            </select>
+            <i class="fa-solid fa-chevron-down"></i>
+        </div>
+
+        <!-- Selected Comic Info Banner -->
+        <div class="comic-info-banner" id="comicInfoBanner">
+            <img src="" class="cib-cover" id="cibCover" alt="Cover">
+            <div class="cib-meta">
+                <div class="cib-name" id="cibName">Tên truyện</div>
+                <div class="cib-stats">
+                    <span><i class="fa-solid fa-layer-group"></i> Tổng: <b id="cibTotal">0</b> chap</span>
+                    <span><i class="fa-solid fa-lock"></i> Khóa VIP: <b id="cibLocked">0</b></span>
+                    <span><i class="fa-solid fa-lock-open"></i> Miễn phí: <b id="cibFree">0</b></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Batch Actions (Active when a comic is chosen) -->
+        <div class="batch-box" id="batchBox" style="display:none">
+            <div class="batch-title">
+                <i class="fa-solid fa-bolt"></i> Thao tác nhanh cho truyện này
+            </div>
+            <div class="batch-buttons">
+                <button class="btn-batch btn-batch-lock" onclick="batchAction('lock_all')">
+                    <i class="fa-solid fa-lock"></i> Khóa tất cả
+                </button>
+                <button class="btn-batch btn-batch-unlock" onclick="batchAction('unlock_all')">
+                    <i class="fa-solid fa-lock-open"></i> Mở khóa tất cả
+                </button>
+                <button class="btn-batch btn-batch-lock" onclick="batchAction('lock_latest', 5)">
+                    <i class="fa-solid fa-shield-halved"></i> Khóa 5 chap mới
+                </button>
+                <button class="btn-batch btn-batch-lock" onclick="batchAction('lock_latest', 10)">
+                    <i class="fa-solid fa-shield-halved"></i> Khóa 10 chap mới
+                </button>
+            </div>
+
+            <!-- Range Lock -->
+            <div class="range-form">
+                <span>Khóa từ chap:</span>
+                <input type="number" class="range-input" id="rangeFrom" placeholder="Từ" min="0" step="any">
+                <span>đến:</span>
+                <input type="number" class="range-input" id="rangeTo" placeholder="Đến" min="0" step="any">
+                <button class="btn-range-apply" onclick="applyRangeLock()">
+                    <i class="fa-solid fa-check"></i> Áp dụng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chapter Management Section -->
+    <div id="chapterSection" style="display:none">
+        <div class="toolbar-row">
+            <div class="search-chap-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchChapInput" placeholder="Tìm số chương (VD: 01, 10)..." oninput="renderChapters()">
+            </div>
+        </div>
+
+        <div class="filter-pills">
+            <button class="filter-pill active" onclick="setChapFilter('all')">Tất cả (<span id="countAll">0</span>)</button>
+            <button class="filter-pill" onclick="setChapFilter('locked')"><i class="fa-solid fa-lock"></i> Đã khóa (<span id="countLocked">0</span>)</button>
+            <button class="filter-pill" onclick="setChapFilter('free')"><i class="fa-solid fa-lock-open"></i> Miễn phí (<span id="countFree">0</span>)</button>
+        </div>
+
+        <!-- Chapter Items List -->
+        <div class="chap-list" id="chapterList"></div>
+    </div>
+
+    <div id="promptSelectComic" class="empty-state">
+        <i class="fa-solid fa-hand-pointer"></i>
+        Vui lòng chọn 1 bộ truyện ở danh sách phía trên để quản lý khóa chapter.
+    </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+let allComics = [];
+let currentComic = null;
+let currentFilter = 'all';
+
+function showToast(msg, isErr = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast show' + (isErr ? ' err' : '');
+    clearTimeout(t._t);
+    t._t = setTimeout(() => { t.className = 'toast'; }, 2500);
+}
+
+async function loadData() {
+    try {
+        const r = await fetch('/api/admin/comics_with_chapters');
+        const d = await r.json();
+        if (!d.ok) {
+            showToast(d.msg || 'Lỗi tải dữ liệu!', true);
+            return;
+        }
+        allComics = d.comics || [];
+        updateStats();
+        populateSelect();
+    } catch (e) {
+        showToast('Lỗi kết nối tới máy chủ!', true);
+    }
+}
+
+function updateStats() {
+    const totalComics = allComics.length;
+    let lockedComics = 0;
+    let totalLockedChaps = 0;
+
+    allComics.forEach(c => {
+        if (c.locked_count > 0) lockedComics++;
+        totalLockedChaps += (c.locked_count || 0);
+    });
+
+    document.getElementById('statTotalComics').textContent = totalComics;
+    document.getElementById('statLockedComics').textContent = lockedComics;
+    document.getElementById('statTotalLockedChaps').textContent = totalLockedChaps;
+}
+
+function populateSelect() {
+    const sel = document.getElementById('comicSelect');
+    if (!allComics.length) {
+        sel.innerHTML = '<option value="">Không có truyện nào trong hệ thống</option>';
+        return;
+    }
+
+    let html = '<option value="">-- Chọn một bộ truyện (' + allComics.length + ' truyện) --</option>';
+    allComics.forEach(c => {
+        const lockBadge = c.locked_count > 0 ? ` [🔒 Khóa ${c.locked_count}/${c.total_chaps}]` : ` [🔓 ${c.total_chaps} chap]`;
+        html += `<option value="${escapeHtml(c.name)}">${escapeHtml(c.name)}${lockBadge}</option>`;
+    });
+    sel.innerHTML = html;
+
+    // Auto select first if URL param exists
+    const urlParams = new URLSearchParams(window.location.search);
+    const targetComic = urlParams.get('comic');
+    if (targetComic) {
+        const found = allComics.find(c => c.name === targetComic || c.slug === targetComic);
+        if (found) {
+            sel.value = found.name;
+            onSelectComic();
+        }
+    }
+}
+
+function onSelectComic() {
+    const selName = document.getElementById('comicSelect').value;
+    if (!selName) {
+        currentComic = null;
+        document.getElementById('comicInfoBanner').style.display = 'none';
+        document.getElementById('batchBox').style.display = 'none';
+        document.getElementById('chapterSection').style.display = 'none';
+        document.getElementById('promptSelectComic').style.display = 'block';
+        document.getElementById('selectedBadge').textContent = 'Chưa chọn';
+        return;
+    }
+
+    currentComic = allComics.find(c => c.name === selName);
+    if (!currentComic) return;
+
+    // Update Banner
+    document.getElementById('selectedBadge').textContent = `${currentComic.locked_count}/${currentComic.total_chaps} khóa`;
+    document.getElementById('cibName').textContent = currentComic.name;
+    document.getElementById('cibTotal').textContent = currentComic.total_chaps;
+    document.getElementById('cibLocked').textContent = currentComic.locked_count;
+    document.getElementById('cibFree').textContent = currentComic.total_chaps - currentComic.locked_count;
+    
+    const coverImg = document.getElementById('cibCover');
+    coverImg.src = `/static/comics/${encodeURIComponent(currentComic.name)}/cover${currentComic.cover_ext || '.jpg'}`;
+    coverImg.onerror = function() {
+        this.src = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAd4NcbdQhuMaj2RbRLK6C2GUl1BUpUmeHrFjV8ZFxP5-IS1brcJ6mTCyKNTXqcrO-9IkU_HtzzLGnRUKnGRbecX-wlnDf_yU9pNLMxGnhVNYmZkKw6U2hY2t_zNrYVmSSJbJ6Ild92n2g_Ra3R7KPEFQ4M8zEQzTghbZGBP2JlvCkntyPVa4N1n1RBUw/s274/1770133489964e5329cd8aea0b22e7e5e0c9383f13963107e7ca8.jpg';
+    };
+
+    document.getElementById('comicInfoBanner').style.display = 'flex';
+    document.getElementById('batchBox').style.display = 'block';
+    document.getElementById('chapterSection').style.display = 'block';
+    document.getElementById('promptSelectComic').style.display = 'none';
+
+    renderChapters();
+}
+
+function setChapFilter(f) {
+    currentFilter = f;
+    document.querySelectorAll('.filter-pill').forEach((btn, i) => {
+        const filters = ['all', 'locked', 'free'];
+        btn.classList.toggle('active', filters[i] === f);
+    });
+    renderChapters();
+}
+
+function renderChapters() {
+    if (!currentComic) return;
+
+    const q = (document.getElementById('searchChapInput').value || '').toLowerCase().trim();
+    const chaps = currentComic.chapters || [];
+
+    const total = chaps.length;
+    const lockedCount = chaps.filter(c => c.is_locked).length;
+    const freeCount = total - lockedCount;
+
+    document.getElementById('countAll').textContent = total;
+    document.getElementById('countLocked').textContent = lockedCount;
+    document.getElementById('countFree').textContent = freeCount;
+    document.getElementById('cibLocked').textContent = lockedCount;
+    document.getElementById('cibFree').textContent = freeCount;
+    document.getElementById('selectedBadge').textContent = `${lockedCount}/${total} khóa`;
+
+    let filtered = chaps;
+    if (currentFilter === 'locked') filtered = filtered.filter(c => c.is_locked);
+    else if (currentFilter === 'free') filtered = filtered.filter(c => !c.is_locked);
+
+    if (q) {
+        filtered = filtered.filter(c => c.name.toLowerCase().includes(q) || c.id.toLowerCase().includes(q));
+    }
+
+    const listEl = document.getElementById('chapterList');
+    if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state"><i class="fa-solid fa-filter-circle-xmark"></i>Không tìm thấy chapter phù hợp</div>`;
+        return;
+    }
+
+    listEl.innerHTML = filtered.map(ch => {
+        const isLocked = ch.is_locked;
+        const iconClass = isLocked ? 'locked' : 'free';
+        const icon = isLocked ? '<i class="fa-solid fa-lock"></i>' : '<i class="fa-solid fa-lock-open"></i>';
+        const statusTag = isLocked 
+            ? '<span class="chap-status-tag locked"><i class="fa-solid fa-crown" style="font-size:.65rem"></i> Khóa VIP</span>'
+            : '<span class="chap-status-tag free"><i class="fa-solid fa-circle-check" style="font-size:.65rem"></i> Miễn phí</span>';
+
+        const actionBtn = isLocked
+            ? `<button class="chap-action-btn btn-toggle-unlock" onclick="toggleChapterLock('${escapeAttr(ch.id)}', false)">
+                 <i class="fa-solid fa-lock-open"></i> Mở khóa
+               </button>`
+            : `<button class="chap-action-btn btn-toggle-lock" onclick="toggleChapterLock('${escapeAttr(ch.id)}', true)">
+                 <i class="fa-solid fa-lock"></i> Khóa VIP
+               </button>`;
+
+        return `
+        <div class="chap-card ${isLocked ? 'is-locked' : ''}">
+            <div class="chap-left">
+                <div class="chap-icon-badge ${iconClass}">${icon}</div>
+                <div class="chap-name-wrap">
+                    <div class="chap-title-text">${escapeHtml(ch.name)}</div>
+                    <div>${statusTag}</div>
+                </div>
+            </div>
+            ${actionBtn}
+        </div>`;
+    }).join('');
+}
+
+async function toggleChapterLock(chapId, newLockState) {
+    if (!currentComic) return;
+    try {
+        const r = await fetch('/api/admin/toggle_lock_chapter', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                comic: currentComic.name,
+                chap: chapId,
+                lock: newLockState
+            })
+        });
+        const d = await r.json();
+        if (d.ok) {
+            showToast(d.msg || 'Đã cập nhật trạng thái chapter!');
+            // Update local state
+            const target = currentComic.chapters.find(c => c.id === chapId || c.raw_id === chapId);
+            if (target) {
+                target.is_locked = d.is_locked;
+            }
+            currentComic.locked_count = d.locked_count;
+            updateStats();
+            renderChapters();
+        } else {
+            showToast(d.msg || 'Lỗi cập nhật!', true);
+        }
+    } catch (e) {
+        showToast('Lỗi kết nối tới máy chủ!', true);
+    }
+}
+
+async function batchAction(action, count = 5) {
+    if (!currentComic) return;
+    const confirmMsg = action === 'lock_all' ? `Khóa VIP TOÀN BỘ chapter của truyện "${currentComic.name}"?`
+                     : action === 'unlock_all' ? `Mở khóa TOÀN BỘ chapter của truyện "${currentComic.name}" thành miễn phí?`
+                     : `Khóa VIP ${count} chapter mới nhất của truyện "${currentComic.name}"?`;
+
+    if (!confirm(confirmMsg)) return;
+
+    try {
+        const r = await fetch('/api/admin/batch_lock_chapters', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                comic: currentComic.name,
+                action: action,
+                count: count
+            })
+        });
+        const d = await r.json();
+        if (d.ok) {
+            showToast(d.msg || 'Đã cập nhật hàng loạt thành công!');
+            // Update chapters lock list
+            const lockedSet = new Set(d.locked_chapters || []);
+            currentComic.chapters.forEach(ch => {
+                ch.is_locked = lockedSet.has(ch.id) || lockedSet.has(ch.raw_id);
+            });
+            currentComic.locked_count = d.locked_count;
+            updateStats();
+            renderChapters();
+        } else {
+            showToast(d.msg || 'Lỗi thao tác!', true);
+        }
+    } catch (e) {
+        showToast('Lỗi kết nối máy chủ!', true);
+    }
+}
+
+async function applyRangeLock() {
+    if (!currentComic) return;
+    const fromVal = document.getElementById('rangeFrom').value;
+    const toVal = document.getElementById('rangeTo').value;
+
+    if (fromVal === '' || toVal === '') {
+        showToast('Vui lòng nhập đầy đủ khoảng chương (từ... đến...)', true);
+        return;
+    }
+
+    if (!confirm(`Khóa VIP tất cả các chương từ ${fromVal} đến ${toVal} của truyện "${currentComic.name}"?`)) return;
+
+    try {
+        const r = await fetch('/api/admin/batch_lock_chapters', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                comic: currentComic.name,
+                action: 'lock_range',
+                from_chap: fromVal,
+                to_chap: toVal
+            })
+        });
+        const d = await r.json();
+        if (d.ok) {
+            showToast(d.msg || 'Đã áp dụng khóa theo khoảng!');
+            const lockedSet = new Set(d.locked_chapters || []);
+            currentComic.chapters.forEach(ch => {
+                ch.is_locked = lockedSet.has(ch.id) || lockedSet.has(ch.raw_id);
+            });
+            currentComic.locked_count = d.locked_count;
+            updateStats();
+            renderChapters();
+        } else {
+            showToast(d.msg || 'Lỗi áp dụng khóa khoảng!', true);
+        }
+    } catch (e) {
+        showToast('Lỗi kết nối máy chủ!', true);
+    }
+}
+
+function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function escapeAttr(s) {
+    return String(s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+loadData();
+</script>
+</body>
+</html>

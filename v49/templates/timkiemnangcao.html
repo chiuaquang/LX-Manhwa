@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tìm kiếm nâng cao | LX MANHWA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg:          #09080E;
+            --bg2:         #0D0B18;
+            --surface:     #110F1C;
+            --card:        #151225;
+            --card-hover:  #1C1935;
+            --border:      rgba(220, 30, 60, 0.12);
+            --border-glow: rgba(255, 23, 68, 0.35);
+            --accent:   #FF1744;
+            --accent2:  #FF5252;
+            --gold:     #FFB800;
+            --lavender: #C4B5FD;
+            --cyan:     #22D3EE;
+            --green:    #10B981;
+            --orange:   #F59E0B;
+            --text:       #F0ECFF;
+            --text-dim:   #7A7590;
+            --text-muted: #3C3850;
+            --radius:    14px;
+            --radius-sm: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 55% 40% at 90% 5%,  rgba(255,23,68,0.07)   0%, transparent 60%),
+                radial-gradient(ellipse 40% 45% at 5%  90%, rgba(196,181,253,0.06) 0%, transparent 60%);
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ══ HEADER ══ */
+        .header {
+            background: rgba(9, 8, 14, 0.93);
+            backdrop-filter: blur(24px);
+            position: sticky; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(220,30,60,0.12);
+        }
+        .header::after {
+            content: '';
+            position: absolute; bottom: -1px; left: 0; right: 0; height: 1.5px;
+            background: linear-gradient(90deg, transparent 0%, var(--accent) 25%, var(--gold) 50%, var(--accent) 75%, transparent 100%);
+            background-size: 200% 100%;
+            animation: hdr-sweep 5s linear infinite;
+        }
+        @keyframes hdr-sweep { 0% { background-position: -100% 0; } 100% { background-position: 200% 0; } }
+        .header-main {
+            padding: 0 16px; height: 58px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .logo-wrap { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .logo-badge {
+            width: 42px; height: 42px; border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #C4001A);
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 0 22px rgba(255,23,68,0.45);
+            border: 2px solid rgba(255,23,68,0.5); overflow: hidden; flex-shrink: 0;
+        }
+        .logo-badge img { width: 100%; height: 100%; object-fit: cover; border-radius: 10px; }
+        .logo-text-wrap { display: flex; flex-direction: column; line-height: 1; }
+        .logo-line1 { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; letter-spacing: 4px; color: var(--text); }
+        .logo-line1 span { color: var(--accent); }
+        .logo-line2 { font-size: 0.5rem; letter-spacing: 3px; font-weight: 600; color: var(--text-muted); margin-top: 1px; }
+        .header-right { display: flex; align-items: center; gap: 3px; }
+        .hbtn {
+            width: 40px; height: 40px; border-radius: 10px;
+            display: flex; align-items: center; justify-content: center;
+            color: var(--text-dim); cursor: pointer; transition: all 0.22s;
+            text-decoration: none; border: none; background: none;
+        }
+        .hbtn:hover { background: rgba(255,23,68,0.1); color: var(--accent); }
+        .hbtn i { font-size: 1rem; }
+
+        /* ══ MAIN LAYOUT ══ */
+        .page-wrap {
+            max-width: 680px; margin: 0 auto;
+            padding: 16px 14px 120px;
+            position: relative; z-index: 1;
+        }
+
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 1rem; font-weight: 800;
+            letter-spacing: 1.5px; color: var(--text);
+            margin-bottom: 16px;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .page-title i { color: var(--accent); }
+
+        /* ══ SECTION CARD ══ */
+        .section-card {
+            background: var(--surface);
+            border: 1px solid rgba(255,23,68,0.1);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+        .section-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.78rem; font-weight: 800;
+            letter-spacing: 1.5px; color: var(--text);
+            margin-bottom: 12px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .section-label .count-badge {
+            font-family: 'Outfit', sans-serif;
+            font-size: 0.68rem; font-weight: 500;
+            color: var(--text-muted); letter-spacing: 0;
+        }
+
+        /* ══ SEARCH INPUT ══ */
+        .search-input-wrap {
+            display: flex; align-items: center;
+            background: var(--card);
+            border: 1.5px solid rgba(255,23,68,0.16);
+            border-radius: 12px; padding: 0 14px; gap: 10px;
+            transition: all 0.25s;
+        }
+        .search-input-wrap:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255,23,68,0.1);
+        }
+        .search-input-wrap i { color: var(--text-muted); font-size: 0.9rem; }
+        .search-input-wrap input {
+            flex: 1; background: none; border: none;
+            padding: 13px 0; color: var(--text);
+            outline: none; font-size: 0.9rem; font-family: 'Outfit', sans-serif;
+        }
+        .search-input-wrap input::placeholder { color: var(--text-muted); }
+
+        /* ══ MODE ROW ══ */
+        .mode-row {
+            display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+        }
+        .mode-btn {
+            display: flex; align-items: center; gap: 6px;
+            padding: 5px 12px; border-radius: 20px;
+            border: 1.5px solid rgba(255,255,255,0.08);
+            background: var(--card);
+            cursor: pointer; font-size: 0.78rem; font-weight: 600;
+            color: var(--text-dim); transition: all 0.15s; user-select: none;
+            font-family: 'Outfit', sans-serif;
+        }
+        .mode-btn .dot {
+            width: 14px; height: 14px; border-radius: 3px;
+            border: 1.5px solid rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; flex-shrink: 0;
+        }
+        .mode-btn.active-include {
+            border-color: var(--green); background: rgba(16,185,129,0.1); color: var(--green);
+        }
+        .mode-btn.active-include .dot { background: var(--green); border-color: var(--green); color: #fff; }
+        .mode-btn.active-exclude {
+            border-color: var(--accent); background: rgba(255,23,68,0.1); color: var(--accent);
+        }
+        .mode-btn.active-exclude .dot { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+        /* ══ TAG CHIPS ══ */
+        .tags-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+        .tag-chip {
+            display: flex; align-items: center; gap: 5px;
+            padding: 5px 11px; border-radius: 20px;
+            border: 1.5px solid rgba(255,255,255,0.08);
+            background: var(--card); cursor: pointer;
+            font-size: 0.76rem; color: var(--text-dim);
+            user-select: none; transition: all 0.15s;
+        }
+        .tag-chip:hover { border-color: rgba(255,23,68,0.3); color: var(--text); }
+        .tag-chip.included { border-color: var(--green); background: rgba(16,185,129,0.1); color: var(--green); }
+        .tag-chip.excluded { border-color: var(--accent); background: rgba(255,23,68,0.1); color: var(--accent); }
+        .tag-chip .cb {
+            width: 13px; height: 13px; border-radius: 3px;
+            border: 1.5px solid rgba(255,255,255,0.15);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 9px; flex-shrink: 0;
+        }
+        .tag-chip.included .cb { background: var(--green); border-color: var(--green); color: #fff; }
+        .tag-chip.excluded .cb { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+        /* ══ GROUP CHIPS ══ */
+        .group-chip {
+            display: inline-flex; padding: 5px 13px;
+            border: 1.5px solid rgba(255,255,255,0.08);
+            border-radius: 20px; cursor: pointer;
+            font-size: 0.76rem; background: var(--card);
+            color: var(--text-dim); user-select: none;
+            transition: all 0.15s; margin: 3px 3px 0 0;
+        }
+        .group-chip:hover { border-color: rgba(255,23,68,0.3); color: var(--text); }
+        .group-chip.selected { border-color: var(--accent); background: rgba(255,23,68,0.1); color: var(--accent); font-weight: 600; }
+
+        /* ══ SHOW MORE ══ */
+        .show-more-btn {
+            display: flex; align-items: center; gap: 5px;
+            margin-top: 12px; background: none; border: none;
+            cursor: pointer; color: var(--accent); font-size: 0.78rem;
+            font-weight: 600; font-family: 'Outfit', sans-serif;
+        }
+
+        /* ══ SELECT ══ */
+        .select-row { display: flex; gap: 10px; flex-wrap: wrap; }
+        .filter-select {
+            flex: 1; min-width: 140px;
+            border: 1.5px solid rgba(255,23,68,0.16); border-radius: 10px;
+            padding: 10px 32px 10px 12px; font-size: 0.85rem;
+            color: var(--text); background: var(--card);
+            outline: none; cursor: pointer; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%237A7590' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 10px center;
+            font-family: 'Outfit', sans-serif;
+        }
+        .filter-select:focus { border-color: var(--accent); }
+        .filter-select option { background: #151225; }
+
+        /* ══ ACTION BAR ══ */
+        .actions-bar {
+            display: flex; gap: 10px;
+            position: fixed; bottom: 56px; left: 0; right: 0;
+            padding: 12px 14px;
+            background: rgba(9,8,14,0.97);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255,23,68,0.1);
+            z-index: 800;
+        }
+        .btn-reset {
+            display: flex; align-items: center; gap: 7px;
+            padding: 12px 18px; border-radius: 12px;
+            border: 1.5px solid rgba(255,23,68,0.2);
+            background: rgba(255,23,68,0.06); color: var(--text-dim);
+            cursor: pointer; font-size: 0.85rem; font-weight: 600;
+            font-family: 'Outfit', sans-serif; white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .btn-reset:hover { border-color: var(--accent); color: var(--accent); }
+        .btn-search {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 12px;
+            border: none; border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent), #C4001A);
+            color: #fff; font-size: 0.95rem; font-weight: 700;
+            cursor: pointer; font-family: 'Outfit', sans-serif;
+            box-shadow: 0 4px 20px rgba(255,23,68,0.38);
+            transition: all 0.2s;
+        }
+        .btn-search:hover { box-shadow: 0 6px 28px rgba(255,23,68,0.55); transform: translateY(-1px); }
+        .btn-search:active { transform: translateY(0); }
+        .btn-search.loading { opacity: 0.7; pointer-events: none; }
+
+        /* ══ RESULTS ══ */
+        #results-section { display: none; }
+        .results-header {
+            font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 800;
+            letter-spacing: 1px; color: var(--text);
+            margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .results-header .count { font-family: 'Outfit', sans-serif; color: var(--accent); font-size: 0.8rem; }
+
+        .results-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 10px; margin-bottom: 16px;
+        }
+
+        /* Card giống index.html */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius); overflow: hidden;
+            text-decoration: none; color: var(--text);
+            border: 1px solid rgba(255,23,68,0.08);
+            transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.32s, border-color 0.32s;
+            display: flex; flex-direction: column;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.6), 0 0 20px rgba(255,23,68,0.1); border-color: rgba(255,23,68,0.3); }
+        .card-thumb { position: relative; overflow: hidden; aspect-ratio: 2/3; }
+        .card-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.45s; }
+        .card:hover .card-thumb img { transform: scale(1.06); }
+        .card-thumb::after {
+            content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 50%;
+            background: linear-gradient(transparent, rgba(9,8,14,0.93)); pointer-events: none;
+        }
+        .badge {
+            position: absolute; top: 0; left: 0; padding: 3px 9px;
+            font-size: 0.55rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 1px; border-bottom-right-radius: 9px; z-index: 10;
+            font-family: 'Syne', sans-serif;
+        }
+        .badge-ongoing { background: linear-gradient(135deg,#059669,#10B981); color:#fff; }
+        .badge-end     { background: linear-gradient(135deg,var(--accent),#C4001A); color:#fff; }
+        .badge-pause   { background: linear-gradient(135deg,#B45309,#F59E0B); color:#fff; }
+        .badge-dropped { background: linear-gradient(135deg,#1E40AF,#3B82F6); color:#fff; }
+        .badge-views {
+            position: absolute; bottom: 8px; right: 8px; z-index: 10;
+            display: flex; align-items: center; gap: 4px;
+            background: rgba(0,0,0,0.58); border-radius: 7px; padding: 2px 6px;
+            font-size: 0.62rem; color: #bbb;
+        }
+        .badge-views i { color: var(--accent); font-size: 0.55rem; }
+        .info { padding: 8px; flex: 1; display: flex; flex-direction: column; gap: 5px; }
+        .title {
+            font-size: 0.8rem; font-weight: 700; line-height: 1.35; color: var(--text);
+            display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+            font-family: 'Syne', sans-serif;
+        }
+        .chap-row {
+            display: flex; align-items: center; gap: 6px; padding: 6px 7px;
+            border-radius: 7px; background: #100E1E;
+            border: 1px solid rgba(220,30,60,0.12); border-left: 2px solid rgba(255,23,68,0.25);
+            margin-bottom: 3px; cursor: pointer;
+        }
+        .chap-icon {
+            width: 24px; height: 24px; border-radius: 7px;
+            display: flex; align-items: center; justify-content: center;
+            background: var(--accent); flex-shrink: 0; font-size: 0.6rem; color: #fff;
+            box-shadow: 0 2px 8px rgba(255,23,68,0.4);
+        }
+        .chap-name { font-size: 0.72rem; font-weight: 600; color: var(--text); display: block; }
+        .chap-time { font-size: 0.6rem; color: var(--text-muted); }
+
+        /* Loading */
+        .loading-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .spinner {
+            width: 36px; height: 36px;
+            border: 3px solid rgba(255,23,68,0.15);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+            margin: 0 auto 14px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* Empty state */
+        .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); }
+        .empty-state i { font-size: 2.5rem; color: rgba(255,23,68,0.25); margin-bottom: 12px; display: block; }
+        .empty-state p { font-size: 0.85rem; }
+
+        /* ══ PAGINATION ══ */
+        .pagination {
+            display: flex; justify-content: center; align-items: center;
+            gap: 6px; padding: 12px 0 24px;
+        }
+        .p-link {
+            background: var(--surface); color: var(--text-dim);
+            width: 40px; height: 40px; border-radius: 10px;
+            text-decoration: none; border: 1px solid rgba(255,23,68,0.12);
+            font-size: 0.85rem; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; cursor: pointer; font-family: 'Outfit', sans-serif; font-weight: 600;
+        }
+        .p-link:hover:not(.active):not(.disabled) { border-color: var(--accent); color: var(--accent); background: rgba(255,23,68,0.08); }
+        .p-link.active { background: linear-gradient(135deg, var(--accent), #C4001A); border: none; color: #fff; width: auto; min-width: 68px; padding: 0 12px; }
+        .p-link.disabled { opacity: 0.2; pointer-events: none; }
+
+        /* ══ BOTTOM NAV ══ */
+        .bottom-nav {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: rgba(12,10,22,0.97);
+            backdrop-filter: blur(24px);
+            border-top: 1px solid rgba(255,23,68,0.1);
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            z-index: 900; padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        .bnav-item {
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            padding: 10px 0; text-decoration: none; color: var(--text-muted);
+            font-size: 0.6rem; font-weight: 600; gap: 4px; text-transform: uppercase;
+        }
+        .bnav-item.active { color: var(--accent); }
+        .bnav-item i { font-size: 1.05rem; }
+
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--accent), var(--gold)); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="header-main">
+        <a href="/" class="logo-wrap">
+            <div class="logo-badge">
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg" alt="LX MANHWA">
+            </div>
+            <div class="logo-text-wrap">
+                <div class="logo-line1">LX<span>MANHWA</span></div>
+                <div class="logo-line2">Đọc truyện miễn phí</div>
+            </div>
+        </a>
+        <div class="header-right">
+            <a href="/" class="hbtn" title="Trang chủ"><i class="fa-solid fa-house"></i></a>
+            <a href="/theloai" class="hbtn" title="Thể loại"><i class="fa-solid fa-tags"></i></a>
+        </div>
+    </div>
+</div>
+
+<!-- MAIN -->
+<div class="page-wrap">
+    <div class="page-title">
+        <i class="fa-solid fa-sliders"></i>
+        TÌM KIẾM NÂNG CAO
+    </div>
+
+    <!-- Search input -->
+    <div class="section-card">
+        <div class="search-input-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="search-input" placeholder="Nhập tên truyện, tác giả...">
+        </div>
+    </div>
+
+    <!-- Thể loại -->
+    <div class="section-card">
+        <div class="section-label">
+            THỂ LOẠI
+        </div>
+        <div class="mode-row">
+            <div class="mode-btn active-include" id="mode-include" onclick="setMode('include')">
+                <div class="dot">✓</div> Bao gồm
+            </div>
+            <div class="mode-btn" id="mode-exclude" onclick="setMode('exclude')">
+                <div class="dot">✕</div> Loại trừ
+            </div>
+            <div class="mode-btn" id="mode-none" onclick="clearAllTags()">
+                <div class="dot"></div> Không chọn
+            </div>
+        </div>
+        <div class="tags-grid" id="genre-tags">
+            <div style="color:var(--text-muted);font-size:0.8rem;">Đang tải thể loại...</div>
+        </div>
+    </div>
+
+    <!-- Nhóm dịch -->
+    <div class="section-card">
+        <div class="section-label">
+            NHÓM DỊCH / DỊCH GIẢ
+            <span class="count-badge" id="group-count-label"></span>
+        </div>
+        <div id="group-chips-wrap">
+            <div style="color:var(--text-muted);font-size:0.8rem;">Đang tải nhóm dịch...</div>
+        </div>
+        <button class="show-more-btn" id="show-more-btn" onclick="toggleGroups()" style="display:none;">
+            <i class="fa-solid fa-chevron-down"></i> Xem thêm
+        </button>
+    </div>
+
+    <!-- Sắp xếp & Trạng thái -->
+    <div class="section-card">
+        <div class="section-label">SẮP XẾP & TRẠNG THÁI</div>
+        <div class="select-row">
+            <select class="filter-select" id="sort-select">
+                <option value="new">Mới cập nhật</option>
+                <option value="views">Xem nhiều nhất</option>
+            </select>
+            <select class="filter-select" id="status-select">
+                <option value="">Tất cả trạng thái</option>
+                <option value="Đang tiến hành">Đang tiến hành</option>
+                <option value="Hoàn thành">Hoàn thành</option>
+                <option value="Tạm dừng">Tạm dừng</option>
+                <option value="Dừng dịch">Dừng dịch</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div id="results-section">
+        <div class="results-header">
+            <i class="fa-solid fa-fire" style="color:var(--accent)"></i>
+            KẾT QUẢ
+            <span class="count" id="result-count"></span>
+        </div>
+        <div id="results-loading" class="loading-state" style="display:none;">
+            <div class="spinner"></div>
+            Đang tìm kiếm...
+        </div>
+        <div class="results-grid" id="results-grid"></div>
+        <div class="pagination" id="pagination"></div>
+    </div>
+</div>
+
+<!-- ACTION BAR -->
+<div class="actions-bar">
+    <button class="btn-reset" onclick="resetAll()">
+        <i class="fa-solid fa-rotate-left"></i> Đặt lại
+    </button>
+    <button class="btn-search" id="btn-search" onclick="doSearch(1)">
+        <i class="fa-solid fa-magnifying-glass"></i> Tìm Kiếm
+    </button>
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item"><i class="fa-solid fa-house"></i> Trang chủ</a>
+    <a href="/theodoi" class="bnav-item"><i class="fa-solid fa-bookmark"></i> Theo dõi</a>
+    <a href="/lichsu" class="bnav-item"><i class="fa-solid fa-clock-rotate-left"></i> Lịch sử</a>
+    <a href="/theloai" class="bnav-item"><i class="fa-solid fa-tags"></i> Thể loại</a>
+</nav>
+
+<script>
+// ═══════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════
+let tagStates   = {};   // { tagName: 'include' | 'exclude' }
+let currentMode = 'include';
+let selectedGroups = new Set();
+let allGroups   = [];
+let groupsExpanded = false;
+const GROUPS_INITIAL = 10;
+let currentPage = 1;
+let totalResults = 0;
+const PAGE_SIZE = 20;
+
+// ═══════════════════════════════════════════
+// LOAD TAGS FROM API
+// ═══════════════════════════════════════════
+async function loadTags() {
+    try {
+        const res  = await fetch('/api/tags', { cache: 'no-store' });
+        const data = await res.json();
+        // data = [{tag, count}, ...]
+        const tags = data.map(d => d.tag).filter(Boolean);
+        renderGenreTags(tags);
+    } catch (e) {
+        // Fallback nếu API lỗi
+        const fallback = ['Adult','Comedy','Drama','Ecchi','Fantasy','Harem','HaremEcchi',
+            'group','hệ thống','isekai','không che','kimono','lolicon','maid','Manga',
+            'manhua','Manhwa','Mature','MILF','monster','NTR','nurse','old man',
+            'Oneshot','romance','Schoollife','Slice of Life','Smut','Lãng Mạn'];
+        renderGenreTags(fallback);
+    }
+}
+
+// ═══════════════════════════════════════════
+// LOAD GROUPS — từ dữ liệu truyện
+// ═══════════════════════════════════════════
+async function loadGroups() {
+    try {
+        const res  = await fetch('/api/all_groups', { cache: 'no-store' });
+        const data = await res.json();
+        allGroups = data.all || [];
+        renderGroups();
+    } catch(e) {
+        allGroups = [];
+        document.getElementById('group-chips-wrap').innerHTML = '<div style="color:var(--text-muted);font-size:0.8rem;">Không tải được nhóm dịch.</div>';
+    }
+}
+
+// ═══════════════════════════════════════════
+// RENDER TAGS
+// ═══════════════════════════════════════════
+function renderGenreTags(tags) {
+    const container = document.getElementById('genre-tags');
+    container.innerHTML = '';
+    tags.forEach(g => {
+        const state = tagStates[g];
+        const chip  = document.createElement('div');
+        chip.className = 'tag-chip' + (state === 'include' ? ' included' : state === 'exclude' ? ' excluded' : '');
+        chip.innerHTML  = `<div class="cb">${state === 'include' ? '✓' : state === 'exclude' ? '✕' : ''}</div>${g}`;
+        chip.onclick    = () => toggleTag(g, tags);
+        container.appendChild(chip);
+    });
+}
+
+function toggleTag(genre, tags) {
+    const state = tagStates[genre];
+    if (!state) tagStates[genre] = currentMode;
+    else if (state === currentMode) delete tagStates[genre];
+    else tagStates[genre] = currentMode;
+    renderGenreTags(tags || getCurrentTagList());
+}
+
+function getCurrentTagList() {
+    return [...document.querySelectorAll('#genre-tags .tag-chip')].map(c => c.textContent.trim());
+}
+
+function clearAllTags() {
+    tagStates = {};
+    const tags = getCurrentTagList();
+    renderGenreTags(tags);
+}
+
+// ═══════════════════════════════════════════
+// MODE
+// ═══════════════════════════════════════════
+function setMode(mode) {
+    currentMode = mode;
+    document.getElementById('mode-include').className = 'mode-btn' + (mode === 'include' ? ' active-include' : '');
+    document.getElementById('mode-include').querySelector('.dot').textContent = mode === 'include' ? '✓' : '';
+    document.getElementById('mode-exclude').className = 'mode-btn' + (mode === 'exclude' ? ' active-exclude' : '');
+    document.getElementById('mode-exclude').querySelector('.dot').textContent = mode === 'exclude' ? '✕' : '';
+    document.getElementById('mode-none').className = 'mode-btn';
+    document.getElementById('mode-none').querySelector('.dot').textContent = '';
+}
+
+// ═══════════════════════════════════════════
+// RENDER GROUPS
+// ═══════════════════════════════════════════
+function renderGroups() {
+    const wrap  = document.getElementById('group-chips-wrap');
+    const btn   = document.getElementById('show-more-btn');
+    const label = document.getElementById('group-count-label');
+    label.textContent = allGroups.length + ' nhóm';
+
+    if (!allGroups.length) {
+        wrap.innerHTML = '<div style="color:var(--text-muted);font-size:0.8rem;">Chưa có nhóm dịch.</div>';
+        btn.style.display = 'none';
+        return;
+    }
+
+    const list = groupsExpanded ? allGroups : allGroups.slice(0, GROUPS_INITIAL);
+    wrap.innerHTML = '';
+    list.forEach(g => {
+        const chip = document.createElement('div');
+        chip.className = 'group-chip' + (selectedGroups.has(g) ? ' selected' : '');
+        chip.textContent = g;
+        chip.onclick = () => {
+            if (selectedGroups.has(g)) selectedGroups.delete(g);
+            else selectedGroups.add(g);
+            renderGroups();
+        };
+        wrap.appendChild(chip);
+    });
+
+    if (allGroups.length > GROUPS_INITIAL) {
+        btn.style.display = 'flex';
+        if (groupsExpanded) {
+            btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Thu gọn';
+        } else {
+            btn.innerHTML = `<i class="fa-solid fa-chevron-down"></i> Xem thêm (${allGroups.length - GROUPS_INITIAL})`;
+        }
+    } else {
+        btn.style.display = 'none';
+    }
+}
+
+function toggleGroups() {
+    groupsExpanded = !groupsExpanded;
+    renderGroups();
+}
+
+// ═══════════════════════════════════════════
+// RESET
+// ═══════════════════════════════════════════
+function resetAll() {
+    tagStates = {};
+    selectedGroups = new Set();
+    currentMode = 'include';
+    document.getElementById('search-input').value = '';
+    document.getElementById('sort-select').value   = 'new';
+    document.getElementById('status-select').value = '';
+    setMode('include');
+    const tags = getCurrentTagList();
+    renderGenreTags(tags);
+    renderGroups();
+    document.getElementById('results-section').style.display = 'none';
+}
+
+// ═══════════════════════════════════════════
+// SEARCH — dùng /api/list_comics + filter phía client
+// ═══════════════════════════════════════════
+let _allComicsCache  = null;
+let _cacheTs         = 0;
+const CACHE_TTL_MS   = 90000; // 90s
+
+async function getAllComics() {
+    const now = Date.now();
+    if (_allComicsCache && (now - _cacheTs) < CACHE_TTL_MS) return _allComicsCache;
+    // Lấy tất cả truyện (lấy nhiều page)
+    const first = await fetch('/api/list_comics?page=1', { cache: 'no-store' }).then(r => r.json());
+    const total_pages = first.total_pages || 1;
+    let all = first.comics || [];
+    if (total_pages > 1) {
+        const fetches = [];
+        for (let p = 2; p <= Math.min(total_pages, 50); p++) {
+            fetches.push(fetch(`/api/list_comics?page=${p}`, {cache:'no-store'}).then(r=>r.json()).then(d=>d.comics||[]));
+        }
+        const rest = await Promise.all(fetches);
+        rest.forEach(arr => all = all.concat(arr));
+    }
+    _allComicsCache = all;
+    _cacheTs = now;
+    return all;
+}
+
+async function doSearch(page) {
+    currentPage = page || 1;
+    const section = document.getElementById('results-section');
+    section.style.display = 'block';
+    document.getElementById('results-loading').style.display = 'block';
+    document.getElementById('results-grid').innerHTML = '';
+    document.getElementById('pagination').innerHTML  = '';
+    const btn = document.getElementById('btn-search');
+    btn.classList.add('loading');
+
+    try {
+        const all = await getAllComics();
+        const q   = document.getElementById('search-input').value.trim().toLowerCase();
+        const status   = document.getElementById('status-select').value;
+        const sortBy   = document.getElementById('sort-select').value;
+
+        const includeTags = Object.entries(tagStates).filter(([,v]) => v==='include').map(([k]) => k.toLowerCase());
+        const excludeTags = Object.entries(tagStates).filter(([,v]) => v==='exclude').map(([k]) => k.toLowerCase());
+        const selGroups   = [...selectedGroups].map(g => g.toLowerCase());
+
+        let filtered = all.filter(c => {
+            // Tìm tên
+            if (q && !c.name.toLowerCase().includes(q) && !(c.other_name||'').toLowerCase().includes(q)) return false;
+            // Trạng thái
+            if (status) {
+                const sv = (c.status || '').trim();
+                if (status === 'Đang tiến hành') {
+                    if (['Hoàn thành','Tạm dừng','Dừng dịch'].includes(sv)) return false;
+                } else {
+                    if (sv !== status) return false;
+                }
+            }
+            // Include tags
+            const cTags = (c.tags || []).map(t => t.toLowerCase());
+            for (const t of includeTags) { if (!cTags.some(ct => ct.includes(t) || t.includes(ct))) return false; }
+            // Exclude tags
+            for (const t of excludeTags) { if (cTags.some(ct => ct.includes(t) || t.includes(ct))) return false; }
+            // Groups
+            if (selGroups.length) {
+                const cGroups = [...(c.trans||'').split(','), ...(c.translator||'').split(',')].map(g => g.trim().toLowerCase()).filter(Boolean);
+                const match = selGroups.some(sg => cGroups.some(cg => cg.includes(sg) || sg.includes(cg)));
+                if (!match) return false;
+            }
+            return true;
+        });
+
+        // Sort
+        if (sortBy === 'views') filtered.sort((a,b) => (b.views||0) - (a.views||0));
+        else filtered.sort((a,b) => (b.timestamp||0) - (a.timestamp||0));
+
+        totalResults = filtered.length;
+        const start  = (currentPage - 1) * PAGE_SIZE;
+        const page_items = filtered.slice(start, start + PAGE_SIZE);
+        const totalPages = Math.max(1, Math.ceil(totalResults / PAGE_SIZE));
+
+        document.getElementById('result-count').textContent = `(${totalResults} truyện)`;
+        document.getElementById('results-loading').style.display = 'none';
+
+        if (!page_items.length) {
+            document.getElementById('results-grid').innerHTML = `
+                <div class="empty-state" style="grid-column:span 2">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <p>Không tìm thấy truyện phù hợp.<br>Thử thay đổi bộ lọc.</p>
+                </div>`;
+        } else {
+            document.getElementById('results-grid').innerHTML = page_items.map(c => buildCard(c)).join('');
+            updateReadStatus();
+        }
+
+        renderPagination(currentPage, totalPages);
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } catch(e) {
+        document.getElementById('results-loading').style.display = 'none';
+        document.getElementById('results-grid').innerHTML = `<div class="empty-state" style="grid-column:span 2"><i class="fa-solid fa-circle-exclamation"></i><p>Lỗi tải dữ liệu: ${e.message}</p></div>`;
+    }
+    btn.classList.remove('loading');
+}
+
+function getStatusData(status) {
+    const s = (status || '').trim();
+    if (s === 'Hoàn thành')     return { cls: 'end',     label: 'End' };
+    if (s === 'Tạm dừng')       return { cls: 'pause',   label: 'Tạm dừng' };
+    if (s === 'Dừng dịch')      return { cls: 'dropped', label: 'Dừng dịch' };
+    if (s === 'Đang tiến hành') return { cls: 'ongoing', label: 'Tiến hành' };
+    return null;
+}
+
+function buildCard(c) {
+    const st = getStatusData(c.status);
+    const isOngoing = !['Hoàn thành','Tạm dừng','Dừng dịch'].includes((c.status||'').trim());
+    let chapsHTML = '';
+    (c.chaps||[]).slice(0,2).forEach((ch, i) => {
+        const isSS      = /^side\s*story/i.test(ch.name);
+        const isOne     = /one\s*shot/i.test(ch.name);
+        const rawName   = (ch.name.toLowerCase().includes('chương') || isSS || isOne) ? ch.name : `Chương ${ch.name}`;
+        const name      = rawName.split(' - ')[0].trim();
+        chapsHTML += `
+            <a href="/doc/${c.real_name}/${ch.id}" style="text-decoration:none;">
+                <div class="chap-row" data-comic="${c.name}" data-chap="${ch.id}">
+                    <div class="chap-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <div style="flex:1;min-width:0;">
+                        <div class="chap-name">${name}</div>
+                        <div class="chap-time">${ch.time||'Vừa cập nhật'}</div>
+                    </div>
+                </div>
+            </a>`;
+    });
+    return `
+        <div class="card" data-id="${c.real_name}">
+            <div class="card-thumb">
+                ${st ? `<div class="badge badge-${st.cls}">${st.label}</div>` : ''}
+                <a href="/truyen/${c.real_name}">
+                    <img src="/static/comics/${c.real_name}/cover.jpg?v=${c.cover_mtime||c.timestamp||0}"
+                         loading="lazy"
+                         onerror="this.src='https://via.placeholder.com/200x300?text=No+Cover'">
+                </a>
+                <div class="badge-views">
+                    <i class="fa-solid fa-eye"></i>
+                    <span>${c.views||'—'}</span>
+                </div>
+            </div>
+            <div class="info">
+                <a href="/truyen/${c.real_name}" style="text-decoration:none;">
+                    <div class="title">${c.name}</div>
+                </a>
+                ${chapsHTML}
+            </div>
+        </div>`;
+}
+
+function updateReadStatus() {
+    document.querySelectorAll('.chap-row').forEach(row => {
+        const comic  = row.dataset.comic;
+        const chapId = row.dataset.chap;
+        if (!comic || !chapId) return;
+        const hist = JSON.parse(localStorage.getItem('read_history_' + comic) || '[]');
+        if (hist.includes(chapId)) row.style.opacity = '0.35';
+    });
+}
+
+// ═══════════════════════════════════════════
+// PAGINATION
+// ═══════════════════════════════════════════
+function renderPagination(current, total) {
+    const container = document.getElementById('pagination');
+    if (total <= 1) { container.innerHTML = ''; return; }
+    let html = '';
+    html += `<div class="p-link ${current<=1?'disabled':''}" onclick="doSearch(${current-1})"><i class="fa-solid fa-angle-left"></i></div>`;
+
+    const show = new Set([1, current-1, current, current+1, total]);
+    let prev = null;
+    [...show].filter(p => p>=1 && p<=total).sort((a,b)=>a-b).forEach(p => {
+        if (prev && p-prev > 1) html += '<div style="color:var(--text-muted);padding:0 4px;display:flex;align-items:center;">...</div>';
+        html += `<div class="p-link ${p===current?'active':''}" onclick="doSearch(${p})">${p}</div>`;
+        prev = p;
+    });
+    html += `<div class="p-link ${current>=total?'disabled':''}" onclick="doSearch(${current+1})"><i class="fa-solid fa-angle-right"></i></div>`;
+    container.innerHTML = html;
+}
+
+// ═══════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+    loadTags();
+    loadGroups();
+});
+</script>
+<script>window.addEventListener("pageshow", function(e) { if (e.persisted) location.reload(); });</script>
+</body>
+</html>

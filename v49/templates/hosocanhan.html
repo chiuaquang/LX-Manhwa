@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Hồ sơ cá nhân — LX MANHWA</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+    --bg: #09080E; --surface: #110F1C; --card: #151225;
+    --accent: #FF1744; --gold: #FFB800;
+    --text: #F0ECFF; --text-dim: #7A7590; --text-muted: #3C3850;
+    --green: #10B981; --radius: 16px; --radius-sm: 10px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+    background: var(--bg); color: var(--text);
+    font-family: 'Outfit', sans-serif; min-height: 100vh; padding: 60px 16px 30px;
+}
+body::before {
+    content: ''; position: fixed; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 85% 10%, rgba(255,23,68,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 40% 45% at 10% 85%, rgba(196,181,253,0.05) 0%, transparent 60%);
+    pointer-events: none;
+}
+.back-btn {
+    position: fixed; top: 14px; left: 14px; z-index: 100;
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(9,8,14,0.82); backdrop-filter: blur(18px);
+    border: 1px solid rgba(255,23,68,0.28);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--accent); text-decoration: none; font-size: 0.95rem;
+}
+
+/* Profile card */
+.profile-card {
+    background: #fff; border-radius: var(--radius);
+    padding: 28px 20px 22px; text-align: center;
+    margin-bottom: 14px; position: relative;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    color: #111;
+}
+.avatar-wrap { position: relative; display: inline-block; margin-bottom: 14px; }
+.avatar {
+    width: 90px; height: 90px; border-radius: 50%;
+    background: #eee; object-fit: cover; display: block;
+    border: 3px solid #e0e0e0;
+}
+.avatar-online {
+    position: absolute; bottom: 4px; right: 4px;
+    width: 16px; height: 16px; border-radius: 50%;
+    background: var(--green); border: 2px solid #fff;
+}
+.profile-name { font-weight: 800; font-size: 1.15rem; color: #111; margin-bottom: 4px; }
+.profile-email { font-size: 0.82rem; color: #888; display: flex; align-items: center; justify-content: center; gap: 5px; }
+
+.stats-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.stat-box { border-radius: 12px; padding: 14px 10px; text-align: center; }
+.stat-box.gold-box { background: #FFFBEB; }
+.stat-box.blue-box { background: #EFF6FF; }
+.stat-label { font-size: 0.68rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+.gold-box .stat-label { color: #D97706; }
+.blue-box .stat-label { color: #3B82F6; }
+.stat-val { font-size: 2rem; font-weight: 800; margin-top: 4px; }
+.gold-box .stat-val { color: #D97706; }
+.blue-box .stat-val { color: #3B82F6; }
+
+/* Danger box */
+.danger-card {
+    background: #FFF5F5; border-radius: var(--radius);
+    padding: 18px 20px; border: 1px solid rgba(255,23,68,0.15);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+}
+.danger-header { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.danger-icon {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(255,23,68,0.08); display: flex; align-items: center; justify-content: center;
+    color: var(--accent); font-size: 1.1rem; flex-shrink: 0;
+}
+.danger-title { font-weight: 700; color: var(--accent); font-size: 1rem; margin-bottom: 3px; }
+.danger-desc { font-size: 0.8rem; color: #888; line-height: 1.5; }
+.btn-danger {
+    width: 100%; padding: 13px;
+    background: var(--accent); border: none; border-radius: var(--radius-sm);
+    color: #fff; font-size: 0.9rem; font-weight: 700;
+    font-family: 'Outfit', sans-serif; cursor: pointer; margin-top: 4px;
+    box-shadow: 0 4px 14px rgba(255,23,68,0.35);
+}
+.btn-danger:hover { opacity: 0.9; }
+
+/* Not logged in */
+.not-logged { text-align: center; padding: 60px 20px; }
+.not-logged i { font-size: 3rem; color: var(--text-muted); margin-bottom: 16px; display: block; }
+.not-logged p { color: var(--text-dim); margin-bottom: 20px; }
+.btn-login {
+    display: inline-block; padding: 12px 28px;
+    background: linear-gradient(135deg, var(--accent), #C4001A);
+    border-radius: var(--radius-sm); color: #fff; font-weight: 700;
+    text-decoration: none; font-size: 0.9rem;
+    box-shadow: 0 4px 18px rgba(255,23,68,0.35);
+}
+
+.confirm-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 9999;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+}
+.confirm-overlay.show { display: flex; }
+.confirm-box {
+    background: #fff; border-radius: var(--radius); padding: 24px 20px;
+    max-width: 300px; width: 100%; text-align: center;
+}
+.confirm-box h3 { color: #111; margin-bottom: 10px; font-size: 1rem; }
+.confirm-box p { color: #666; font-size: 0.83rem; margin-bottom: 18px; line-height: 1.5; }
+.confirm-btns { display: flex; gap: 10px; }
+.confirm-btns button {
+    flex: 1; padding: 11px; border-radius: var(--radius-sm); border: none;
+    font-family: 'Outfit', sans-serif; font-weight: 700; cursor: pointer; font-size: 0.88rem;
+}
+.btn-cancel { background: #f3f4f6; color: #555; }
+.btn-confirm-del { background: var(--accent); color: #fff; }
+</style>
+</head>
+<body>
+<a href="/" class="back-btn"><i class="fa fa-chevron-left"></i></a>
+
+<div id="content"></div>
+
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-box">
+        <h3>⚠️ Xác nhận xóa</h3>
+        <p>Hành động này sẽ xóa vĩnh viễn tài khoản của bạn bao gồm lịch sử đọc, truyện đã theo dõi. Không thể hoàn tác.</p>
+        <div class="confirm-btns">
+            <button class="btn-cancel" onclick="closeConfirm()">Hủy</button>
+            <button class="btn-confirm-del" onclick="doDelete()">Xóa vĩnh viễn</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const USER_KEY     = 'kirito2_user';
+const ACCOUNTS_KEY = 'kirito2_accounts';
+
+function render() {
+    const raw = localStorage.getItem(USER_KEY);
+    const el  = document.getElementById('content');
+    if (!raw) {
+        el.innerHTML = `
+        <div class="not-logged">
+            <i class="fa-solid fa-user-slash"></i>
+            <p>Bạn chưa đăng nhập.</p>
+            <a href="/dangnhap" class="btn-login"><i class="fa fa-right-to-bracket"></i> Đăng nhập ngay</a>
+        </div>`;
+        return;
+    }
+    const u = JSON.parse(raw);
+    el.innerHTML = `
+    <div class="profile-card">
+        <div class="avatar-wrap">
+            <img class="avatar" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAd4NcbdQhuMaj2RbRLK6C2GUl1BUpUmeHrFjV8ZFxP5-IS1brcJ6mTCyKNTXqcrO-9IkU_HtzzLGnRUKnGRbecX-wlnDf_yU9pNLMxGnhVNYmZkKw6U2hY2t_zNrYVmSSJbJ6Ild92n2g_Ra3R7KPEFQ4M8zEQzTghbZGBP2JlvCkntyPVa4N1n1RBUw/s274/1770133489964e5329cd8aea0b22e7e5e0c9383f13963107e7ca8.jpg" alt="Avatar">
+            <div class="avatar-online"></div>
+        </div>
+        <div class="profile-name">${escHtml(u.username)}</div>
+        <div class="profile-email"><i class="fa fa-envelope" style="color:#888;font-size:.8rem"></i> ${escHtml(u.username)}@lxmanhwa.local</div>
+        <div class="stats-row">
+            <div class="stat-box blue-box">
+                <div class="stat-label">USER ID</div>
+                <div class="stat-val">#${escHtml(u.uid)}</div>
+            </div>
+            <div class="stat-box gold-box" id="vipStatusBox">
+                <div class="stat-label">HẠNG</div>
+                <div class="stat-val" id="vipStatusVal">...</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="danger-card" id="vipDetailCard" style="display:none;">
+        <div class="danger-header">
+            <div class="danger-icon" style="background:rgba(232,169,58,0.15);color:#e8a93a;"><i class="fa-solid fa-crown"></i></div>
+            <div>
+                <div class="danger-title" id="vipDetailTitle">Thành viên thường</div>
+                <div class="danger-desc" id="vipDetailDesc">Nâng cấp VIP để đọc được mọi truyện/chương bị khóa.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="danger-card">
+        <div class="danger-header">
+            <div class="danger-icon"><i class="fa fa-trash"></i></div>
+            <div>
+                <div class="danger-title">Xóa tài khoản</div>
+                <div class="danger-desc">Hành động này sẽ xóa vĩnh viễn tài khoản của bạn bao gồm lịch sử đọc, truyện đã theo dõi và số dư Coin. Không thể hoàn tác.</div>
+            </div>
+        </div>
+        <button class="btn-danger" onclick="askDelete()">Xóa tài khoản vĩnh viễn</button>
+    </div>`;
+    loadVipStatus();
+}
+
+function fmtVipRemain(untilTs) {
+    const secs = untilTs - (Date.now() / 1000);
+    if (secs <= 0) return null;
+    const days = Math.ceil(secs / 86400);
+    if (days >= 365) return Math.round(days / 365 * 10) / 10 + ' năm';
+    if (days >= 30)  return Math.round(days / 30) + ' tháng';
+    if (days >= 1)   return days + ' ngày';
+    return Math.ceil(secs / 3600) + ' giờ';
+}
+
+function loadVipStatus() {
+    fetch('/api/my_vip_status').then(r => r.json()).then(d => {
+        const valEl   = document.getElementById('vipStatusVal');
+        const boxEl   = document.getElementById('vipStatusBox');
+        const cardEl  = document.getElementById('vipDetailCard');
+        const titleEl = document.getElementById('vipDetailTitle');
+        const descEl  = document.getElementById('vipDetailDesc');
+        if (!d || !d.ok || !d.is_vip) {
+            valEl.textContent = 'Thường';
+            return;
+        }
+        if (d.vip_until === 'forever') {
+            valEl.innerHTML = '<i class="fa-solid fa-crown"></i> VIP';
+            cardEl.style.display = 'flex';
+            titleEl.textContent = '👑 Thành viên VIP vĩnh viễn';
+            descEl.textContent  = 'Đọc được mọi truyện/chương VIP, không giới hạn thời gian.';
+        } else {
+            const remain = fmtVipRemain(d.vip_until);
+            valEl.innerHTML = '<i class="fa-solid fa-crown"></i> VIP';
+            cardEl.style.display = 'flex';
+            titleEl.textContent = '👑 Thành viên VIP';
+            const untilDate = new Date(d.vip_until * 1000).toLocaleDateString('vi-VN');
+            descEl.textContent = remain
+                ? `Còn ${remain} (hết hạn ${untilDate}).`
+                : `Đã hết hạn VIP vào ${untilDate}.`;
+        }
+    }).catch(() => {
+        document.getElementById('vipStatusVal').textContent = 'Thường';
+    });
+}
+
+function escHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function askDelete() { document.getElementById('confirmOverlay').classList.add('show'); }
+function closeConfirm() { document.getElementById('confirmOverlay').classList.remove('show'); }
+function doDelete() {
+    const raw = localStorage.getItem(USER_KEY);
+    if (raw) {
+        try {
+            const u = JSON.parse(raw);
+            let accounts = JSON.parse(localStorage.getItem(ACCOUNTS_KEY) || '[]');
+            accounts = accounts.filter(a => a.username !== u.username);
+            localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+        } catch {}
+    }
+    localStorage.removeItem(USER_KEY);
+    localStorage.removeItem('dex_followed');
+    localStorage.removeItem('dex_follow_meta');
+    location.href = '/';
+}
+
+render();
+</script>
+<script src="/static/js/usersync.js?v=4"></script>
+</body>
+</html>

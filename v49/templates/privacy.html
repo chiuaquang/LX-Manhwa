@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Quyền Riêng Tư — LX MANHWA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root{--bg:#09080E;--surface:#110F1C;--card:#151225;--border:rgba(220,30,60,0.12);--accent:#FF1744;--accent2:#FF5252;--gold:#FFB800;--lavender:#C4B5FD;--cyan:#22D3EE;--green:#10B981;--orange:#F59E0B;--text:#F0ECFF;--text-dim:#7A7590;--text-muted:#3C3850;--input-bg:#0E0C1A;--radius:14px;--radius-sm:10px}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 40% at 90% 5%,rgba(16,185,129,0.05) 0%,transparent 60%),radial-gradient(ellipse 40% 45% at 5% 90%,rgba(34,211,238,0.04) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+        .header{background:rgba(9,8,14,0.93);backdrop-filter:blur(24px);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(220,30,60,0.12)}
+        .header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent 0%,var(--accent) 25%,var(--gold) 50%,var(--accent) 75%,transparent 100%);background-size:200% 100%;animation:hdr-sweep 5s linear infinite}
+        @keyframes hdr-sweep{0%{background-position:-100% 0}100%{background-position:200% 0}}
+        .header-main{padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between}
+        .logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+        .logo-badge{width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,23,68,0.5);box-shadow:0 0 22px rgba(255,23,68,0.45)}
+        .logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+        .logo-text-wrap{display:flex;flex-direction:column;line-height:1}
+        .logo-line1{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:4px;color:var(--text)}
+        .logo-line1 span{color:var(--accent)}
+        .logo-line2{font-size:0.5rem;letter-spacing:3px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-top:1px}
+        .hbtn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);cursor:pointer;transition:all 0.22s;border:none;background:none}
+        .hbtn-menu{background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.2)!important;color:var(--accent)!important}
+
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);display:none;z-index:2500}
+        .sidebar{position:fixed;top:0;right:-310px;width:288px;height:100%;background:rgba(12,10,22,0.99);z-index:4000;transition:right 0.38s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(255,23,68,0.12);display:flex;flex-direction:column;box-shadow:-20px 0 80px rgba(0,0,0,0.85);backdrop-filter:blur(20px)}
+        .sidebar.active{right:0}
+        .sidebar-header{padding:30px 20px 24px;text-align:center;border-bottom:1px solid rgba(255,23,68,0.1);background:linear-gradient(180deg,rgba(255,23,68,0.06) 0%,transparent 100%)}
+        .sidebar-logo-wrap{position:relative;width:72px;height:72px;margin:0 auto 14px}
+        .sidebar-logo-wrap::before{content:'';position:absolute;inset:-3px;border-radius:22px;background:conic-gradient(from 0deg,var(--accent),var(--gold),var(--lavender),var(--accent));animation:spin-ring 5s linear infinite;opacity:0.75}
+        @keyframes spin-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .sidebar-logo-wrap img{width:72px;height:72px;border-radius:20px;position:relative;z-index:1;object-fit:cover}
+        .sidebar-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:4px;color:var(--text)}
+        .sidebar-title span{color:var(--accent)}
+        .sidebar-sub{font-size:0.68rem;color:var(--text-muted);margin-top:4px;letter-spacing:2.5px}
+        .side-nav{padding:12px 10px;flex:1;overflow-y:auto}
+        .side-link{display:flex;align-items:center;gap:13px;padding:12px 14px;color:var(--text-dim);text-decoration:none;border-radius:12px;margin-bottom:3px;transition:all 0.2s;font-size:0.9rem;font-weight:500}
+        .side-link:hover{background:rgba(255,23,68,0.07);color:var(--text)}
+        .side-link.active-link{background:rgba(255,23,68,0.1);color:var(--accent)}
+        .s-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.88rem;flex-shrink:0}
+        .ic-blue{background:rgba(34,211,238,0.12);color:var(--cyan);border:1px solid rgba(34,211,238,0.2)}
+        .ic-pink{background:rgba(255,82,82,0.14);color:var(--accent2);border:1px solid rgba(255,82,82,0.22)}
+        .ic-purple{background:rgba(196,181,253,0.12);color:var(--lavender);border:1px solid rgba(196,181,253,0.2)}
+        .ic-green{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+        .ic-orange{background:rgba(255,184,0,0.12);color:var(--gold);border:1px solid rgba(255,184,0,0.2)}
+        .ic-teal{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.18)}
+        .ic-red{background:rgba(255,23,68,0.12);color:var(--accent);border:1px solid rgba(255,23,68,0.2)}
+        .sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,23,68,0.08);text-align:center;font-size:0.74rem;color:var(--text-muted)}
+
+        .page-wrap{position:relative;z-index:1;padding:20px 14px 80px;max-width:560px;margin:0 auto}
+
+        .breadcrumb{display:flex;align-items:center;gap:6px;font-size:0.72rem;color:var(--text-muted);margin-bottom:18px}
+        .breadcrumb a{color:var(--text-dim);text-decoration:none}
+        .breadcrumb a:hover{color:var(--accent)}
+        .breadcrumb i{font-size:0.55rem}
+
+        /* HERO */
+        .privacy-hero{background:linear-gradient(135deg,rgba(16,185,129,0.06) 0%,rgba(34,211,238,0.04) 100%);border:1px solid rgba(16,185,129,0.15);border-radius:var(--radius);padding:24px 20px;margin-bottom:20px;display:flex;align-items:center;gap:16px}
+        .privacy-hero-icon{width:56px;height:56px;border-radius:16px;background:linear-gradient(135deg,var(--green),#059669);display:flex;align-items:center;justify-content:center;font-size:1.5rem;color:#fff;flex-shrink:0;box-shadow:0 6px 24px rgba(16,185,129,0.35)}
+        .privacy-hero-text h1{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:800;letter-spacing:1.5px;margin-bottom:5px}
+        .privacy-hero-text .meta{font-size:0.74rem;color:var(--text-muted);display:flex;gap:12px;flex-wrap:wrap}
+        .meta-tag{display:inline-flex;align-items:center;gap:5px}
+
+        /* TABLE OF CONTENTS */
+        .toc{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:20px}
+        .toc-title{font-family:'Syne',sans-serif;font-size:0.78rem;font-weight:700;color:var(--text-muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:12px;display:flex;align-items:center;gap:7px}
+        .toc-list{list-style:none;display:flex;flex-direction:column;gap:6px}
+        .toc-list li a{font-size:0.82rem;color:var(--text-dim);text-decoration:none;display:flex;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;transition:all 0.2s}
+        .toc-list li a:hover{background:rgba(255,23,68,0.06);color:var(--text)}
+        .toc-num{width:20px;height:20px;border-radius:6px;background:var(--input-bg);display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:var(--text-muted);flex-shrink:0}
+
+        /* CONTENT CARDS */
+        .doc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px;position:relative;overflow:hidden}
+        .doc-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+        .doc-card.green::before{background:linear-gradient(90deg,transparent,var(--green),transparent)}
+        .doc-card.cyan::before{background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+        .doc-card.gold::before{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+        .doc-card.lavender::before{background:linear-gradient(90deg,transparent,var(--lavender),transparent)}
+        .doc-card.accent::before{background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+        .doc-card.orange::before{background:linear-gradient(90deg,transparent,var(--orange),transparent)}
+        .doc-card.teal::before{background:linear-gradient(90deg,transparent,var(--cyan),transparent)}
+
+        .section-id{display:block;position:absolute;opacity:0;height:0;margin-top:-80px}
+        .doc-heading{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+        .doc-heading-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.9rem;flex-shrink:0}
+        .doc-heading h2{font-family:'Syne',sans-serif;font-size:0.95rem;font-weight:800;letter-spacing:0.5px}
+        .doc-body{font-size:0.85rem;color:var(--text-dim);line-height:1.75}
+        .doc-body p{margin-bottom:10px}
+        .doc-body p:last-child{margin-bottom:0}
+        .doc-body ul{margin:8px 0 8px 18px;display:flex;flex-direction:column;gap:5px}
+        .doc-body li{list-style:disc}
+        .doc-body strong{color:var(--text)}
+        .doc-body a{color:var(--cyan);text-decoration:none}
+        .doc-body h3{font-family:'Syne',sans-serif;font-size:0.85rem;font-weight:700;color:var(--text);margin:14px 0 8px}
+
+        /* DATA TABLE */
+        .data-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:0.8rem}
+        .data-table th{background:var(--input-bg);color:var(--text-dim);padding:8px 10px;text-align:left;font-family:'Syne',sans-serif;font-size:0.72rem;font-weight:700;letter-spacing:0.5px;border:1px solid var(--border)}
+        .data-table td{padding:8px 10px;border:1px solid var(--border);color:var(--text-dim);vertical-align:top;line-height:1.5}
+        .data-table tr:nth-child(even) td{background:rgba(255,255,255,0.01)}
+
+        /* HIGHLIGHT BOX */
+        .highlight-box{border-radius:10px;padding:13px 14px;margin:12px 0;display:flex;gap:11px;align-items:flex-start;font-size:0.82rem;line-height:1.6}
+        .highlight-box.green{background:rgba(16,185,129,0.06);border:1px solid rgba(16,185,129,0.15);color:var(--text-dim)}
+        .highlight-box.green i{color:var(--green)}
+        .highlight-box.gold{background:rgba(255,184,0,0.06);border:1px solid rgba(255,184,0,0.15);color:var(--text-dim)}
+        .highlight-box.gold i{color:var(--gold)}
+        .highlight-box i{margin-top:1px;flex-shrink:0}
+
+        /* FOOTER */
+        .site-footer{position:relative;z-index:1;background:var(--surface);border-top:1px solid var(--border);padding:28px 16px 24px;text-align:center}
+        .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;letter-spacing:5px;margin-bottom:16px;display:block;text-decoration:none;color:var(--text)}
+        .footer-logo span{color:var(--accent)}
+        .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:18px}
+        .footer-links a{font-size:0.8rem;color:var(--text-dim);text-decoration:none;padding:4px 0;transition:color 0.2s}
+        .footer-links a:hover{color:var(--accent)}
+        .footer-links a.active-page{color:var(--accent);font-weight:600}
+        .footer-divider{height:1px;background:var(--border);margin:0 0 16px}
+        .footer-copy{font-size:0.72rem;color:var(--text-muted)}
+
+        .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(9,8,14,0.97);backdrop-filter:blur(20px);border-top:1px solid rgba(255,23,68,0.1);display:flex;z-index:900;padding-bottom:env(safe-area-inset-bottom)}
+        .bnav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:9px 4px;text-decoration:none;color:var(--text-muted);font-size:0.6rem;font-weight:600;letter-spacing:0.5px;gap:4px;transition:all 0.2s}
+        .bnav-item i{font-size:1.1rem}
+
+        ::-webkit-scrollbar{width:4px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--gold));border-radius:4px}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-main">
+        <a href="/" class="logo-wrap">
+            <div class="logo-badge"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg" alt="LX"></div>
+            <div class="logo-text-wrap">
+                <div class="logo-line1">LX<span>MANHWA</span></div>
+                <div class="logo-line2">Đọc truyện miễn phí</div>
+            </div>
+        </a>
+        <button class="hbtn hbtn-menu" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo-wrap"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg"></div>
+        <div class="sidebar-title">LX <span>MANHWA</span></div>
+        <div class="sidebar-sub">✦ ĐỌC MIỄN PHÍ ✦</div>
+    </div>
+        <div class="side-nav">
+        <a href="/" class="side-link"><div class="s-icon ic-blue"><i class="fa-solid fa-house"></i></div>Trang chủ</a>
+        <a href="/dangtruyen" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-pen-to-square"></i></div>Đăng truyện</a>
+        <a href="/theodoi" class="side-link"><div class="s-icon ic-pink"><i class="fa-solid fa-bookmark"></i></div>Đang theo dõi</a>
+        <a href="#" class="side-link" onclick="toggleMenu();toggleNotifPopup();return false;"><div class="s-icon ic-orange"><i class="fa-solid fa-bell"></i></div>Thông báo</a>
+        <a href="/lichsu" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-clock-rotate-left"></i></div>Lịch sử đọc</a>
+        <a href="/theloai" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-tags"></i></div>Thể loại</a>
+        <a href="/request" class="side-link"><div class="s-icon ic-purple"><i class="fa-solid fa-paper-plane"></i></div>Yêu cầu truyện</a>
+        <a href="/cache" class="side-link"><div class="s-icon ic-green"><i class="fa-solid fa-database"></i></div>Quản lý Cache</a>
+        <a href="/contact" class="side-link"><div class="s-icon ic-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>Báo lỗi</a>
+        <a href="/soucode" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-code"></i></div>Project Structure</a>
+        <a href="/faq" class="side-link"><div class="s-icon ic-purple"><i class="fa-solid fa-circle-question"></i></div>FAQ</a>
+        <a href="/introduce" class="side-link"><div class="s-icon ic-blue"><i class="fa-solid fa-circle-info"></i></div>Giới thiệu</a>
+        <a href="/privacy" class="side-link active-link"><div class="s-icon ic-green"><i class="fa-solid fa-shield-halved"></i></div>Quyền riêng tư</a>
+        <a href="/dmca" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-scale-balanced"></i></div>DMCA</a>
+    </div>
+    <div class="sidebar-footer">Made with 💙 by LX 098 🌸</div>
+</div>
+
+<div class="page-wrap">
+    <div class="breadcrumb">
+        <a href="/">Trang chủ</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span style="color:var(--green)">Quyền riêng tư</span>
+    </div>
+
+    <div class="privacy-hero">
+        <div class="privacy-hero-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="privacy-hero-text">
+            <h1>CHÍNH SÁCH QUYỀN RIÊNG TƯ</h1>
+            <div class="meta">
+                <span class="meta-tag"><i class="fa-solid fa-calendar" style="font-size:0.7rem"></i> Cập nhật: 01/09/2026</span>
+                <span class="meta-tag"><i class="fa-solid fa-globe" style="font-size:0.7rem"></i> Áp dụng: lxmanhwa.dpdns.org</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLE OF CONTENTS -->
+    <div class="toc">
+        <div class="toc-title"><i class="fa-solid fa-list" style="color:var(--green)"></i> Mục lục</div>
+        <ol class="toc-list">
+            <li><a href="#s1"><div class="toc-num">1</div> Thông tin chúng tôi thu thập</a></li>
+            <li><a href="#s2"><div class="toc-num">2</div> Mục đích sử dụng dữ liệu</a></li>
+            <li><a href="#s3"><div class="toc-num">3</div> Cookie và công nghệ theo dõi</a></li>
+            <li><a href="#s4"><div class="toc-num">4</div> Chia sẻ thông tin với bên thứ ba</a></li>
+            <li><a href="#s5"><div class="toc-num">5</div> Bảo mật dữ liệu</a></li>
+            <li><a href="#s6"><div class="toc-num">6</div> Quyền của người dùng</a></li>
+            <li><a href="#s7"><div class="toc-num">7</div> Chính sách với người dưới 18 tuổi</a></li>
+            <li><a href="#s8"><div class="toc-num">8</div> Liên hệ về quyền riêng tư</a></li>
+        </ol>
+    </div>
+
+    <!-- S1 -->
+    <div class="doc-card green" id="s1">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(16,185,129,0.12);color:var(--green)"><i class="fa-solid fa-database"></i></div>
+            <h2>1. Thông Tin Chúng Tôi Thu Thập</h2>
+        </div>
+        <div class="doc-body">
+            <h3>Thông tin bạn cung cấp trực tiếp</h3>
+            <ul>
+                <li><strong>Email và tên người dùng</strong> khi đăng ký tài khoản</li>
+                <li><strong>Nội dung phản hồi, báo lỗi</strong> bạn gửi qua form liên hệ</li>
+                <li><strong>Yêu cầu truyện</strong> bạn đề xuất</li>
+            </ul>
+
+            <h3>Thông tin thu thập tự động</h3>
+            <table class="data-table">
+                <tr><th>Loại dữ liệu</th><th>Ví dụ</th><th>Lý do thu thập</th></tr>
+                <tr><td>Dữ liệu sử dụng</td><td>Trang đã xem, thời gian đọc</td><td>Cải thiện trải nghiệm</td></tr>
+                <tr><td>Thông tin thiết bị</td><td>Hệ điều hành, trình duyệt</td><td>Tối ưu hóa hiển thị</td></tr>
+                <tr><td>Địa chỉ IP</td><td>Vị trí quốc gia / vùng</td><td>Bảo mật, thống kê</td></tr>
+                <tr><td>Dữ liệu local</td><td>Lịch sử đọc, danh sách theo dõi</td><td>Lưu tiến độ đọc</td></tr>
+            </table>
+
+            <div class="highlight-box green">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>Chúng tôi <strong>không thu thập</strong> số điện thoại, địa chỉ nhà, thông tin thẻ tín dụng, hay bất kỳ dữ liệu nhạy cảm nào khác.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- S2 -->
+    <div class="doc-card cyan" id="s2">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(34,211,238,0.12);color:var(--cyan)"><i class="fa-solid fa-bullseye"></i></div>
+            <h2>2. Mục Đích Sử Dụng Dữ Liệu</h2>
+        </div>
+        <div class="doc-body">
+            <p>Dữ liệu thu thập được chỉ sử dụng cho các mục đích sau:</p>
+            <ul>
+                <li>Cung cấp, duy trì và cải thiện dịch vụ đọc truyện</li>
+                <li>Ghi nhớ tiến độ đọc và danh sách theo dõi của bạn</li>
+                <li>Gửi thông báo chương mới cho truyện bạn theo dõi</li>
+                <li>Phân tích thống kê ẩn danh để tối ưu hiệu suất website</li>
+                <li>Phát hiện và ngăn chặn hành vi lạm dụng, tấn công hệ thống</li>
+                <li>Phản hồi yêu cầu hỗ trợ và báo lỗi từ người dùng</li>
+            </ul>
+            <div class="highlight-box gold">
+                <i class="fa-solid fa-ban"></i>
+                <span>Chúng tôi <strong>không dùng</strong> dữ liệu của bạn để quảng cáo nhắm mục tiêu cá nhân hóa từ bên thứ ba mà không có sự đồng ý của bạn.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- S3 -->
+    <div class="doc-card gold" id="s3">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(255,184,0,0.12);color:var(--gold)"><i class="fa-solid fa-cookie-bite"></i></div>
+            <h2>3. Cookie & Công Nghệ Theo Dõi</h2>
+        </div>
+        <div class="doc-body">
+            <p>LX Manhwa sử dụng cookie và localStorage để cải thiện trải nghiệm của bạn:</p>
+
+            <h3>Cookie thiết yếu</h3>
+            <p>Cần thiết để website hoạt động. Gồm phiên đăng nhập, cài đặt giao diện (sáng/tối). Không thể tắt mà không ảnh hưởng đến chức năng cơ bản.</p>
+
+            <h3>Cookie phân tích</h3>
+            <p>Chúng tôi sử dụng Google Analytics (ẩn danh hóa IP) để hiểu cách người dùng tương tác với website, từ đó cải thiện nội dung và giao diện. Bạn có thể từ chối bằng cách cài Google Analytics Opt-out Extension.</p>
+
+            <h3>Cookie quảng cáo</h3>
+            <p>Chúng tôi hiển thị quảng cáo để duy trì hoạt động website miễn phí. Các nhà cung cấp quảng cáo có thể đặt cookie của họ theo chính sách riêng. Bạn có thể kiểm soát qua cài đặt trình duyệt.</p>
+
+            <h3>localStorage (Lưu trữ cục bộ)</h3>
+            <p>Lịch sử đọc, danh sách theo dõi và cài đặt cá nhân được lưu trong bộ nhớ trình duyệt của bạn — dữ liệu này không gửi về server của chúng tôi.</p>
+        </div>
+    </div>
+
+    <!-- S4 -->
+    <div class="doc-card lavender" id="s4">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(196,181,253,0.12);color:var(--lavender)"><i class="fa-solid fa-share-nodes"></i></div>
+            <h2>4. Chia Sẻ Thông Tin Với Bên Thứ Ba</h2>
+        </div>
+        <div class="doc-body">
+            <p>Chúng tôi <strong>không bán</strong> thông tin cá nhân của bạn. Thông tin chỉ được chia sẻ trong các trường hợp:</p>
+            <ul>
+                <li><strong>Nhà cung cấp dịch vụ:</strong> Hosting server, CDN (Cloudflare), hệ thống email giao dịch — chỉ dữ liệu tối thiểu cần thiết</li>
+                <li><strong>Yêu cầu pháp lý:</strong> Khi có lệnh của cơ quan nhà nước có thẩm quyền tại Việt Nam</li>
+                <li><strong>Bảo vệ quyền lợi:</strong> Khi cần ngăn chặn hành vi gian lận hoặc vi phạm điều khoản</li>
+                <li><strong>Sự đồng ý của bạn:</strong> Trong các tình huống khác, chỉ khi bạn đồng ý rõ ràng</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- S5 -->
+    <div class="doc-card accent" id="s5">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(255,23,68,0.12);color:var(--accent)"><i class="fa-solid fa-lock"></i></div>
+            <h2>5. Bảo Mật Dữ Liệu</h2>
+        </div>
+        <div class="doc-body">
+            <p>Chúng tôi áp dụng các biện pháp kỹ thuật và tổ chức phù hợp để bảo vệ dữ liệu của bạn:</p>
+            <ul>
+                <li><strong>HTTPS / TLS 1.3</strong> — Mã hóa toàn bộ kết nối giữa trình duyệt và server</li>
+                <li><strong>Mật khẩu băm</strong> — Sử dụng bcrypt với salt ngẫu nhiên, không lưu mật khẩu dạng thô</li>
+                <li><strong>Giới hạn truy cập</strong> — Chỉ nhân sự được ủy quyền mới truy cập dữ liệu người dùng</li>
+                <li><strong>Sao lưu định kỳ</strong> — Backup hàng ngày với mã hóa at-rest</li>
+                <li><strong>Giám sát bảo mật</strong> — Theo dõi truy cập bất thường 24/7</li>
+            </ul>
+            <div class="highlight-box gold">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+                <span>Không có hệ thống nào an toàn 100%. Nếu phát hiện vi phạm bảo mật ảnh hưởng đến dữ liệu của bạn, chúng tôi sẽ thông báo trong vòng 72 giờ.</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- S6 -->
+    <div class="doc-card orange" id="s6">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(245,158,11,0.12);color:var(--orange)"><i class="fa-solid fa-user-shield"></i></div>
+            <h2>6. Quyền Của Người Dùng</h2>
+        </div>
+        <div class="doc-body">
+            <p>Theo chính sách của chúng tôi, bạn có đầy đủ các quyền sau:</p>
+            <ul>
+                <li><strong>Quyền truy cập:</strong> Yêu cầu bản sao dữ liệu cá nhân chúng tôi đang lưu</li>
+                <li><strong>Quyền chỉnh sửa:</strong> Cập nhật thông tin không chính xác</li>
+                <li><strong>Quyền xóa:</strong> Yêu cầu xóa toàn bộ dữ liệu cá nhân (right to be forgotten)</li>
+                <li><strong>Quyền hạn chế:</strong> Tạm thời hạn chế xử lý dữ liệu trong khi khiếu nại</li>
+                <li><strong>Quyền phản đối:</strong> Từ chối việc sử dụng dữ liệu cho mục đích tiếp thị</li>
+                <li><strong>Quyền di chuyển:</strong> Nhận dữ liệu dưới định dạng có thể đọc được (JSON/CSV)</li>
+            </ul>
+            <p>Để thực hiện các quyền trên, vui lòng liên hệ qua <a href="/contact">trang Liên hệ</a> với tiêu đề "Yêu cầu quyền riêng tư". Chúng tôi sẽ xử lý trong vòng <strong>30 ngày làm việc</strong>.</p>
+        </div>
+    </div>
+
+    <!-- S7 -->
+    <div class="doc-card teal" id="s7">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(34,211,238,0.12);color:var(--cyan)"><i class="fa-solid fa-child"></i></div>
+            <h2>7. Chính Sách Với Người Dưới 18 Tuổi</h2>
+        </div>
+        <div class="doc-body">
+            <p>LX Manhwa có nội dung dành cho người đọc từ 13 tuổi trở lên. Một số truyện được gắn nhãn 18+ và không phù hợp với người dưới 18 tuổi.</p>
+            <p>Chúng tôi <strong>không cố ý thu thập</strong> thông tin cá nhân của trẻ em dưới 13 tuổi. Nếu phát hiện tài khoản thuộc trẻ em dưới 13 tuổi, chúng tôi sẽ xóa tài khoản và dữ liệu liên quan ngay lập tức.</p>
+            <p>Phụ huynh phát hiện con em mình đã cung cấp thông tin cá nhân, vui lòng <a href="/contact">liên hệ</a> để chúng tôi xóa dữ liệu.</p>
+        </div>
+    </div>
+
+    <!-- S8 -->
+    <div class="doc-card green" id="s8">
+        <span class="section-id"></span>
+        <div class="doc-heading">
+            <div class="doc-heading-icon" style="background:rgba(16,185,129,0.12);color:var(--green)"><i class="fa-solid fa-envelope-circle-check"></i></div>
+            <h2>8. Liên Hệ Về Quyền Riêng Tư</h2>
+        </div>
+        <div class="doc-body">
+            <p>Mọi thắc mắc, khiếu nại hoặc yêu cầu liên quan đến quyền riêng tư, vui lòng liên hệ:</p>
+            <ul>
+                <li><strong>Email:</strong> lxmanhwa@gmail.com</li>
+                <li><strong>Form liên hệ:</strong> <a href="/contact">lxmanhwa.dpdns.org/contact</a> — chọn loại "Quyền riêng tư"</li>
+                <li><strong>Telegram:</strong> @lxmanhwa</li>
+            </ul>
+            <p>Chính sách này có thể được cập nhật định kỳ. Mọi thay đổi quan trọng sẽ được thông báo qua thông báo trên website ít nhất <strong>7 ngày trước</strong> khi có hiệu lực.</p>
+        </div>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <a href="/" class="footer-logo">LX<span>MANHWA</span></a>
+        <div class="footer-links">
+        <a href="/">Truyện</a>
+        <a href="/theloai">Thể loại</a>
+        <a href="/introduce">Giới thiệu</a>
+        <a href="/faq">FAQ</a>
+        <a href="/contact">Liên hệ</a>
+        <a href="/privacy" class="active-page">Quyền riêng tư</a>
+        <a href="/dmca">DMCA</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-copy">© 2026 LX Manhwa. Made with 💙 by LX 098</div>
+</footer>
+
+<nav class="bottom-nav">
+    <a href="/" class="bnav-item"><i class="fa-solid fa-house"></i>Trang chủ</a>
+    <a href="/theodoi" class="bnav-item"><i class="fa-solid fa-bookmark"></i>Theo dõi</a>
+    <a href="/lichsu" class="bnav-item"><i class="fa-solid fa-clock-rotate-left"></i>Lịch sử</a>
+    <a href="/theloai" class="bnav-item"><i class="fa-solid fa-tags"></i>Thể loại</a>
+</nav>
+
+<script>
+function toggleMenu(){const sb=document.getElementById('sidebar');const ov=document.getElementById('overlay');sb.classList.toggle('active');ov.style.display=sb.classList.contains('active')?'block':'none'}
+</script>
+<script>
+(function(){function _k(){fetch('/api/maintenance',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.enabled)window.location.href='/baotri';}).catch(()=>{})}
+_k();setInterval(_k,30000);})();
+</script>
+</body>
+</html>

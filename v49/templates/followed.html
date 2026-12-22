@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Thông Báo - LX Manhwa</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #07080f; --surface: #0e1018; --card: #12141e;
+            --border: rgba(255,255,255,0.07); --accent: #6c63ff;
+            --accent2: #ff6584; --neon: #00e5ff; --success: #00c896;
+            --warning: #ff9f43; --text: #e8eaf6; --text-dim: #7c82a0; --text-muted: #4a4f6a;
+            --radius: 14px; --radius-sm: 10px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: var(--bg); color: var(--text); font-family: 'Nunito', sans-serif; }
+
+        /* ── Header ── */
+        .header {
+            background: rgba(10,11,20,0.95); backdrop-filter: blur(20px);
+            position: sticky; top: 0; z-index: 100;
+            border-bottom: 1px solid var(--border);
+            padding: 0 14px; height: 58px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .logo-img { width: 36px; height: 36px; border-radius: 10px; border: 2px solid var(--accent); object-fit: cover; }
+        .nav-title { flex: 1; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 1rem; letter-spacing: 2px; }
+        .nav-title span { color: var(--accent); }
+        .menu-hbtn { width: 38px; height: 38px; border-radius: 10px; background: none; border: none; color: var(--text-dim); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; cursor: pointer; transition: all 0.2s; }
+        .menu-hbtn:hover { background: rgba(108,99,255,0.15); color: var(--accent); }
+
+        /* ── Container ── */
+        .container { padding: 14px 13px; max-width: 600px; margin: 0 auto; }
+
+        /* ── Section Header ── */
+        .section-header {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 14px;
+        }
+        .section-title-wrap { display: flex; align-items: center; gap: 10px; }
+        .section-icon {
+            width: 36px; height: 36px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #a29bfe);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.95rem; color: #fff;
+            box-shadow: 0 3px 12px rgba(108,99,255,0.35);
+        }
+        .section-title-text {
+            font-family: 'Rajdhani', sans-serif; font-weight: 700;
+            font-size: 1rem; letter-spacing: 1px;
+        }
+        .unread-count {
+            background: var(--accent2); color: #fff;
+            font-size: 0.68rem; font-weight: 800;
+            padding: 2px 7px; border-radius: 20px;
+            animation: pulse-dot 2s infinite;
+        }
+        @keyframes pulse-dot { 0%,100%{opacity:1}50%{opacity:0.6} }
+
+        .mark-read-btn {
+            display: flex; align-items: center; gap: 6px;
+            font-size: 0.78rem; color: var(--accent); cursor: pointer;
+            font-weight: 700; background: none; border: none;
+            padding: 7px 11px; border-radius: 8px; transition: background 0.2s;
+            font-family: 'Nunito', sans-serif;
+        }
+        .mark-read-btn:hover { background: rgba(108,99,255,0.12); }
+
+        /* ── Notification Items ── */
+        .noti-list { display: flex; flex-direction: column; gap: 10px; }
+
+        .noti-item {
+            background: var(--card); border-radius: var(--radius);
+            border: 1px solid var(--border);
+            display: flex; gap: 13px; align-items: flex-start;
+            text-decoration: none; color: var(--text);
+            padding: 13px; transition: all 0.2s; position: relative;
+            overflow: hidden;
+        }
+        .noti-item::before {
+            content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+            width: 3px; background: linear-gradient(180deg, var(--accent), var(--accent2));
+            opacity: 0; transition: opacity 0.2s;
+        }
+        .noti-item.unread::before { opacity: 1; }
+        .noti-item.unread { border-color: rgba(108,99,255,0.2); }
+        .noti-item:hover { background: rgba(108,99,255,0.04); border-color: rgba(108,99,255,0.25); }
+
+        .comic-thumb {
+            width: 54px; height: 74px; border-radius: 9px; object-fit: cover;
+            background: var(--surface); border: 1px solid var(--border); flex-shrink: 0;
+        }
+
+        .noti-body { flex: 1; min-width: 0; }
+
+        .noti-top {
+            display: flex; align-items: flex-start; justify-content: space-between;
+            gap: 8px; margin-bottom: 5px;
+        }
+        .noti-tag {
+            font-size: 0.67rem; font-weight: 800; letter-spacing: 1px;
+            text-transform: uppercase; color: var(--accent);
+            background: rgba(108,99,255,0.12); padding: 2px 7px; border-radius: 5px;
+        }
+        .noti-dot {
+            width: 9px; height: 9px; background: var(--accent2);
+            border-radius: 50%; flex-shrink: 0; margin-top: 3px;
+            box-shadow: 0 0 8px var(--accent2);
+            animation: pulse-dot 2s infinite;
+        }
+
+        .noti-desc {
+            font-size: 0.84rem; color: var(--text-dim); line-height: 1.5; margin-bottom: 7px;
+        }
+        .noti-desc b { color: var(--text); font-weight: 700; }
+        .noti-desc .chap-highlight {
+            color: var(--neon); font-weight: 700;
+        }
+
+        .noti-meta {
+            display: flex; align-items: center; gap: 12px;
+            font-size: 0.7rem; color: var(--text-muted);
+        }
+        .noti-meta span { display: flex; align-items: center; gap: 4px; }
+        .noti-meta i { font-size: 0.65rem; }
+
+        /* ── Empty State ── */
+        .empty-state {
+            text-align: center; padding: 50px 20px;
+        }
+        .empty-icon {
+            width: 72px; height: 72px; border-radius: 20px; margin: 0 auto 16px;
+            background: rgba(108,99,255,0.1); border: 1px solid rgba(108,99,255,0.2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--text-muted);
+        }
+        .empty-title { font-family: 'Rajdhani', sans-serif; font-size: 1.1rem; font-weight: 700; margin-bottom: 6px; }
+        .empty-sub { font-size: 0.82rem; color: var(--text-muted); }
+
+        /* ── Sidebar ── */
+        .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(6px); display: none; z-index: 2500; }
+        .sidebar { position: fixed; top: 0; right: -280px; width: 265px; height: 100%; background: var(--surface); z-index: 4000; transition: right 0.35s cubic-bezier(0.4,0,0.2,1); border-left: 1px solid var(--border); display: flex; flex-direction: column; box-shadow: -15px 0 50px rgba(0,0,0,0.7); }
+        .sidebar.active { right: 0; }
+        .sidebar-header { padding: 26px 18px 20px; text-align: center; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, rgba(108,99,255,0.07) 0%, transparent 100%); }
+        .sidebar-header img { width: 56px; height: 56px; border-radius: 15px; border: 2px solid var(--accent); margin-bottom: 9px; }
+        .sidebar-title { font-family: 'Rajdhani', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 3px; }
+        .sidebar-title span { color: var(--accent); }
+        .side-nav { padding: 10px 8px; flex: 1; }
+        .side-link { display: flex; align-items: center; gap: 12px; padding: 11px 14px; color: var(--text-dim); text-decoration: none; border-radius: 11px; margin-bottom: 3px; transition: all 0.2s; font-size: 0.88rem; font-weight: 600; }
+        .side-link:hover { background: rgba(108,99,255,0.12); color: var(--text); }
+        .s-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.88rem; flex-shrink: 0; }
+        .ic-purple{background:rgba(108,99,255,0.2);color:#a29bfe} .ic-pink{background:rgba(255,101,132,0.2);color:#ff6584} .ic-blue{background:rgba(0,180,216,0.2);color:#00d4ff} .ic-green{background:rgba(0,200,150,0.2);color:#00c896} .ic-orange{background:rgba(255,159,67,0.2);color:#ff9f43} .ic-teal{background:rgba(0,229,255,0.2);color:#00e5ff}
+        .sidebar-footer { padding: 12px 18px; border-top: 1px solid var(--border); text-align: center; font-size: 0.7rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="/"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw7Zrhm9GXThEXPMelo5zRAAHFzRVbMVUMRfwG8GT_Gw&s=10" class="logo-img"></a>
+    <div class="nav-title">LX<span>MANHWA</span> — THÔNG BÁO</div>
+    <button class="menu-hbtn" onclick="toggleMenu()"><i class="fa-solid fa-bars-staggered"></i></button>
+</div>
+
+<div class="container">
+    <div class="section-header">
+        <div class="section-title-wrap">
+            <div class="section-icon"><i class="fa-solid fa-bell"></i></div>
+            <span class="section-title-text">THÔNG BÁO</span>
+            <span class="unread-count" id="unreadCount" style="display:none">0</span>
+        </div>
+        <button class="mark-read-btn" onclick="markAllRead()">
+            <i class="fa-solid fa-check-double"></i> Đánh dấu đọc
+        </button>
+    </div>
+
+    <div id="followedList" class="noti-list">
+        <div class="empty-state">
+            <div class="empty-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+            <div class="empty-title">Đang tải thông báo...</div>
+            <div class="empty-sub">Vui lòng chờ trong giây lát</div>
+        </div>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQw7Zrhm9GXThEXPMelo5zRAAHFzRVbMVUMRfwG8GT_Gw&s=10">
+        <div class="sidebar-title">LX <span>MANHWA</span></div>
+    </div>
+    <div class="side-nav">
+        <a href="/" class="side-link"><div class="s-icon ic-purple"><i class="fa-solid fa-house"></i></div> Trang chủ</a>
+        <a href="/followed" class="side-link"><div class="s-icon ic-pink"><i class="fa-solid fa-bookmark"></i></div> Đang theo dõi</a>
+        <a href="/lichsu" class="side-link"><div class="s-icon ic-red"><i class="fa-solid fa-clock-rotate-left"></i></div>Lịch sử đọc</a>
+        <a href="/theloai" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-tags"></i></div>Thể loại</a>
+        <a href="/request" class="side-link"><div class="s-icon ic-blue"><i class="fa-solid fa-paper-plane"></i></div> Yêu cầu truyện</a>
+        <a href="/cache" class="side-link"><div class="s-icon ic-green"><i class="fa-solid fa-database"></i></div> Quản lý Cache</a>
+        <a href="/contact" class="side-link"><div class="s-icon ic-orange"><i class="fa-solid fa-triangle-exclamation"></i></div> Báo lỗi</a>
+        <a href="/soucode" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-code"></i></div> Project Structure</a>
+    </div>
+    <div class="sidebar-footer">Made with ❤️ by LX 098</div>
+</div>
+
+<script src="/static/js/usersync.js?v=4"></script>
+<script>
+    function toggleMenu() {
+        document.getElementById('sidebar').classList.toggle('active');
+        document.getElementById('overlay').style.display =
+            document.getElementById('sidebar').classList.contains('active') ? 'block' : 'none';
+    }
+
+    async function fetchFollowed() {
+        const list = document.getElementById('followedList');
+        const followedNames = JSON.parse(localStorage.getItem('dex_followed') || '[]');
+
+        if (followedNames.length === 0) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon"><i class="fa-solid fa-bookmark"></i></div>
+                    <div class="empty-title">Chưa theo dõi truyện nào</div>
+                    <div class="empty-sub">Vào trang truyện và nhấn nút Theo dõi để nhận thông báo</div>
+                </div>`;
+            return;
+        }
+
+        try {
+            // Lấy follow metadata (baseline timestamp lúc follow)
+            const followMeta = JSON.parse(localStorage.getItem('dex_follow_meta') || '{}');
+            const items = followedNames.map(name => ({
+                name,
+                baseline_ts: followMeta[name] || 0
+            }));
+
+            const res = await fetch('/api/check_notifications', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ items })
+            });
+            const data = await res.json();
+
+            // Lấy danh sách đã đọc
+            const seenIds = JSON.parse(localStorage.getItem('dex_notif_seen') || '[]');
+            const seenSet = new Set(seenIds);
+            let unreadCount = 0;
+
+            if (!data.length) {
+                list.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-icon"><i class="fa-solid fa-satellite-dish"></i></div>
+                        <div class="empty-title">Không có thông báo mới</div>
+                        <div class="empty-sub">Các truyện bạn theo dõi chưa có chương mới kể từ khi theo dõi</div>
+                    </div>`;
+                return;
+            }
+
+            list.innerHTML = data.map(item => {
+                const uid = item.real_name + '_' + item.latest_chap_id;
+                const isRead = seenSet.has(uid);
+                if (!isRead) unreadCount++;
+                return `
+                    <a href="/truyen/${item.real_name}" class="noti-item ${isRead ? '' : 'unread'}" data-uid="${uid}">
+                        <img src="/static/comics/${item.real_name}/cover.jpg" class="comic-thumb"
+                             onerror="this.src='https://via.placeholder.com/54x74?text=?'">
+                        <div class="noti-body">
+                            <div class="noti-top">
+                                <span class="noti-tag"><i class="fa-solid fa-bolt" style="font-size:.6rem"></i> Chương mới</span>
+                                ${!isRead ? '<div class="noti-dot"></div>' : ''}
+                            </div>
+                            <div class="noti-desc">
+                                Truyện <b>${item.name}</b> vừa cập nhật
+                                <span class="chap-highlight">Chương ${item.latest_chap}</span>.
+                                ${item.new_count > 1 ? `<span style="color:var(--warning);font-size:.75rem"> (+${item.new_count - 1} chương)</span>` : ''}
+                            </div>
+                            <div class="noti-meta">
+                                <span><i class="fa-solid fa-clock"></i> ${item.time}</span>
+                                <span><i class="fa-solid fa-arrow-right"></i> Đọc ngay</span>
+                            </div>
+                        </div>
+                    </a>`;
+            }).join('');
+
+            if (unreadCount > 0) {
+                const badge = document.getElementById('unreadCount');
+                badge.textContent = unreadCount;
+                badge.style.display = 'inline-block';
+            }
+
+            // Khi click vào item → đánh dấu đã đọc
+            document.querySelectorAll('.noti-item[data-uid]').forEach(el => {
+                el.addEventListener('click', function() {
+                    const uid = this.dataset.uid;
+                    const seenList = JSON.parse(localStorage.getItem('dex_notif_seen') || '[]');
+                    if (!seenList.includes(uid)) {
+                        seenList.push(uid);
+                        UserSync.syncSet({ 'dex_notif_seen': JSON.stringify(seenList) });
+                    }
+                });
+            });
+
+        } catch(e) {
+            list.innerHTML = `
+                <div class="empty-state">
+                    <div class="empty-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                    <div class="empty-title">Lỗi kết nối server</div>
+                    <div class="empty-sub">Vui lòng thử lại sau</div>
+                </div>`;
+        }
+    }
+
+    function markAllRead() {
+        const items = document.querySelectorAll('.noti-item[data-uid]');
+        const uids = [...items].map(el => el.dataset.uid);
+        const existing = JSON.parse(localStorage.getItem('dex_notif_seen') || '[]');
+        const merged = [...new Set([...existing, ...uids])];
+        UserSync.syncSet({ 'dex_notif_seen': JSON.stringify(merged) });
+        document.querySelectorAll('.noti-dot').forEach(d => d.remove());
+        document.querySelectorAll('.noti-item').forEach(el => el.classList.remove('unread'));
+        document.getElementById('unreadCount').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await UserSync.syncPullAll();
+        fetchFollowed();
+    });
+</script>
+<script>window.addEventListener("pageshow", function(e) { if (e.persisted) location.reload(); });</script>
+</body>
+</html>

@@ -1,0 +1,1308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>{{c.name}} — LX MANHWA</title>
+
+    <!-- Open Graph / Zalo / Messenger / Discord link preview -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="LX Manhwa">
+    <meta property="og:title" content="{{c.name}} — LX MANHWA">
+    <meta property="og:description" content="{{ (c.description or 'Đọc truyện ' + c.name + ' trên LX Manhwa')[:200] }}">
+    {% if c.has_cover %}
+    <meta property="og:image" content="{{ request.host_url }}static/comics/{{c.real_name|urlencode}}/cover{{c.cover_ext or '.jpg'}}">
+    <meta property="og:image:width" content="600">
+    <meta property="og:image:height" content="850">
+    {% endif %}
+    <meta property="og:url" content="{{ request.host_url }}truyen/{{c.name|slug}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{c.name}} — LX MANHWA">
+    {% if c.has_cover %}
+    <meta name="twitter:image" content="{{ request.host_url }}static/comics/{{c.real_name|urlencode}}/cover{{c.cover_ext or '.jpg'}}">
+    {% endif %}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"></noscript>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"></noscript>
+    <style>
+        /* ══════════════════════════════════════════
+           DESIGN SYSTEM — MANHWA CRIMSON NOIR
+        ══════════════════════════════════════════ */
+        :root {
+            --bg:          #09080E;
+            --bg2:         #0D0B18;
+            --surface:     #110F1C;
+            --card:        #151225;
+            --card2:       #1A1730;
+            --border:      rgba(220,30,60,0.12);
+            --border-glow: rgba(255,23,68,0.35);
+
+            --accent:   #FF1744;
+            --accent2:  #FF5252;
+            --gold:     #FFB800;
+            --lavender: #C4B5FD;
+            --cyan:     #22D3EE;
+            --green:    #10B981;
+            --orange:   #F59E0B;
+
+            /* Aliases for old JS */
+            --rem-blue:       var(--cyan);
+            --rem-blue-dark:  #0E9AC8;
+            --rem-blue-light: #A5F3FC;
+            --sakura:         var(--accent2);
+            --sakura-light:   #FF9FBB;
+            --sakura-dark:    var(--accent);
+            --purple:         #9B73FF;
+            --success:        var(--green);
+            --warning:        var(--orange);
+            --danger:         var(--accent);
+            --info:           var(--cyan);
+
+            --text:       #F0ECFF;
+            --text-dim:   #7A7590;
+            --text-muted: #3C3850;
+
+            --chap-bg:     #100E1E;
+            --chap-border: rgba(220,30,60,0.14);
+            --chap-hover:  rgba(255,23,68,0.08);
+            --radius:    16px;
+            --radius-sm: 10px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Ambient glow */
+        body::before {
+            content: '';
+            position: fixed; inset: 0;
+            background:
+                radial-gradient(ellipse 60% 50% at 85% 5%,  rgba(255,23,68,0.06)   0%, transparent 60%),
+                radial-gradient(ellipse 45% 45% at 5%  90%, rgba(196,181,253,0.05) 0%, transparent 60%),
+                radial-gradient(ellipse 35% 30% at 50% 50%, rgba(34,211,238,0.025) 0%, transparent 70%);
+            pointer-events: none; z-index: 0;
+        }
+
+        /* ══════════════════════════════════════════
+           BACK BUTTON
+        ══════════════════════════════════════════ */
+        .back-btn {
+            position: fixed; top: 14px; left: 14px; z-index: 1000;
+            width: 40px; height: 40px; border-radius: 50%;
+            background: rgba(9,8,14,0.82);
+            backdrop-filter: blur(18px);
+            border: 1px solid rgba(255,23,68,0.28);
+            display: flex; align-items: center; justify-content: center;
+            color: var(--accent); text-decoration: none; font-size: 0.95rem;
+            transition: all 0.25s;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5), 0 0 12px rgba(255,23,68,0.1);
+        }
+        .back-btn:hover {
+            background: rgba(255,23,68,0.15);
+            box-shadow: 0 0 20px rgba(255,23,68,0.3);
+            transform: scale(1.05);
+        }
+
+        /* ══════════════════════════════════════════
+           HERO SECTION
+        ══════════════════════════════════════════ */
+        .hero {
+            position: relative;
+            min-height: 320px;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background-size: cover;
+            background-position: center top;
+            filter: blur(22px) saturate(1.3) brightness(0.45);
+            transform: scale(1.12);
+        }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(180deg,
+                rgba(9,8,14,0.35) 0%,
+                rgba(9,8,14,0.70) 50%,
+                rgba(9,8,14,1.00) 100%);
+        }
+
+        /* Shimmer line at bottom */
+        .hero::after {
+            content: '';
+            position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%, var(--accent) 25%, var(--gold) 50%, var(--accent) 75%, transparent 100%);
+            background-size: 200% 100%;
+            animation: shimmer-line 4s linear infinite;
+        }
+        @keyframes shimmer-line {
+            0%   { background-position: -100% 0; }
+            100% { background-position: 200%  0; }
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            display: flex; gap: 16px;
+            align-items: flex-start;
+            padding: 90px 16px 22px;
+        }
+
+        /* ── Cover image ── */
+        .cover-wrap {
+            position: relative; flex-shrink: 0;
+        }
+
+        .cover-img {
+            width: 132px; height: 192px;
+            border-radius: 12px;
+            object-fit: cover; display: block;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.6);
+        }
+
+        /* ── Hero info ── */
+        .hero-info { flex: 1; min-width: 0; padding-top: 0; }
+
+        .comic-title {
+            font-family: 'Space Grotesk', 'Outfit', sans-serif;
+            font-size: 1.25rem; font-weight: 700;
+            line-height: 1.3; letter-spacing: -0.01em;
+            margin-bottom: 6px;
+            text-shadow: 0 1px 8px rgba(0,0,0,0.6);
+            color: var(--text);
+        }
+        .other-name {
+            font-size: 0.78rem; font-style: italic; color: var(--text-dim);
+            line-height: 1.55; margin-bottom: 8px;
+            display: -webkit-box; -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2; overflow: hidden;
+            cursor: pointer;
+        }
+        .other-name.open { -webkit-line-clamp: unset; }
+
+        /* ══════════════════════════════════════════
+           META STRIP (người đăng / lượt xem / thời gian)
+        ══════════════════════════════════════════ */
+        .meta-strip {
+            display: flex; flex-wrap: wrap; gap: 18px;
+            padding: 14px 16px 0;
+            color: var(--text-dim); font-size: 0.8rem;
+            position: relative; z-index: 5;
+        }
+        .meta-item { display: flex; align-items: center; gap: 7px; }
+
+        /* ══════════════════════════════════════════
+           BANNER + STATS (giao diện mới)
+        ══════════════════════════════════════════ */
+        .banner-wrap {
+            position: relative; width: 100%;
+            height: clamp(170px, 46vw, 320px);
+            overflow: hidden; background: var(--bg2);
+        }
+        .banner-img {
+            width: 100%; height: 100%; display: block;
+            object-fit: cover; object-position: center 22%;
+        }
+        .banner-wrap::after {
+            /* Ảnh hiện rõ phần trên/giữa — chỉ tối dần ở sát đáy để nối mượt
+               xuống phần nội dung bên dưới, và che bớt phần bị cắt xấu của
+               những ảnh banner quá dài/cao. */
+            content: ''; position: absolute; inset: 0;
+            background: linear-gradient(180deg,
+                rgba(9,8,14,0)    0%,
+                rgba(9,8,14,0)   58%,
+                rgba(9,8,14,0.55) 85%,
+                rgba(9,8,14,0.96) 100%);
+            pointer-events: none;
+        }
+        .hero2 { position: relative; z-index: 2; margin-top: 0; }
+        .hero2-content {
+            position: relative; z-index: 2;
+            display: flex; gap: 14px; align-items: flex-start;
+            padding: 16px 16px 6px;
+        }
+
+        .stats-card {
+            display: flex; align-items: center;
+            margin: 12px 16px 0; padding: 12px 8px;
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 16px; position: relative; z-index: 5;
+        }
+        .stat-cell {
+            flex: 1; display: flex; align-items: center; justify-content: center;
+            gap: 8px; font-size: 0.85rem; color: var(--text-dim);
+        }
+        .stat-cell + .stat-cell { border-left: 1px solid var(--border); }
+        .stat-cell i { font-size: 1.05rem; }
+        .stat-cell b { color: var(--text); font-size: 0.98rem; font-weight: 700; }
+        .stat-view i  { color: var(--cyan); }
+        .stat-follow i { color: var(--accent); }
+        .stat-follow.active i { color: var(--accent); filter: drop-shadow(0 0 6px rgba(255,23,68,0.6)); }
+
+        .vip-badge {
+            display: inline-flex; align-items: center; gap: 5px;
+            background: linear-gradient(135deg, #ffd76a, #e8a93a);
+            color: #3a2600; font-weight: 800; font-size: 0.72rem;
+            padding: 3px 9px; border-radius: 7px; margin-bottom: 6px;
+        }
+        .vip-lock-banner {
+            margin: 14px 16px 0; padding: 14px;
+            background: linear-gradient(135deg, rgba(232,169,58,0.14), rgba(255,23,68,0.08));
+            border: 1px solid rgba(232,169,58,0.4); border-radius: 14px;
+            display: flex; align-items: center; gap: 12px;
+        }
+        .vip-lock-banner i { font-size: 1.5rem; color: #e8a93a; }
+        .vip-lock-banner .vl-text b { display: block; color: var(--text); font-size: 0.92rem; }
+        .vip-lock-banner .vl-text span { color: var(--text-dim); font-size: 0.78rem; }
+        .chapter-item.vip-locked { opacity: 0.6; cursor: not-allowed; }
+        .chap-vip-tag {
+            display: inline-flex; align-items: center; gap: 3px;
+            background: linear-gradient(135deg, #ffd76a, #e8a93a);
+            color: #3a2600; font-weight: 800; font-size: 0.62rem;
+            padding: 1px 6px; border-radius: 6px; margin-left: 6px;
+            vertical-align: middle;
+        }
+        .meta-item i { color: var(--accent); font-size: 0.78rem; }
+
+        /* ══════════════════════════════════════════
+           ACTION ROW (lưu / tiếp tục đọc / chia sẻ)
+        ══════════════════════════════════════════ */
+        .action-row {
+            display: flex; gap: 10px; align-items: stretch;
+            padding: 14px 16px 0;
+            position: relative; z-index: 5;
+        }
+        .icon-btn {
+            width: 48px; height: 48px; flex-shrink: 0;
+            border-radius: var(--radius-sm);
+            border: 1.5px solid rgba(255,23,68,0.25);
+            background: var(--surface);
+            color: var(--text-dim);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; text-decoration: none; cursor: pointer;
+            transition: all 0.22s;
+        }
+        .icon-btn:hover {
+            border-color: var(--accent); color: var(--accent);
+            background: rgba(255,23,68,0.06);
+        }
+        .icon-btn.active {
+            color: var(--accent); border-color: var(--accent);
+            background: rgba(255,23,68,0.1);
+        }
+        .icon-btn.icon-fb:hover {
+            color: #1877F2; border-color: #1877F2;
+            background: rgba(24,119,242,0.08);
+        }
+        .icon-btn.icon-x:hover {
+            color: #fff; border-color: rgba(255,255,255,0.4);
+            background: rgba(255,255,255,0.06);
+        }
+
+        .btn-continue {
+            flex: 1; min-width: 0;
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: linear-gradient(135deg, var(--accent), #C4001A);
+            border-radius: var(--radius-sm);
+            color: #fff; font-weight: 700; font-size: 0.9rem;
+            text-decoration: none; letter-spacing: 0.3px;
+            box-shadow: 0 4px 22px rgba(255,23,68,0.4);
+            transition: all 0.25s;
+        }
+        .btn-continue:hover {
+            box-shadow: 0 6px 30px rgba(255,23,68,0.6);
+            transform: translateY(-1px);
+        }
+
+        .btn-admin {
+            margin: 10px 16px 0;
+            padding: 13px 6px; border-radius: var(--radius-sm);
+            display: flex; align-items: center; justify-content: center; gap: 8px;
+            background: linear-gradient(135deg, #9B1020, var(--accent));
+            color: #fff; font-weight: 700; font-size: 0.82rem;
+            text-decoration: none; position: relative; z-index: 5;
+            box-shadow: 0 4px 18px rgba(255,23,68,0.3);
+            transition: all 0.25s;
+        }
+        .btn-admin:hover { box-shadow: 0 6px 26px rgba(255,23,68,0.5); }
+
+        /* ══════════════════════════════════════════
+           STATUS / TYPE / THỂ LOẠI (pills)
+        ══════════════════════════════════════════ */
+        .status-row {
+            display: flex; flex-wrap: wrap; gap: 8px;
+            padding: 16px 16px 0;
+            position: relative; z-index: 5;
+        }
+        .status-pill {
+            display: inline-flex; align-items: center; gap: 8px;
+            padding: 8px 16px; border-radius: 20px;
+            font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px;
+            color: #fff;
+        }
+        .status-pill .dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: #fff; display: inline-block;
+            animation: pulse-dot 1.6s ease-in-out infinite;
+        }
+        @keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+        .status-pill.status-paused  { background: #3B82F6; }
+        .status-pill.status-done    { background: var(--green); }
+        .status-pill.status-ongoing { background: var(--accent); }
+
+        .type-pill {
+            display: inline-flex; align-items: center;
+            padding: 8px 16px; border-radius: 20px;
+            font-size: 0.72rem; font-weight: 800; letter-spacing: 0.5px;
+            border: 1.5px solid rgba(255,23,68,0.25);
+            color: var(--text-dim); text-decoration: none;
+            background: rgba(255,255,255,0.02);
+            transition: all 0.2s;
+        }
+        .type-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* ══════════════════════════════════════════
+           TÓM TẮT (văn bản thường, không khung)
+        ══════════════════════════════════════════ */
+        .desc-section { padding: 18px 16px 0; position: relative; z-index: 5; }
+
+        /* ══════════════════════════════════════════
+           SECTION BOXES
+        ══════════════════════════════════════════ */
+        .section-box {
+            background: var(--card);
+            margin: 14px 13px 0;
+            padding: 16px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,23,68,0.1);
+            position: relative; overflow: hidden;
+        }
+        .section-box::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,23,68,0.3), rgba(255,184,0,0.2), transparent);
+        }
+
+        .section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.7rem; font-weight: 800;
+            margin-bottom: 12px;
+            display: flex; align-items: center; gap: 8px;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: var(--text-dim);
+        }
+        .section-title i { color: var(--accent); }
+
+        /* ── Description ── */
+        .desc-text {
+            color: var(--text-dim); font-size: 0.85rem; line-height: 1.75;
+            white-space: pre-line;
+            display: -webkit-box; -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical; overflow: hidden;
+        }
+        .desc-text.expanded { display: block; -webkit-line-clamp: unset; }
+
+        .read-more-btn {
+            color: var(--accent); font-size: 0.78rem; margin-top: 10px;
+            display: none; cursor: pointer; font-weight: 700;
+            letter-spacing: 0.5px; transition: color 0.2s;
+        }
+        .read-more-btn:hover { color: var(--gold); }
+
+        /* ══════════════════════════════════════════
+           THÔNG TIN KHÁC (Tác giả / Nhóm dịch / Thể loại / Đóng góp)
+        ══════════════════════════════════════════ */
+        .info-grid {
+            display: flex; flex-wrap: wrap; gap: 14px;
+        }
+        .info-block { flex: 1; min-width: 130px; }
+        .info-label {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.92rem; font-weight: 800;
+            margin-bottom: 10px; color: var(--text);
+        }
+        .info-pill, .genre-pill {
+            display: inline-flex; align-items: center;
+            padding: 10px 18px;
+            border: 1.5px solid rgba(255,23,68,0.2);
+            border-radius: var(--radius-sm);
+            color: var(--text-dim);
+            text-decoration: none;
+            font-size: 0.85rem; font-weight: 600;
+            background: rgba(255,255,255,0.02);
+            transition: all 0.22s;
+        }
+        .genre-pill:hover {
+            border-color: var(--accent); color: var(--accent);
+            background: rgba(255,23,68,0.08);
+            box-shadow: 0 0 12px rgba(255,23,68,0.15);
+        }
+        .genre-row { display: flex; flex-wrap: wrap; gap: 10px; }
+
+        /* Thành viên đóng góp & NXB */
+        .contrib-row { display: flex; align-items: center; gap: 14px; }
+        .contrib-avatar {
+            width: 58px; height: 58px; border-radius: 50%;
+            object-fit: cover; flex-shrink: 0; display: block;
+            border: 2.5px solid var(--accent);
+            box-shadow: 0 0 16px rgba(255,23,68,0.35);
+        }
+        .contrib-name {
+            font-weight: 700; font-size: 0.95rem;
+            margin-bottom: 6px; color: var(--text);
+        }
+        .contrib-link {
+            display: inline-flex; align-items: center; gap: 8px;
+            text-decoration: none; font-weight: 700; font-size: 0.85rem;
+            transition: opacity 0.2s;
+        }
+        .contrib-link:hover { opacity: 0.78; }
+        .contrib-link i { font-size: 1rem; }
+
+        /* ══════════════════════════════════════════
+           CHAPTER SECTION HEADER
+        ══════════════════════════════════════════ */
+        .chap-section-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 20px 14px 0;
+        }
+
+        .chap-section-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 0.85rem; font-weight: 800;
+            letter-spacing: 2px; text-transform: uppercase;
+            display: flex; align-items: center; gap: 9px;
+            color: var(--text);
+        }
+        .chap-section-title i { color: var(--accent); }
+
+        .count-pill {
+            background: rgba(255,23,68,0.1);
+            color: var(--accent);
+            font-size: 0.68rem; padding: 3px 10px; border-radius: 20px;
+            font-family: 'Outfit', sans-serif; font-weight: 800;
+            border: 1px solid rgba(255,23,68,0.2);
+        }
+
+        /* ══════════════════════════════════════════
+           CHAPTER CONTROLS
+        ══════════════════════════════════════════ */
+        .chapter-controls {
+            display: flex; gap: 9px; padding: 10px 13px 0;
+        }
+
+        .search-chap-wrap {
+            flex: 1; display: flex; align-items: center;
+            background: var(--chap-bg);
+            border: 1.5px solid rgba(255,23,68,0.18);
+            border-radius: var(--radius-sm); padding: 0 13px; gap: 9px;
+            transition: all 0.25s;
+        }
+        .search-chap-wrap:focus-within {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255,23,68,0.1), 0 0 16px rgba(255,23,68,0.06);
+        }
+        .search-chap-wrap i { color: var(--text-muted); font-size: 0.82rem; }
+        .search-chap-wrap input {
+            flex: 1; background: none; border: none;
+            padding: 12px 0; color: var(--text); outline: none;
+            font-size: 0.85rem; font-family: 'Outfit', sans-serif;
+        }
+        .search-chap-wrap input::placeholder { color: var(--text-muted); }
+
+        .sort-btn {
+            background: var(--chap-bg);
+            border: 1.5px solid rgba(255,23,68,0.18);
+            color: var(--text-dim); width: 46px; border-radius: var(--radius-sm);
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+            transition: all 0.2s; font-size: 0.85rem;
+        }
+        .sort-btn:hover {
+            border-color: var(--accent); color: var(--accent);
+            box-shadow: 0 0 14px rgba(255,23,68,0.15);
+            background: rgba(255,23,68,0.06);
+        }
+
+        /* ══════════════════════════════════════════
+           CHAPTER LIST
+        ══════════════════════════════════════════ */
+        .chapter-list {
+            padding: 10px 13px 0;
+            display: flex; flex-direction: column; gap: 6px;
+        }
+
+        .chapter-item {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 14px;
+            background: var(--chap-bg);
+            border-radius: var(--radius-sm);
+            text-decoration: none; color: var(--text);
+            border: 1px solid var(--chap-border);
+            border-left: 2.5px solid rgba(255,23,68,0.2);
+            position: relative; transition: all 0.22s; overflow: hidden;
+        }
+        .chapter-item:hover {
+            background: var(--chap-hover);
+            border-color: rgba(255,23,68,0.3);
+            border-left-color: var(--accent);
+            transform: translateX(3px);
+        }
+        .chapter-item.read {
+            opacity: 0.38; filter: grayscale(0.65);
+        }
+
+        .chap-icon-wrap {
+            width: 34px; height: 34px; border-radius: 10px;
+            background: linear-gradient(135deg, var(--accent), #C4001A);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.78rem; color: #fff; flex-shrink: 0;
+            box-shadow: 0 2px 12px rgba(255,23,68,0.4);
+            transition: transform 0.22s;
+        }
+        .chapter-item:hover .chap-icon-wrap {
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 4px 18px rgba(255,23,68,0.55);
+        }
+        .chapter-item.read .chap-icon-wrap {
+            background: rgba(20,18,35,0.9); box-shadow: none;
+            color: var(--green); border: 1px solid rgba(16,185,129,0.2);
+        }
+
+        .chap-body { flex: 1; min-width: 0; }
+        .chap-name {
+            font-size: 0.86rem; font-weight: 600;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+            margin-bottom: 3px; color: var(--text);
+        }
+        .chapter-item.read .chap-name { color: var(--text-dim); }
+        .chapter-item.read .chap-name::before { content: "✓ "; color: var(--green); }
+        .chap-time {
+            font-size: 0.67rem; color: var(--text-muted);
+            display: flex; align-items: center; gap: 5px;
+        }
+        .chap-time i { color: var(--accent); opacity: 0.6; }
+
+        .del-chap-btn {
+            color: var(--text-muted); font-size: 0.85rem;
+            position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; cursor: pointer; padding: 6px;
+            border-radius: 8px; transition: all 0.2s;
+        }
+        .del-chap-btn:hover { color: var(--accent); background: rgba(255,23,68,0.1); }
+
+        /* ══════════════════════════════════════════
+           PAGINATION
+        ══════════════════════════════════════════ */
+        .pagination {
+            display: flex; justify-content: center;
+            flex-wrap: wrap; gap: 6px;
+            padding: 18px 13px 10px;
+        }
+
+        .page-link {
+            background: var(--chap-bg);
+            border: 1px solid rgba(255,23,68,0.15);
+            color: var(--text-dim);
+            min-width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            border-radius: var(--radius-sm); text-decoration: none;
+            font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
+            font-family: 'Outfit', sans-serif; font-weight: 700;
+            padding: 0 12px;
+        }
+        .page-link:hover:not(.disabled) {
+            border-color: var(--accent); color: var(--accent);
+            box-shadow: 0 0 14px rgba(255,23,68,0.15);
+            background: rgba(255,23,68,0.06);
+        }
+        .page-link.active {
+            background: linear-gradient(135deg, var(--accent), #C4001A);
+            border: none; color: #fff;
+            box-shadow: 0 4px 18px rgba(255,23,68,0.4);
+        }
+        .page-link.disabled { opacity: 0.2; cursor: not-allowed; pointer-events: none; }
+
+        /* ══════════════════════════════════════════
+           COMMENTS SECTION
+        ══════════════════════════════════════════ */
+        .comments-box {
+            margin: 14px 13px 30px;
+            padding: 16px;
+            background: var(--card);
+            border-radius: var(--radius);
+            border: 1px solid rgba(255,23,68,0.1);
+            position: relative; overflow: hidden;
+        }
+        .comments-box::before {
+            content: '';
+            position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,23,68,0.3), rgba(255,184,0,0.2), transparent);
+        }
+
+        /* ══════════════════════════════════════════
+           MISC
+        ══════════════════════════════════════════ */
+        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent), var(--gold));
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Back button -->
+<a href="/" class="back-btn"><i class="fa fa-chevron-left"></i></a>
+
+<!-- ═══════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<!-- Banner: banner.jpg nếu có, không thì dùng ảnh bìa -->
+{% set _cover_url = '/static/comics/' ~ c.real_name ~ '/cover' ~ (c.cover_ext or '.jpg') ~ '?v=' ~ (c.cover_mtime or c.timestamp) %}
+{% if c.has_banner %}
+{% set _banner_url = '/static/comics/' ~ c.real_name ~ '/banner' ~ (c.banner_ext or '.jpg') ~ '?v=' ~ (c.banner_mtime or c.timestamp) %}
+{% else %}
+{% set _banner_url = _cover_url %}
+{% endif %}
+<div class="banner-wrap">
+    <img src="{{ _banner_url }}" class="banner-img" alt=""
+         onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='{{ _cover_url }}';}else{this.style.display='none';}">
+</div>
+
+<div class="hero2">
+    <div class="hero2-content">
+        <div class="cover-wrap">
+            <img src="{{ _cover_url }}"
+                 class="cover-img"
+                 onerror="this.src='https://via.placeholder.com/132x192?text=No+Cover'">
+        </div>
+        <div class="hero-info">
+            {% if c.is_vip_comic %}<div class="vip-badge"><i class="fa-solid fa-crown"></i> VIP</div>{% endif %}
+            <div class="comic-title">{{c.name}}</div>
+            {% if c.other_name %}
+            <div class="other-name" onclick="this.classList.toggle('open')" title="Bấm để xem đầy đủ">{{c.other_name}}</div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Thống kê: lượt xem (mỗi tài khoản 1 lần) + số người theo dõi (tim) -->
+<div class="stats-card">
+    <div class="stat-cell stat-view">
+        <i class="fa-regular fa-eye"></i>
+        <b id="view-count" data-raw="{{c.views or 0}}">{{ (c.views or 0)|compact_num }}</b> <span>View</span>
+    </div>
+    <div class="stat-cell stat-follow" id="stat-follow">
+        <i class="fa-regular fa-heart" id="stat-follow-icon"></i>
+        <b id="follow-count" data-raw="{{c.follow_count or 0}}">{{ (c.follow_count or 0)|compact_num }}</b> <span>Follow</span>
+    </div>
+</div>
+
+<div class="meta-strip">
+    <div class="meta-item"><i class="fa-solid fa-rotate"></i> <span id="comic-time-display">{{c.time}}</span></div>
+</div>
+
+{% if c.is_vip_comic and not c.user_is_vip %}
+<div class="vip-lock-banner">
+    <i class="fa-solid fa-lock"></i>
+    <div class="vl-text">
+        <b>Truyện VIP</b>
+        {% if c.vip_from %}
+        <span>Miễn phí tới chương {{ (c.vip_from - 1)|round(0,'floor')|int }} — từ chương {{ c.vip_from|round(0,'floor')|int }} trở đi cần tài khoản VIP.</span>
+        {% else %}
+        <span>Cần tài khoản VIP để đọc truyện này.</span>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════
+     ACTION ROW (lưu / tiếp tục đọc / chia sẻ)
+════════════════════════════════════════ -->
+<div class="action-row">
+    <button id="follow-btn" class="icon-btn" onclick="toggleFollow()" title="Lưu truyện">
+        <i class="fa-regular fa-bookmark"></i>
+    </button>
+    <a href="#" id="continue-btn" class="btn-continue">
+        <i class="fa fa-bolt"></i> Đang tải...
+    </a>
+    <a href="#" class="icon-btn icon-fb" onclick="shareFacebook(event)" title="Chia sẻ Facebook">
+        <i class="fa-brands fa-facebook-f"></i>
+    </a>
+    <a href="#" class="icon-btn icon-x" onclick="shareTwitter(event)" title="Chia sẻ X">
+        <i class="fa-brands fa-x-twitter"></i>
+    </a>
+</div>
+
+{% if session.get('user') == c.uploader or session.get('role') == 'admin' %}
+<a href="/api/update_comic/{{c.real_name}}" class="btn-admin">
+    <i class="fa fa-rotate"></i> Cập nhật chương mới
+</a>
+{% endif %}
+
+<!-- ═══════════════════════════════════════
+     STATUS / TYPE / THỂ LOẠI (pills)
+════════════════════════════════════════ -->
+<div class="status-row">
+    {% if c.status %}
+    <div class="status-pill {{ 'status-paused' if ('dừng' in c.status|lower) else ('status-done' if ('hoàn thành' in c.status|lower) else 'status-ongoing') }}">
+        <span class="dot"></span> {{c.status|upper}}
+    </div>
+    {% endif %}
+    {% if c.tags %}{% for t in c.tags %}
+    <a href="/?tag={{t}}" class="type-pill">{{t|upper}}</a>
+    {% endfor %}{% endif %}
+    {% if c.is_vip_comic %}
+    <a href="/?tag=VIP" class="type-pill" style="border-color:rgba(232,169,58,0.6);color:#e8a93a;background:rgba(232,169,58,0.1)"><i class="fa-solid fa-crown"></i>&nbsp;VIP</a>
+    {% endif %}
+</div>
+
+<!-- ═══════════════════════════════════════
+     DESCRIPTION
+════════════════════════════════════════ -->
+{% if c.desc %}
+<div class="desc-section">
+    <div id="desc-text" class="desc-text">{{c.desc}}</div>
+    <div id="read-more-btn" class="read-more-btn" onclick="toggleDesc()">Xem thêm ▾</div>
+</div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════
+     THÔNG TIN KHÁC (Tác giả / Nhóm dịch / Người dịch)
+════════════════════════════════════════ -->
+{% if c.author or c.trans or c.translator %}
+<div class="section-box">
+    <div class="info-grid">
+        {% if c.author %}
+        <div class="info-block">
+            <div class="info-label">Tác giả</div>
+            <div class="genre-row">
+                {% for a in c.author.split(',') %}
+                {% if a.strip() %}
+                <a href="/?author={{ a.strip() }}" class="info-pill">{{ a.strip() }}</a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% if c.trans %}
+        <div class="info-block">
+            <div class="info-label">Nhóm dịch</div>
+            <div class="genre-row">
+                {% for g in c.trans.split(',') %}
+                {% if g.strip() %}
+                <a href="/?trans={{ g.strip() }}" class="info-pill">{{ g.strip() }}</a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        {% if c.translator %}
+        <div class="info-block">
+            <div class="info-label">Người dịch</div>
+            <div class="genre-row">
+                {% for t in c.translator.split(',') %}
+                {% if t.strip() %}
+                <a href="/?translator={{ t.strip() }}" class="info-pill">{{ t.strip() }}</a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<!-- ═══════════════════════════════════════
+     THÀNH VIÊN ĐÓNG GÓP & NXB
+════════════════════════════════════════ -->
+{% set up = c.uploader_profile %}
+<div class="section-box">
+    <div class="info-label" style="margin-bottom:14px">Thành viên đóng góp & NXB</div>
+    {% if up and up.name %}
+    <div class="contrib-row">
+        {% if up.avatar %}
+        <img class="contrib-avatar" src="/info/{{ up.avatar }}?v={{ up.avatar_mtime }}" alt="{{ up.name }}">
+        {% else %}
+        <img class="contrib-avatar"
+             src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAd4NcbdQhuMaj2RbRLK6C2GUl1BUpUmeHrFjV8ZFxP5-IS1brcJ6mTCyKNTXqcrO-9IkU_HtzzLGnRUKnGRbecX-wlnDf_yU9pNLMxGnhVNYmZkKw6U2hY2t_zNrYVmSSJbJ6Ild92n2g_Ra3R7KPEFQ4M8zEQzTghbZGBP2JlvCkntyPVa4N1n1RBUw/s274/1770133489964e5329cd8aea0b22e7e5e0c9383f13963107e7ca8.jpg"
+             alt="{{ up.name }}">
+        {% endif %}
+        <div>
+            <div class="contrib-name">{{ up.name }}</div>
+            {% if up.platform_info and up.link %}
+            <a href="{{ up.link }}" target="_blank" rel="noopener" class="contrib-link" style="color:{{ up.platform_info.color }}">
+                <i class="{{ up.platform_info.icon }}"></i> {{ up.platform_info.label }}
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="contrib-row">
+        <img class="contrib-avatar"
+             src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAd4NcbdQhuMaj2RbRLK6C2GUl1BUpUmeHrFjV8ZFxP5-IS1brcJ6mTCyKNTXqcrO-9IkU_HtzzLGnRUKnGRbecX-wlnDf_yU9pNLMxGnhVNYmZkKw6U2hY2t_zNrYVmSSJbJ6Ild92n2g_Ra3R7KPEFQ4M8zEQzTghbZGBP2JlvCkntyPVa4N1n1RBUw/s274/1770133489964e5329cd8aea0b22e7e5e0c9383f13963107e7ca8.jpg"
+             alt="{{ c.uploader or 'Dex' }}">
+        <div>
+            <div class="contrib-name">{{ c.uploader or 'Dex' }}</div>
+            <a href="https://patreon.com/avadex" target="_blank" rel="noopener" class="contrib-link" style="color:#1877F2">
+                <i class="fa-brands fa-patreon"></i> Patreon
+            </a>
+        </div>
+    </div>
+    {% endif %}
+</div>
+
+<!-- ═══════════════════════════════════════
+     CHAPTER LIST
+════════════════════════════════════════ -->
+<div class="chap-section-header" style="margin-top:16px">
+    <div class="chap-section-title">
+        <i class="fa-solid fa-layer-group"></i>
+        Danh sách chương
+        <span class="count-pill" id="chapter-count">{{ c.chaps|length }}</span>
+    </div>
+</div>
+
+<div class="chapter-controls">
+    <div class="search-chap-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchChapInput" placeholder="Tìm số chương..." oninput="handleSearch()">
+    </div>
+    <button class="sort-btn" onclick="toggleSort()" id="sortBtn">
+        <i class="fa fa-chevron-down"></i>
+    </button>
+</div>
+
+<div class="chapter-list" id="chapter-wrapper"></div>
+<div class="pagination" id="pagination"></div>
+
+<!-- ═══════════════════════════════════════
+     COMMENTS
+════════════════════════════════════════ -->
+<div class="comments-box">
+    <div class="section-title"><i class="fa-solid fa-comments"></i> Bình luận</div>
+    <div class="vuukle-sharebar"></div>
+    <div id="vuukle-emote"></div>
+    <div id="vuukle-comments"></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     SCRIPTS — ALL ORIGINAL LOGIC PRESERVED
+════════════════════════════════════════ -->
+<script src="/static/js/usersync.js?v=4"></script>
+<script src="/static/js/slug.js"></script>
+<script>
+    const STORY_NAME    = "{{c.name}}";
+    const IS_VIP_COMIC  = {{ 'true' if c.is_vip_comic else 'false' }};
+    const USER_IS_VIP   = {{ 'true' if c.user_is_vip else 'false' }};
+    const VIP_FROM      = {{ c.vip_from if c.vip_from is not none else 'null' }};
+    // Các chương đã được admin mở khóa lẻ — ai cũng đọc được, không hiện logo VIP.
+    const VIP_UNLOCKED  = {{ (c.vip_unlocked or []) | tojson }};
+
+    // Số chương, lấy giống cách server tách số (chữ số cuối cùng trong tên chương).
+    function chapNum(id) {
+        const m = String(id).match(/\d+(?:\.\d+)?/g);
+        return m ? parseFloat(m[m.length - 1]) : null;
+    }
+    // true nếu CHƯƠNG NÀY thuộc diện VIP (để hiện logo) — không liên quan
+    // chuyện người xem có đọc được hay không.
+    function chapIsVipMarked(id) {
+        const _n = chapNum(id);
+        if (_n !== null && VIP_UNLOCKED.includes(_n)) return false; // đã mở khóa lẻ
+        if (!IS_VIP_COMIC) return false;
+        if (VIP_FROM === null) return true;
+        const n = chapNum(id);
+        return n === null || n >= VIP_FROM;
+    }
+    // true nếu CHƯƠNG NÀY đang bị khóa với người xem hiện tại.
+    function chapIsLocked(id) {
+        if (USER_IS_VIP) return false;
+        return chapIsVipMarked(id);
+    }
+    const IS_ADMIN = {% if session.get('user') == c.uploader or session.get('role') == 'admin' %}true{% else %}false{% endif %};
+
+    let RAW_CHAPS = [
+        {% for ch in c.chaps %}
+        {
+            id: "{{ch.id}}",
+            name: "{{ ch.name | replace('.zip', '') | replace('.cbz', '') | replace('.rar', '') }}",
+            time: "{{ ch.time if ch.time else c.time }}"
+        },
+        {% endfor %}
+    ];
+
+    let filteredChaps = [...RAW_CHAPS];
+    let currentPage = 1;
+    const perPage = 18;
+    let isDescending = true;
+    let currentChapsFingerprint = RAW_CHAPS.map(ch => ch.id).join('|');
+
+    function getSortedList(list) {
+        const isSS = name => /^side\s*story/i.test(name.trim());
+        const ssNum = name => { const m = name.match(/side\s*story\s*(\d+)/i); return m ? parseInt(m[1]) : 0; };
+        let sorted = [...list];
+        sorted.sort((a, b) => {
+            const ssA = isSS(a.name), ssB = isSS(b.name);
+            if (ssA && !ssB) return 1;
+            if (!ssA && ssB) return -1;
+            if (ssA && ssB) return ssNum(a.name) - ssNum(b.name);
+            const nameA = a.name.trim(), nameB = b.name.trim();
+            const matchA = nameA.match(/\d+(\.\d+)?/), matchB = nameB.match(/\d+(\.\d+)?/);
+            const valA = matchA ? matchA[0] : "", valB = matchB ? matchB[0] : "";
+            if (valA.startsWith('0') && !valB.startsWith('0')) return -1;
+            if (!valA.startsWith('0') && valB.startsWith('0')) return 1;
+            const partsA = valA.split('.').map(Number), partsB = valB.split('.').map(Number);
+            for (let i = 0; i < Math.max(partsA.length, partsB.length); i++) {
+                const diff = (partsA[i]||0) - (partsB[i]||0);
+                if (diff !== 0) return diff;
+            }
+            return nameA.localeCompare(nameB, undefined, {numeric: true});
+        });
+        return isDescending ? sorted.reverse() : sorted;
+    }
+
+    let _lastSyncTs = 0;
+    async function syncChapters() {
+        const now = Date.now();
+        if (now - _lastSyncTs < 25000) return; // tránh gọi dồn dập
+        _lastSyncTs = now;
+        try {
+            const res = await fetch('/api/get_followed_data', {
+                method: 'POST', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({names: [STORY_NAME]})
+            });
+            const data = await res.json();
+            if (data && data.length > 0) {
+                const comic = data[0];
+                const newFP = comic.chaps.map(ch => ch.id).join('|');
+                if (currentChapsFingerprint !== newFP) {
+                    RAW_CHAPS = comic.chaps.map(ch => ({
+                        id: ch.id,
+                        name: ch.name.replace('.zip','').replace('.cbz','').replace('.rar',''),
+                        time: ch.time || comic.time
+                    }));
+                    filteredChaps = [...RAW_CHAPS];
+                    currentChapsFingerprint = newFP;
+                    document.getElementById('chapter-count').innerText = RAW_CHAPS.length;
+                    document.getElementById('comic-time-display').innerText = comic.time;
+                    handleSearch(false);
+                }
+            }
+        } catch(e) { console.error("Sync error:", e); }
+    }
+
+    function renderChapters() {
+        const wrapper = document.getElementById('chapter-wrapper');
+        const history = JSON.parse(localStorage.getItem('read_history_' + STORY_NAME) || "[]");
+        const sorted = getSortedList(filteredChaps);
+        const start = (currentPage - 1) * perPage;
+        const pageData = sorted.slice(start, start + perPage);
+
+        wrapper.innerHTML = pageData.map(ch => {
+            const marked = chapIsVipMarked(ch.id);   // thuộc diện VIP -> hiện logo
+            const locked = chapIsLocked(ch.id);       // người xem hiện tại có bị khóa không
+            const href   = locked
+                ? `javascript:alert('Chương VIP — cần nâng cấp tài khoản để đọc.')`
+                : `/doc/${toSlug(STORY_NAME)}/${toSlug(ch.id)}`;
+            return `
+            <div style="position:relative">
+                <a href="${href}"
+                   class="chapter-item ${history.includes(ch.id) ? 'read' : ''} ${locked ? 'vip-locked' : ''}"
+                   data-id="${ch.id}" onclick="${locked ? '' : `saveRead('${ch.id}')`}">
+                    <div class="chap-icon-wrap">
+                        ${locked
+                            ? '<i class="fa-solid fa-lock"></i>'
+                            : history.includes(ch.id)
+                                ? '<i class="fa-solid fa-check"></i>'
+                                : '<i class="fa-solid fa-book-open"></i>'}
+                    </div>
+                    <div class="chap-body">
+                        <div class="chap-name">${ch.name}${marked ? ' <span class="chap-vip-tag"><i class=\"fa-solid fa-crown\"></i> VIP</span>' : ''}</div>
+                        <div class="chap-time">
+                            <i class="fa-solid fa-rotate" style="font-size:.55rem"></i> ${ch.time}
+                        </div>
+                    </div>
+                </a>
+                ${IS_ADMIN ? `<button class="del-chap-btn" onclick="deleteChapter('${ch.id}')"><i class="fa fa-trash-can"></i></button>` : ''}
+            </div>
+        `;
+        }).join('');
+
+        renderPagination(sorted.length);
+        updateContinueBtn(history);
+        sessionStorage.setItem('last_page_' + STORY_NAME, currentPage);
+        sessionStorage.setItem('last_sort_' + STORY_NAME, isDescending);
+        sessionStorage.setItem('last_search_' + STORY_NAME, document.getElementById('searchChapInput').value);
+    }
+
+    async function deleteChapter(chapId) {
+        if (confirm('Bạn có chắc muốn xóa chương này?')) {
+            try {
+                const res = await fetch(`/api/delete_chapter/${STORY_NAME}/${chapId}`, { method: 'DELETE' });
+                if (res.ok) { await syncChapters(); } else { alert("Lỗi khi xóa chương!"); }
+            } catch(e) { console.error("Delete error:", e); }
+        }
+    }
+
+    function renderPagination(totalItems) {
+        const totalPages = Math.ceil(totalItems / perPage);
+        const container = document.getElementById('pagination');
+        if (totalPages <= 1) { container.innerHTML = ''; return; }
+        let html = `<a class="page-link ${currentPage===1?'disabled':''}" onclick="changePage(1)">«</a>`;
+        for (let i = Math.max(1, currentPage-2); i <= Math.min(totalPages, Math.max(1, currentPage-2)+4); i++) {
+            html += `<a class="page-link ${i===currentPage?'active':''}" onclick="changePage(${i})">${i}</a>`;
+        }
+        html += `<a class="page-link ${currentPage===totalPages?'disabled':''}" onclick="changePage(${totalPages})">»</a>`;
+        container.innerHTML = html;
+    }
+
+    function changePage(p) {
+        currentPage = p;
+        renderChapters();
+        window.scrollTo({ top: document.getElementById('chapter-wrapper').offsetTop - 70, behavior: 'smooth' });
+    }
+
+    function handleSearch(resetPage = true) {
+        const q = document.getElementById('searchChapInput').value.toLowerCase();
+        filteredChaps = RAW_CHAPS.filter(ch => ch.name.toLowerCase().includes(q));
+        if (resetPage) currentPage = 1;
+        renderChapters();
+    }
+
+    function toggleSort() {
+        isDescending = !isDescending;
+        document.getElementById('sortBtn').innerHTML = isDescending
+            ? '<i class="fa fa-chevron-down"></i>'
+            : '<i class="fa fa-chevron-up"></i>';
+        renderChapters();
+    }
+
+    function saveRead(id) {
+        let history = JSON.parse(localStorage.getItem('read_history_' + STORY_NAME) || "[]");
+        if (!history.includes(id)) {
+            history.push(id);
+            UserSync.syncSet({ ['read_history_' + STORY_NAME]: JSON.stringify(history) });
+        }
+    }
+
+    function updateContinueBtn(history) {
+        const btn = document.getElementById('continue-btn');
+        const targetId = history.length > 0 ? history[history.length - 1] : "{{c.first}}";
+        if (chapIsLocked(targetId)) {
+            btn.href = 'javascript:void(0)';
+            btn.onclick = () => alert('Chương VIP — cần nâng cấp tài khoản để đọc.');
+            btn.innerHTML = `<i class="fa-solid fa-lock"></i> Cần VIP`;
+            return;
+        }
+        btn.onclick = null;
+        if (history.length > 0) {
+            const lastId = history[history.length - 1];
+            const m = lastId.match(/\d+(\.\d+)?/);
+            btn.href = "/doc/" + STORY_NAME + "/" + lastId;
+            btn.innerHTML = `<i class="fa fa-bolt"></i> Tiếp C.${m ? m[0] : ""}`;
+        } else {
+            btn.href = "/doc/" + STORY_NAME + "/{{c.first}}";
+            btn.innerHTML = `<i class="fa fa-play"></i> Đọc ngay`;
+        }
+    }
+
+    // 9000 -> "9k", 1250 -> "1.3k" (giống bộ lọc compact_num phía server)
+    function fmtCompact(n) {
+        n = Number(n) || 0;
+        if (n < 1000) return String(n);
+        if (n < 1e6) { const v = n / 1000; return (v < 100 ? String(Math.round(v * 10) / 10) : String(Math.floor(v))) + 'k'; }
+        return String(Math.round(n / 1e5) / 10) + 'M';
+    }
+    function setFollowHeart(on) {
+        const icon = document.getElementById('stat-follow-icon');
+        const cell = document.getElementById('stat-follow');
+        if (!icon || !cell) return;
+        icon.className = (on ? 'fa-solid' : 'fa-regular') + ' fa-heart';
+        cell.classList.toggle('active', !!on);
+    }
+    function bumpFollowCount(delta) {
+        const el = document.getElementById('follow-count');
+        if (!el) return;
+        const next = Math.max(0, (parseInt(el.dataset.raw, 10) || 0) + delta);
+        el.dataset.raw = String(next);
+        el.textContent = fmtCompact(next);
+    }
+
+    function toggleFollow() {
+        let followed  = JSON.parse(localStorage.getItem('dex_followed') || "[]");
+        let followMeta = JSON.parse(localStorage.getItem('dex_follow_meta') || "{}");
+        const btn = document.getElementById('follow-btn');
+        // Chỉ tài khoản đã đăng nhập mới được tính vào số Follow trên server
+        const counted = !!UserSync.getLoggedUid();
+        if (followed.includes(STORY_NAME)) {
+            followed = followed.filter(n => n !== STORY_NAME);
+            delete followMeta[STORY_NAME];
+            btn.classList.remove('active');
+            btn.innerHTML = '<i class="fa-regular fa-bookmark"></i>';
+            setFollowHeart(false);
+            if (counted) bumpFollowCount(-1);
+        } else {
+            followed.push(STORY_NAME);
+            followMeta[STORY_NAME] = Math.floor(Date.now() / 1000);
+            btn.classList.add('active');
+            btn.innerHTML = '<i class="fa-solid fa-bookmark"></i>';
+            setFollowHeart(true);
+            if (counted) bumpFollowCount(1);
+        }
+        UserSync.syncSet({
+            'dex_followed': JSON.stringify(followed),
+            'dex_follow_meta': JSON.stringify(followMeta)
+        });
+    }
+
+    function _cacheBustedUrl() {
+        // Thêm ?v=<timestamp> để mỗi lần chia sẻ đều là "link mới" trong mắt
+        // Facebook/Zalo/Discord... — tránh bị các nền tảng này cache lại
+        // ảnh/preview cũ (đặc biệt hữu ích nếu link từng bị lỗi lúc trước).
+        const base = window.location.href.split('?')[0].split('#')[0];
+        return base + '?v=' + Date.now();
+    }
+
+    function shareFacebook(e) {
+        e.preventDefault();
+        const url = encodeURIComponent(_cacheBustedUrl());
+        window.open('https://www.facebook.com/sharer/sharer.php?u=' + url, '_blank', 'width=600,height=480');
+    }
+
+    function shareTwitter(e) {
+        e.preventDefault();
+        const url  = encodeURIComponent(_cacheBustedUrl());
+        const text = encodeURIComponent(document.title);
+        window.open('https://twitter.com/intent/tweet?url=' + url + '&text=' + text, '_blank', 'width=600,height=480');
+    }
+
+
+    function toggleDesc() {
+        const desc = document.getElementById('desc-text');
+        const btn  = document.getElementById('read-more-btn');
+        desc.classList.toggle('expanded');
+        btn.innerText = desc.classList.contains('expanded') ? 'Thu gọn ▴' : 'Xem thêm ▾';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        await UserSync.syncPullAll(); // kéo lịch sử đọc / theo dõi từ server trước khi render
+        // Ghi nhận lượt xem — chỉ tính khi đã đăng nhập, mỗi tài khoản 1 lần/truyện
+        const _uid = UserSync.getLoggedUid();
+        if (_uid) {
+            fetch('/api/register_view', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ uid: _uid, name: STORY_NAME })
+            }).then(r => r.json()).then(j => {
+                if (j && j.ok) {
+                    const badge = document.getElementById('view-count');
+                    if (badge) { badge.dataset.raw = j.views; badge.textContent = fmtCompact(j.views); }
+                }
+            }).catch(() => {});
+        }
+        const savedSearch = sessionStorage.getItem('last_search_' + STORY_NAME) || "";
+        document.getElementById('searchChapInput').value = savedSearch;
+        filteredChaps = RAW_CHAPS.filter(ch => ch.name.toLowerCase().includes(savedSearch.toLowerCase()));
+
+        const savedSort = sessionStorage.getItem('last_sort_' + STORY_NAME);
+        isDescending = savedSort === null ? true : (savedSort === 'true');
+        document.getElementById('sortBtn').innerHTML = isDescending
+            ? '<i class="fa fa-chevron-down"></i>'
+            : '<i class="fa fa-chevron-up"></i>';
+
+        const savedPage = sessionStorage.getItem('last_page_' + STORY_NAME);
+        currentPage = savedPage ? parseInt(savedPage) : 1;
+
+        renderChapters();
+
+        // Trang bị trình duyệt phục hồi từ bfcache (bấm Back từ trang đọc quay
+        // lại đây) sẽ KHÔNG chạy lại DOMContentLoaded → danh sách chương hiện
+        // trạng thái cũ, chưa cập nhật chương vừa đọc. Reload lại cho chắc,
+        // đồng bộ với cách index.html đã xử lý.
+        window.addEventListener('pageshow', (ev) => {
+            if (ev.persisted) location.reload();
+        });
+
+        const followed = JSON.parse(localStorage.getItem('dex_followed') || "[]");
+        if (followed.includes(STORY_NAME)) {
+            document.getElementById('follow-btn').classList.add('active');
+            document.getElementById('follow-btn').innerHTML = '<i class="fa-solid fa-bookmark"></i>';
+            setFollowHeart(true);
+        }
+
+        const desc = document.getElementById('desc-text');
+        if (desc && desc.scrollHeight > desc.clientHeight)
+            document.getElementById('read-more-btn').style.display = 'block';
+
+        setInterval(syncChapters, 30000);
+    });
+
+    window.addEventListener('pageshow', () => { renderChapters(); });
+</script>
+
+<!-- VUUKLE COMMENTS -->
+<script type="text/javascript">
+  var VUUKLE_CONFIG = {
+    "apiKey": "",
+    "host": "remmanwha.share.zrok.io",
+    "articleId": "truyen-" + encodeURIComponent("{{c.real_name}}"),
+    "img": "/static/comics/{{c.real_name}}/cover{{c.cover_ext or '.jpg'}}",
+    "tags": "{{c.tags | join(', ') if c.tags else ''}}",
+    "url": "https://remmanwha.share.zrok.io/truyen/{{c.name|slug}}",
+    "title": "{{c.name}}",
+    "author": "{{c.uploader or ''}}",
+    "language": "en",
+    "recommendedArticles": true,
+    "globalRecommendations": true,
+    "wideImages": true,
+    "comments": {
+        "enabled": true,
+        "editorOptions": ["bold","italic","underline","url","blockquote","code","list","image","gif"],
+        "transliteration": { "language": "en", "enabledByDefault": false },
+        "commentingClosed": false,
+        "countToLoad": 5
+    },
+    "emotes": { "enabled": true, "disable": [5, 6] },
+    "sharebar": { "enabled": true, "verticalPosition": "10px", "mode": "horizontal" }
+  };
+  (function() {
+    var d = document, s = d.createElement('script');
+    s.src = 'https://cdn.vuukle.com/platform.js';
+    (d.head || d.body).appendChild(s);
+  })();
+</script>
+<!-- ══════════════════════════════════════════
+     KIỂM TRA CHẾ ĐỘ BẢO TRÌ
+     Tự động chuyển sang /baotri nếu admin BẬT bảo trì
+══════════════════════════════════════════ -->
+<script>
+(function(){
+    function _kiemTraBaoTri(){
+        fetch('/api/maintenance')
+            .then(function(r){ return r.json(); })
+            .then(function(d){
+                if (d && d.enabled) {
+                    window.location.href = '/baotri';
+                }
+            })
+            .catch(function(){});
+    }
+    _kiemTraBaoTri();
+    setInterval(_kiemTraBaoTri, 30000); // kiểm tra lại mỗi 30 giây
+})();
+</script>
+
+</body>
+</html>

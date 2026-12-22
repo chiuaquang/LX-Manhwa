@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Quản Lý Hệ Thống — LX MANHWA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root{--bg:#09080E;--surface:#110F1C;--card:#151225;--border:rgba(220,30,60,0.12);--accent:#FF1744;--accent2:#FF5252;--gold:#FFB800;--lavender:#C4B5FD;--cyan:#22D3EE;--green:#10B981;--orange:#F59E0B;--text:#F0ECFF;--text-dim:#7A7590;--text-muted:#3C3850;--radius:14px;--radius-sm:9px}
+        *{box-sizing:border-box;margin:0;padding:0}
+        body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;min-height:100vh;overflow-x:hidden}
+        body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 55% 40% at 90% 5%,rgba(255,23,68,0.07) 0%,transparent 60%),radial-gradient(ellipse 40% 45% at 5% 90%,rgba(196,181,253,0.06) 0%,transparent 60%);pointer-events:none;z-index:0}
+
+        .header{background:rgba(9,8,14,0.93);backdrop-filter:blur(24px);position:sticky;top:0;z-index:1000;border-bottom:1px solid rgba(220,30,60,0.12)}
+        .header::after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:1.5px;background:linear-gradient(90deg,transparent 0%,var(--accent) 25%,var(--gold) 50%,var(--accent) 75%,transparent 100%);background-size:200% 100%;animation:hdr-sweep 5s linear infinite}
+        @keyframes hdr-sweep{0%{background-position:-100% 0}100%{background-position:200% 0}}
+        .header-main{padding:0 16px;height:58px;display:flex;align-items:center;justify-content:space-between}
+        .logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+        .logo-badge{width:42px;height:42px;border-radius:12px;overflow:hidden;flex-shrink:0;border:2px solid rgba(255,23,68,0.5);box-shadow:0 0 22px rgba(255,23,68,0.45)}
+        .logo-badge img{width:100%;height:100%;object-fit:cover;display:block}
+        .logo-text-wrap{display:flex;flex-direction:column;line-height:1}
+        .logo-line1{font-family:'Bebas Neue',sans-serif;font-size:1.3rem;letter-spacing:4px;color:var(--text)}
+        .logo-line1 span{color:var(--accent)}
+        .logo-line2{font-size:0.5rem;letter-spacing:3px;font-weight:600;color:var(--text-muted);text-transform:uppercase;margin-top:1px}
+        .hbtn{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;color:var(--text-dim);cursor:pointer;transition:all 0.22s;border:none;background:none}
+        .hbtn-menu{background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.2)!important;color:var(--accent)!important}
+
+        .overlay{position:fixed;inset:0;background:rgba(0,0,0,0.72);backdrop-filter:blur(6px);display:none;z-index:2500}
+        .sidebar{position:fixed;top:0;right:-310px;width:288px;height:100%;background:rgba(12,10,22,0.99);z-index:4000;transition:right 0.38s cubic-bezier(0.4,0,0.2,1);border-left:1px solid rgba(255,23,68,0.12);display:flex;flex-direction:column;box-shadow:-20px 0 80px rgba(0,0,0,0.85);backdrop-filter:blur(20px)}
+        .sidebar.active{right:0}
+        .sidebar-header{padding:30px 20px 24px;text-align:center;border-bottom:1px solid rgba(255,23,68,0.1);background:linear-gradient(180deg,rgba(255,23,68,0.06) 0%,transparent 100%)}
+        .sidebar-logo-wrap{position:relative;width:72px;height:72px;margin:0 auto 14px}
+        .sidebar-logo-wrap::before{content:'';position:absolute;inset:-3px;border-radius:22px;background:conic-gradient(from 0deg,var(--accent),var(--gold),var(--lavender),var(--accent));animation:spin-ring 5s linear infinite;opacity:0.75}
+        @keyframes spin-ring{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+        .sidebar-logo-wrap img{width:72px;height:72px;border-radius:20px;position:relative;z-index:1;object-fit:cover}
+        .sidebar-title{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:4px;color:var(--text)}
+        .sidebar-title span{color:var(--accent)}
+        .sidebar-sub{font-size:0.68rem;color:var(--text-muted);margin-top:4px;letter-spacing:2.5px}
+        .side-nav{padding:12px 10px;flex:1;overflow-y:auto}
+        .side-link{display:flex;align-items:center;gap:13px;padding:12px 14px;color:var(--text-dim);text-decoration:none;border-radius:12px;margin-bottom:3px;transition:all 0.2s;font-size:0.9rem;font-weight:500}
+        .side-link:hover{background:rgba(255,23,68,0.07);color:var(--text)}
+        .side-link.active-link{background:rgba(255,23,68,0.1);color:var(--accent)}
+        .s-icon{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:0.88rem;flex-shrink:0}
+        .ic-blue{background:rgba(34,211,238,0.12);color:var(--cyan);border:1px solid rgba(34,211,238,0.2)}
+        .ic-pink{background:rgba(255,82,82,0.14);color:var(--accent2);border:1px solid rgba(255,82,82,0.22)}
+        .ic-purple{background:rgba(196,181,253,0.12);color:var(--lavender);border:1px solid rgba(196,181,253,0.2)}
+        .ic-green{background:rgba(16,185,129,0.12);color:var(--green);border:1px solid rgba(16,185,129,0.2)}
+        .ic-orange{background:rgba(255,184,0,0.12);color:var(--gold);border:1px solid rgba(255,184,0,0.2)}
+        .ic-teal{background:rgba(34,211,238,0.1);color:var(--cyan);border:1px solid rgba(34,211,238,0.18)}
+        .ic-red{background:rgba(255,23,68,0.12);color:var(--accent);border:1px solid rgba(255,23,68,0.2)}
+        .sidebar-footer{padding:14px 20px;border-top:1px solid rgba(255,23,68,0.08);text-align:center;font-size:0.74rem;color:var(--text-muted)}
+
+        /* PAGE */
+        .page-wrap{position:relative;z-index:1;padding:20px 14px 80px;max-width:480px;margin:0 auto}
+        .page-heading{display:flex;align-items:center;gap:14px;margin-bottom:20px}
+        .page-heading-icon{width:50px;height:50px;border-radius:14px;flex-shrink:0;background:linear-gradient(135deg,var(--accent),#A80018);display:flex;align-items:center;justify-content:center;font-size:1.25rem;color:#fff;box-shadow:0 6px 22px rgba(255,23,68,0.3)}
+        .page-heading-text h1{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:800;letter-spacing:2px;margin-bottom:3px}
+        .page-heading-text p{font-size:0.78rem;color:var(--text-muted);font-weight:500}
+
+        /* CARD */
+        .stats-card{background:var(--card);border:1px solid rgba(255,23,68,0.1);border-radius:var(--radius);padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
+        .stats-card::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,23,68,0.2),transparent)}
+        .stats-label{font-family:'Syne',sans-serif;font-size:0.62rem;font-weight:800;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:13px}
+
+        /* MAINTENANCE TOGGLE */
+        .maint-row{display:flex;align-items:center;justify-content:space-between;gap:14px}
+        .maint-info{flex:1}
+        .maint-title{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:800;letter-spacing:1px;margin-bottom:6px;color:var(--text-dim)}
+        .maint-sub{font-size:0.78rem;color:var(--text-muted);line-height:1.5}
+
+        .switch{position:relative;display:inline-block;width:56px;height:30px;flex-shrink:0}
+        .switch input{opacity:0;width:0;height:0}
+        .slider{position:absolute;cursor:pointer;top:0;left:0;right:0;bottom:0;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);transition:0.3s;border-radius:30px}
+        .slider::before{position:absolute;content:'';height:22px;width:22px;left:3px;bottom:3px;background:var(--text-dim);transition:0.3s;border-radius:50%}
+        .switch input:checked + .slider{background:rgba(255,23,68,0.25);border-color:var(--accent)}
+        .switch input:checked + .slider::before{transform:translateX(24px);background:var(--accent);box-shadow:0 0 12px rgba(255,23,68,0.6)}
+
+        /* TEXTAREA */
+        .maint-textarea{width:100%;min-height:90px;background:var(--surface);border:1px solid rgba(255,23,68,0.1);border-radius:var(--radius-sm);padding:12px 14px;color:var(--text);font-family:'Outfit',sans-serif;font-size:0.88rem;resize:vertical;line-height:1.5}
+        .maint-textarea:focus{outline:none;border-color:var(--accent)}
+        .maint-textarea::placeholder{color:var(--text-muted)}
+
+        /* STATUS BAR */
+        .status-bar{background:var(--surface);border:1px solid rgba(255,23,68,0.1);border-radius:var(--radius-sm);padding:11px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;font-size:0.82rem;color:var(--text-dim)}
+        .status-bar i{font-size:0.9rem;flex-shrink:0}
+
+        /* BUTTONS */
+        .btn-group{display:flex;flex-direction:column;gap:9px}
+        .btn{width:100%;padding:14px;border-radius:var(--radius-sm);font-weight:800;font-size:0.9rem;cursor:pointer;font-family:'Outfit',sans-serif;display:flex;align-items:center;justify-content:center;gap:9px;letter-spacing:0.5px;transition:all 0.22s;border:none}
+        .btn-export{background:linear-gradient(135deg,var(--green),#059669);color:#fff;box-shadow:0 4px 18px rgba(16,185,129,0.35)}
+        .btn-export:hover{box-shadow:0 6px 26px rgba(16,185,129,0.5);transform:translateY(-1px)}
+        .btn-back{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)!important;color:var(--text-dim);font-size:0.82rem}
+        .btn-back:hover{background:rgba(255,255,255,0.08);color:var(--text)}
+
+        /* VIP */
+        .vip-tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+        .vip-tag{display:flex;align-items:center;gap:7px;background:rgba(255,184,0,0.1);border:1px solid rgba(255,184,0,0.3);border-radius:20px;padding:6px 8px 6px 14px;font-size:0.8rem;color:var(--text)}
+        .vip-tag button{background:none;border:none;color:var(--text-muted);cursor:pointer;width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.75rem}
+        .vip-tag button:hover{background:rgba(255,23,68,0.2);color:var(--accent)}
+        .vip-empty{color:var(--text-muted);font-size:0.82rem;font-style:italic}
+        .field-row{display:flex;gap:8px}
+        .field-row input{flex:1}
+        .f-input,.f-select{width:100%;background:var(--surface);border:1px solid rgba(255,23,68,0.1);border-radius:var(--radius-sm);padding:12px 14px;color:var(--text);font-family:'Outfit',sans-serif;font-size:0.88rem}
+        .f-input:focus,.f-select:focus{outline:none;border-color:var(--accent)}
+        .f-input::placeholder{color:var(--text-muted)}
+        .f-label{font-size:0.76rem;color:var(--text-muted);margin:12px 0 6px;font-weight:600}
+        .f-label:first-child{margin-top:0}
+        .vip-result{margin-top:12px;padding:11px 14px;border-radius:var(--radius-sm);font-size:0.82rem;display:none}
+        .vip-result.ok{display:block;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--green)}
+        .vip-result.err{display:block;background:rgba(255,23,68,0.1);border:1px solid rgba(255,23,68,0.3);color:var(--accent)}
+        .btn-vip{background:linear-gradient(135deg,var(--gold),#C98E00);color:#2a1c00;box-shadow:0 4px 18px rgba(255,184,0,0.3)}
+        /* Picker chọn chương để mở khóa lẻ */
+        .chap-chip-wrap{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:160px;overflow-y:auto}
+        .chap-chip{background:var(--card);border:1px solid var(--border);color:var(--text-dim);border-radius:8px;padding:5px 11px;font-size:0.75rem;font-weight:600;cursor:pointer;font-family:inherit;transition:all 0.15s}
+        .chap-chip:hover{border-color:var(--gold);color:var(--text);transform:translateY(-1px)}
+        .chap-chip.unlocked{background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.5);color:var(--green)}
+        .chap-chip.selected{background:rgba(255,184,0,0.18);border-color:var(--gold);color:#ffd76a;box-shadow:0 0 0 1px var(--gold)}
+        .chap-picker-title{font-size:0.78rem;color:var(--text-dim);margin-top:10px}
+        .chap-select-bar{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+        .chap-select-info{font-size:0.78rem;color:var(--text-dim)}
+        .btn-mini{background:linear-gradient(135deg,var(--gold),#C98E00);color:#2a1c00;border:none;border-radius:8px;padding:7px 12px;font-size:0.75rem;font-weight:700;cursor:pointer;font-family:inherit}
+        .btn-mini.ghost{background:rgba(255,255,255,0.06);color:var(--text-dim);border:1px solid var(--border)}
+        .btn-vip:hover{box-shadow:0 6px 26px rgba(255,184,0,0.45);transform:translateY(-1px)}
+        .btn-revoke{background:rgba(255,255,255,0.04);border:1px solid rgba(255,23,68,0.25)!important;color:var(--accent);font-size:0.82rem}
+        .btn-revoke:hover{background:rgba(255,23,68,0.1)}
+
+        ::-webkit-scrollbar{width:4px}
+        ::-webkit-scrollbar-track{background:var(--bg)}
+        ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--accent),var(--gold));border-radius:4px}
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-main">
+        <a href="/" class="logo-wrap">
+            <div class="logo-badge"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg" alt="REM"></div>
+            <div class="logo-text-wrap">
+                <div class="logo-line1">LX<span>MANHWA</span></div>
+                <div class="logo-line2">Đọc truyện miễn phí</div>
+            </div>
+        </a>
+        <button class="hbtn hbtn-menu" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></button>
+    </div>
+</div>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <div class="sidebar-logo-wrap"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhsTBCvoE0M5uFz8Z5LiOMEjM0w0k0THdtYYFm6pCtYQC_sMfA4ULw98wNUDcNsF4eQGnd8pYwYX1z8iS0fyUnNbR2i8EYTU-0FWSRMAkS0lsHxR3R5Cr3YD0JypSGhAWsUkMTwe-4QDVDk_jgagvNK3bs40UPA5iWl3HM_LPjx_nEQZ803iCHgtp59n7Q/s1024/1304478.jpg"></div>
+        <div class="sidebar-title">LX <span>MANHWA</span></div>
+        <div class="sidebar-sub">✦ ĐỌC MIỄN PHÍ ✦</div>
+    </div>
+    <div class="side-nav">
+        <a href="/" class="side-link"><div class="s-icon ic-blue"><i class="fa-solid fa-house"></i></div>Trang chủ</a>
+        <a href="/dangtruyen" class="side-link"><div class="s-icon ic-pink"><i class="fa-solid fa-cloud-arrow-up"></i></div>Đăng truyện</a>
+        <a href="/cache" class="side-link"><div class="s-icon ic-green"><i class="fa-solid fa-database"></i></div>Quản lý Cache</a>
+        <a href="/quanly" class="side-link active-link"><div class="s-icon ic-red"><i class="fa-solid fa-screwdriver-wrench"></i></div>Quản lý hệ thống</a>
+        <a href="/contact" class="side-link"><div class="s-icon ic-orange"><i class="fa-solid fa-triangle-exclamation"></i></div>Báo lỗi</a>
+        <a href="/soucode" class="side-link"><div class="s-icon ic-teal"><i class="fa-solid fa-code"></i></div>Project Structure</a>
+    </div>
+    <div class="sidebar-footer">Made with 💙 by LX 098 🌸</div>
+</div>
+
+<div class="page-wrap">
+    <div class="page-heading">
+        <div class="page-heading-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+        <div class="page-heading-text"><h1>QUẢN LÝ HỆ THỐNG</h1><p>Bật / tắt chế độ bảo trì website</p></div>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-label">Chế độ bảo trì</div>
+        <div class="maint-row">
+            <div class="maint-info">
+                <div class="maint-title" id="maintTitle">
+                    {% if maintenance_enabled %}🔴 ĐANG BẬT{% else %}🟢 ĐANG TẮT{% endif %}
+                </div>
+                <div class="maint-sub">Khi BẬT, mọi người dùng (trừ tài khoản Quản lý) sẽ tự động được chuyển hướng sang trang bảo trì <code>/baotri</code>.</div>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="maintToggle" {% if maintenance_enabled %}checked{% endif %}>
+                <span class="slider"></span>
+            </label>
+        </div>
+    </div>
+
+    <div class="stats-card">
+        <div class="stats-label">Lời nhắn hiển thị cho người dùng (tuỳ chọn)</div>
+        <textarea id="maintMsg" class="maint-textarea" placeholder="VD: Website đang được nâng cấp, dự kiến hoàn tất trong 30 phút. Cảm ơn bạn đã chờ đợi! 💙">{{ maintenance_message }}</textarea>
+        <button class="btn btn-export" id="saveBtn" style="margin-top:12px"><i class="fa-solid fa-floppy-disk"></i> LƯU THAY ĐỔI</button>
+    </div>
+
+    <!-- ═══ QUẢN LÝ TRUYỆN VIP ═══ -->
+    <div class="stats-card">
+        <div class="stats-label"><i class="fa-solid fa-crown" style="color:var(--gold)"></i>&nbsp; Truyện VIP</div>
+        <div class="maint-sub" style="margin-bottom:10px">Truyện trong danh sách này chỉ tài khoản VIP mới đọc được.</div>
+        <input class="f-input" id="vipComicInput" placeholder="Nhập đúng tên truyện (vd: Sau Tốt Nghiệp...)" style="margin-bottom:8px">
+        <div class="field-row">
+            <input class="f-input" id="vipComicFromInput" type="number" min="1" step="0.5"
+                   placeholder="Khóa từ chương mấy? (để trống = khóa cả truyện)">
+            <button class="btn btn-vip" style="width:auto;padding:12px 16px" onclick="addVipComic()"><i class="fa-solid fa-plus"></i></button>
+        </div>
+        <div class="vip-tag-list" id="vipComicList"><span class="vip-empty">Đang tải...</span></div>
+        <div class="vip-result" id="vipComicResult"></div>
+    </div>
+
+    <!-- ═══ MỞ KHÓA CHƯƠNG LẺ (CHO NGƯỜI FREE) ═══ -->
+    <div class="stats-card">
+        <div class="stats-label"><i class="fa-solid fa-lock-open" style="color:var(--green)"></i>&nbsp; Mở khóa chương lẻ</div>
+        <div class="maint-sub" style="margin-bottom:10px">Chương được mở khóa lẻ thì <b>ai cũng đọc được</b> (không hiện logo VIP, không bị chặn) — dù truyện vẫn đang khóa VIP. Thích hợp để "nhả" vài chương cho ae free. Chỉ cần nhập <b>số chương</b>.</div>
+        <input class="f-input" id="vipUnlockComicInput" placeholder="Nhập đúng tên truyện" style="margin-bottom:8px" autocomplete="off">
+        <div id="vipUnlockChapPicker"></div>
+        <div class="field-row" style="margin-top:8px">
+            <input class="f-input" id="vipUnlockChapInput" placeholder="Số chương / khoảng / nhiều số (vd: 52 hoặc 30-40 hoặc 30; 32; 35)">
+            <button class="btn btn-vip" style="width:auto;padding:12px 16px" onclick="addVipUnlock()"><i class="fa-solid fa-lock-open"></i></button>
+        </div>
+        <div class="vip-tag-list" id="vipUnlockList"><span class="vip-empty">Đang tải...</span></div>
+        <div class="vip-result" id="vipUnlockResult"></div>
+    </div>
+
+    <!-- ═══ QUẢN LÝ VIP TÀI KHOẢN ═══ -->
+    <div class="stats-card">
+        <div class="stats-label"><i class="fa-solid fa-user-crown" style="color:var(--gold)"></i>&nbsp; Cấp / Thu hồi VIP tài khoản</div>
+
+        <div class="f-label">Tìm theo username</div>
+        <div class="field-row">
+            <input class="f-input" id="vipSearchUserInput" placeholder="Gõ username cần tìm..." onkeydown="if(event.key==='Enter'){event.preventDefault();searchUser();}">
+            <button class="btn btn-back" style="width:auto;padding:12px 16px" onclick="searchUser()"><i class="fa-solid fa-magnifying-glass"></i></button>
+        </div>
+        <div class="vip-tag-list" id="vipUserSearchResults"></div>
+
+        <div class="f-label">UID tài khoản</div>
+        <input class="f-input" id="vipUidInput" placeholder="Dán UID tài khoản vào đây (hoặc bấm chọn ở kết quả tìm trên)">
+
+        <div class="f-label">Gói VIP</div>
+        <select class="f-select" id="vipTierSelect">
+            <option value="1d">1 ngày (24h)</option>
+            <option value="1w">1 tuần</option>
+            <option value="1m" selected>1 tháng</option>
+            <option value="3m">3 tháng</option>
+            <option value="6m">6 tháng</option>
+            <option value="9m">9 tháng</option>
+            <option value="1y">1 năm</option>
+            <option value="forever">Vĩnh viễn</option>
+        </select>
+
+        <div class="btn-group" style="margin-top:14px">
+            <button class="btn btn-vip" onclick="grantVip()"><i class="fa-solid fa-crown"></i> CẤP VIP</button>
+            <div style="display:flex;gap:8px">
+                <button class="btn btn-back" style="flex:1" onclick="checkVip()"><i class="fa-solid fa-magnifying-glass"></i> Kiểm tra hạn</button>
+                <button class="btn btn-revoke" style="flex:1" onclick="revokeVip()"><i class="fa-solid fa-ban"></i> Thu hồi VIP</button>
+            </div>
+        </div>
+        <div class="vip-result" id="vipAccountResult"></div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+        <i class="fa-solid fa-circle-info" style="color:var(--cyan)"></i>
+        <span id="statusText">Sẵn sàng.</span>
+    </div>
+
+    <div class="btn-group">
+        <button onclick="window.open('/baotri','_blank')" class="btn btn-back"><i class="fa-solid fa-eye"></i> XEM TRƯỚC TRANG BẢO TRÌ</button>
+        <button onclick="location.href='/dangtruyen'" class="btn btn-back"><i class="fa-solid fa-arrow-left"></i> VỀ TRANG QUẢN LÝ</button>
+    </div>
+</div>
+
+<script>
+    const TIER_LABEL = {'1d':'1 ngày','1w':'1 tuần','1m':'1 tháng','3m':'3 tháng','6m':'6 tháng','9m':'9 tháng','1y':'1 năm','forever':'Vĩnh viễn'};
+
+    function fmtVipUntil(v){
+        if (v === 'forever') return 'Vĩnh viễn 👑';
+        if (!v) return 'Không phải VIP';
+        const d = new Date(v * 1000);
+        return 'Hết hạn: ' + d.toLocaleString('vi-VN');
+    }
+    function showResult(elId, ok, msg){
+        const el = document.getElementById(elId);
+        el.className = 'vip-result ' + (ok ? 'ok' : 'err');
+        el.textContent = msg;
+    }
+
+    // ── Danh sách truyện VIP ──
+    function renderVipComics(list){
+        const wrap = document.getElementById('vipComicList');
+        if (!list || !list.length){ wrap.innerHTML = '<span class="vip-empty">Chưa có truyện VIP nào.</span>'; return; }
+        wrap.innerHTML = list.map(e => {
+            const name = (typeof e === 'string') ? e : e.name;
+            const vipFrom = (typeof e === 'object' && e.vip_from != null) ? e.vip_from : null;
+            const sub = vipFrom != null ? ` (từ chương ${vipFrom})` : ' (khóa cả truyện)';
+            return `
+            <div class="vip-tag">
+                <span>${name}<small style="opacity:.65">${sub}</small></span>
+                <button onclick="removeVipComic('${name.replace(/'/g,"\\'")}')" title="Bỏ VIP truyện này"><i class="fa-solid fa-xmark"></i></button>
+            </div>`;
+        }).join('');
+    }
+    function loadVipComics(){
+        fetch('/api/admin/vip/comics').then(r=>r.json()).then(d=>{
+            if (d.ok) renderVipComics(d.comics);
+        }).catch(()=>{ document.getElementById('vipComicList').innerHTML = '<span class="vip-empty">Lỗi tải danh sách.</span>'; });
+    }
+    function addVipComic(){
+        const input   = document.getElementById('vipComicInput');
+        const fromIn  = document.getElementById('vipComicFromInput');
+        const name    = input.value.trim();
+        const vipFrom = fromIn.value.trim();
+        if (!name){ showResult('vipComicResult', false, 'Nhập tên truyện trước đã.'); return; }
+        fetch('/api/admin/vip/comics/add', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({name, vip_from: vipFrom || null})
+        }).then(r=>r.json()).then(d=>{
+            if (d.ok){
+                input.value=''; fromIn.value=''; renderVipComics(d.comics);
+                const msg = vipFrom ? `✓ "${name}" — miễn phí trước chương ${vipFrom}, VIP từ chương ${vipFrom} trở đi.` : `✓ Đã khóa toàn bộ "${name}" (chỉ tài khoản VIP mới đọc).`;
+                showResult('vipComicResult', true, msg);
+            }
+            else showResult('vipComicResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipComicResult', false, 'Lỗi kết nối tới server.'));
+    }
+    function removeVipComic(name){
+        fetch('/api/admin/vip/comics/remove', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({name})
+        }).then(r=>r.json()).then(d=>{
+            if (d.ok){ renderVipComics(d.comics); showResult('vipComicResult', true, '✓ Đã bỏ VIP "'+name+'".'); }
+            else showResult('vipComicResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipComicResult', false, 'Lỗi kết nối tới server.'));
+    }
+    loadVipComics();
+
+    // ── Mở khóa chương lẻ ──
+    function renderVipUnlocks(unlocks){
+        const wrap = document.getElementById('vipUnlockList');
+        const comics = Object.keys(unlocks || {});
+        if (!comics.length){ wrap.innerHTML = '<span class="vip-empty">Chưa mở khóa lẻ chương nào.</span>'; return; }
+        const fmtNum = n => { const f = parseFloat(n); return Number.isInteger(f) ? String(f) : String(f); };
+        wrap.innerHTML = comics.map(cname => {
+            const chaps = unlocks[cname] || [];
+            return chaps.map(ch => `
+            <div class="vip-tag">
+                <span>${cname} <small style="opacity:.65">— chương ${fmtNum(ch)}</small></span>
+                <button onclick="removeVipUnlock('${cname.replace(/'/g,"\\'")}', '${String(ch).replace(/'/g,"\\'")}')" title="Khóa lại chương này"><i class="fa-solid fa-xmark"></i></button>
+            </div>`).join('');
+        }).join('');
+    }
+    function loadVipUnlocks(){
+        fetch('/api/admin/vip/unlocks').then(r=>r.json()).then(d=>{
+            if (d.ok) renderVipUnlocks(d.unlocks);
+        }).catch(()=>{ document.getElementById('vipUnlockList').innerHTML = '<span class="vip-empty">Lỗi tải danh sách.</span>'; });
+    }
+    function addVipUnlock(){
+        const name = document.getElementById('vipUnlockComicInput').value.trim();
+        const chap = document.getElementById('vipUnlockChapInput').value.trim();
+        if (!name || !chap){ showResult('vipUnlockResult', false, 'Nhập cả tên truyện và số chương (vd: 52 hoặc 30-40).'); return; }
+        fetch('/api/admin/vip/unlocks/add', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({name, chap})
+        }).then(r=>r.json()).then(d=>{
+            if (d.ok){
+                document.getElementById('vipUnlockChapInput').value='';
+                renderVipUnlocks(d.unlocks);
+                loadUnlockChapPicker();
+                const addedTxt = (d.added && d.added > 1) ? `${d.added} chương (${chap})` : `chương ${chap}`;
+                showResult('vipUnlockResult', true, `✓ Đã mở khóa ${addedTxt} của "${d.resolved_name || name}" — người free đọc được.`);
+            }
+            else showResult('vipUnlockResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipUnlockResult', false, 'Lỗi kết nối tới server.'));
+    }
+    function removeVipUnlock(name, chap){
+        fetch('/api/admin/vip/unlocks/remove', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({name, chap})
+        }).then(r=>r.json()).then(d=>{
+            if (d.ok){ renderVipUnlocks(d.unlocks); loadUnlockChapPicker(); showResult('vipUnlockResult', true, `✓ Đã khóa lại chương ${chap} của "${name}".`); }
+            else showResult('vipUnlockResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipUnlockResult', false, 'Lỗi kết nối tới server.'));
+    }
+    loadVipUnlocks();
+
+    // ── Picker: gõ tên truyện -> hiện ngay các chương, bấm chọn NHIỀU chương ──
+    let _unlockPickerTimer = null;
+    let _lastUnlocksCache = {};
+    let _unlockSelected = new Set();   // các số chương đang được tích chọn
+    let _unlockPickerComic = '';       // tên truyện của picker hiện tại
+    document.getElementById('vipUnlockComicInput').addEventListener('input', function(){
+        clearTimeout(_unlockPickerTimer);
+        _unlockPickerTimer = setTimeout(loadUnlockChapPicker, 450);
+    });
+    function _fmtChapNum(n){ const f = parseFloat(n); return Number.isInteger(f) ? String(f) : String(f); }
+    function _normKey(s){ return String(s||'').replace(/\.(zip|cbz|rar)$/i,'').replace(/\s+/g,' ').trim().toLowerCase(); }
+    async function loadUnlockChapPicker(){
+        const name = document.getElementById('vipUnlockComicInput').value.trim();
+        const wrap = document.getElementById('vipUnlockChapPicker');
+        if (!name){ wrap.innerHTML = ''; _unlockSelected.clear(); _unlockPickerComic=''; return; }
+        wrap.innerHTML = '<div class="chap-picker-title">Đang tải danh sách chương...</div>';
+        try{
+            const res = await fetch('/api/admin/vip/comic_chapters?name=' + encodeURIComponent(name));
+            const d = await res.json();
+            if (!d.ok || !d.chapters.length){
+                wrap.innerHTML = '<div class="chap-picker-title">' + (d.msg || 'Truyện này chưa có chương nào.') + '</div>';
+                _unlockSelected.clear(); _unlockPickerComic='';
+                return;
+            }
+            if (_unlockPickerComic !== d.name){ _unlockSelected.clear(); _unlockPickerComic = d.name; }
+            try{
+                const u = await fetch('/api/admin/vip/unlocks').then(r=>r.json());
+                if (u.ok) _lastUnlocksCache = u.unlocks || {};
+            }catch(e){}
+            const want = _normKey(name);
+            let unlockedNums = [];
+            for (const k of Object.keys(_lastUnlocksCache)){
+                if (_normKey(k) === want){ unlockedNums = (_lastUnlocksCache[k]||[]).map(Number); break; }
+            }
+            const items = d.chapters.filter(c => c.num !== null && c.num !== undefined)
+                                    .sort((a,b) => a.num - b.num);
+            const newest = items.length ? _fmtChapNum(items[items.length-1].num) : '?';
+            wrap.innerHTML =
+                '<div class="chap-picker-title">📚 <b>' + d.name + '</b> có ' + items.length +
+                ' chương (mới nhất: chương ' + newest + ') — <b>tích chọn nhiều chương</b> rồi bấm mở khóa; số <span style="color:var(--green)">xanh lá</span> là đã mở khóa:</div>' +
+                '<div class="chap-chip-wrap" id="chapChipWrap">' +
+                items.map(c => {
+                    const n = c.num, label = _fmtChapNum(n);
+                    const isUn = unlockedNums.includes(n);
+                    const isSel = _unlockSelected.has(n);
+                    return `<button type="button" class="chap-chip${isUn ? ' unlocked' : ''}${isSel ? ' selected' : ''}" data-num="${n}" title="${String(c.id).replace(/"/g,'&quot;')}" onclick="toggleUnlockChap(${n})">${label}</button>`;
+                }).join('') + '</div>' +
+                '<div class="chap-select-bar" id="chapSelectBar"></div>';
+            renderUnlockSelectBar();
+        }catch(e){
+            wrap.innerHTML = '<div class="chap-picker-title">Lỗi tải danh sách chương.</div>';
+        }
+    }
+    function toggleUnlockChap(n){
+        n = parseFloat(n);
+        if (_unlockSelected.has(n)) _unlockSelected.delete(n);
+        else _unlockSelected.add(n);
+        const btn = document.querySelector(`#chapChipWrap .chap-chip[data-num="${n}"]`);
+        if (btn) btn.classList.toggle('selected');
+        renderUnlockSelectBar();
+    }
+    function clearUnlockSelection(){
+        _unlockSelected.clear();
+        document.querySelectorAll('#chapChipWrap .chap-chip.selected').forEach(b=>b.classList.remove('selected'));
+        renderUnlockSelectBar();
+    }
+    function renderUnlockSelectBar(){
+        const bar = document.getElementById('chapSelectBar');
+        if (!bar) return;
+        if (!_unlockSelected.size){ bar.innerHTML = ''; return; }
+        const arr = [..._unlockSelected].sort((a,b)=>a-b).map(_fmtChapNum);
+        bar.innerHTML =
+            `<span class="chap-select-info">Đã chọn <b>${arr.length}</b> chương: ${arr.slice(0,12).join(', ')}${arr.length>12?'...':''}</span>` +
+            `<button type="button" class="btn-mini" onclick="unlockSelectedChaps()"><i class="fa-solid fa-lock-open"></i> Mở khóa ${arr.length} chương</button>` +
+            `<button type="button" class="btn-mini ghost" onclick="clearUnlockSelection()">Xóa chọn</button>`;
+    }
+    function unlockSelectedChaps(){
+        const name = document.getElementById('vipUnlockComicInput').value.trim();
+        if (!name || !_unlockSelected.size) return;
+        const chap = [..._unlockSelected].sort((a,b)=>a-b).map(_fmtChapNum).join('; ');
+        fetch('/api/admin/vip/unlocks/add', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({name, chap})
+        }).then(r=>r.json()).then(d=>{
+            if (d.ok){
+                clearUnlockSelection();
+                renderVipUnlocks(d.unlocks);
+                loadUnlockChapPicker();
+                showResult('vipUnlockResult', true, `✓ Đã mở khóa ${d.added} chương của "${d.resolved_name || name}" — người free đọc được.`);
+            }
+            else showResult('vipUnlockResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipUnlockResult', false, 'Lỗi kết nối tới server.'));
+    }
+
+    // ── Cấp / thu hồi / kiểm tra VIP tài khoản ──
+    // ── Tìm UID theo username ──
+    function pickUser(uid, username){
+        document.getElementById('vipUidInput').value = uid;
+        document.getElementById('vipUserSearchResults').innerHTML = '';
+        showResult('vipAccountResult', true, `Đã chọn "${username}" — UID: ${uid}`);
+    }
+    function searchUser(){
+        const q = document.getElementById('vipSearchUserInput').value.trim();
+        const wrap = document.getElementById('vipUserSearchResults');
+        if (!q){ wrap.innerHTML = ''; return; }
+        wrap.innerHTML = '<span class="vip-empty">Đang tìm...</span>';
+        fetch('/api/admin/find_user?username=' + encodeURIComponent(q)).then(r=>r.json()).then(d=>{
+            if (!d.ok){ wrap.innerHTML = '<span class="vip-empty">'+(d.msg||'Lỗi tìm kiếm.')+'</span>'; return; }
+            if (!d.matches.length){ wrap.innerHTML = '<span class="vip-empty">Không tìm thấy username nào khớp.</span>'; return; }
+            wrap.innerHTML = d.matches.map(m => `
+                <div class="vip-tag" style="cursor:pointer" onclick="pickUser('${m.uid}','${m.username.replace(/'/g,"\\'")}')">
+                    <span>${m.username}${m.is_vip ? ' <i class="fa-solid fa-crown" style="color:var(--gold)"></i>' : ''}</span>
+                </div>`).join('');
+        }).catch(()=>{ wrap.innerHTML = '<span class="vip-empty">Lỗi kết nối tới server.</span>'; });
+    }
+
+    function getVipUid(){
+        const uid = document.getElementById('vipUidInput').value.trim();
+        if (!uid) showResult('vipAccountResult', false, 'Nhập UID tài khoản trước đã.');
+        return uid;
+    }
+    function grantVip(){
+        const uid = getVipUid(); if (!uid) return;
+        const tier = document.getElementById('vipTierSelect').value;
+        fetch('/api/admin/vip/grant', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({uid, tier})
+        }).then(r=>r.json()).then(d=>{
+            if (d.ok) showResult('vipAccountResult', true, '✓ Đã cấp gói "'+TIER_LABEL[tier]+'". '+fmtVipUntil(d.vip_until));
+            else showResult('vipAccountResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipAccountResult', false, 'Lỗi kết nối tới server.'));
+    }
+    function revokeVip(){
+        const uid = getVipUid(); if (!uid) return;
+        if (!confirm('Thu hồi VIP của tài khoản này?')) return;
+        fetch('/api/admin/vip/revoke', {
+            method:'POST', headers:{'Content-Type':'application/json'},
+            body: JSON.stringify({uid})
+        }).then(r=>r.json()).then(d=>{
+            if (d.ok) showResult('vipAccountResult', true, '✓ Đã thu hồi VIP.');
+            else showResult('vipAccountResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipAccountResult', false, 'Lỗi kết nối tới server.'));
+    }
+    function checkVip(){
+        const uid = getVipUid(); if (!uid) return;
+        fetch('/api/admin/vip/status?uid=' + encodeURIComponent(uid)).then(r=>r.json()).then(d=>{
+            if (d.ok) showResult('vipAccountResult', d.is_vip, (d.is_vip?'👑 VIP — ':'Thường — ') + fmtVipUntil(d.vip_until));
+            else showResult('vipAccountResult', false, d.msg || 'Lỗi không xác định.');
+        }).catch(()=> showResult('vipAccountResult', false, 'Lỗi kết nối tới server.'));
+    }
+
+    function toggleMenu(){const sb=document.getElementById('sidebar');const ov=document.getElementById('overlay');sb.classList.toggle('active');ov.style.display=sb.classList.contains('active')?'block':'none'}
+
+    function setStatus(icon,color,msg){
+        document.querySelector('#statusBar i').className='fa-solid '+icon;
+        document.querySelector('#statusBar i').style.color=color;
+        document.getElementById('statusText').textContent=msg;
+    }
+
+    function updateTitle(enabled){
+        const t=document.getElementById('maintTitle');
+        t.textContent = enabled ? '🔴 ĐANG BẬT' : '🟢 ĐANG TẮT';
+    }
+
+    const maintToggle = document.getElementById('maintToggle');
+    maintToggle.addEventListener('change', function(){
+        const enabled = this.checked;
+        const prev = !enabled;
+        updateTitle(enabled);
+        setStatus('spinner fa-spin','var(--cyan)','Đang cập nhật...');
+        fetch('/api/maintenance', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({enabled: enabled})
+        }).then(r=>r.json()).then(d=>{
+            if(d.status === 'success'){
+                setStatus('circle-check','var(--green)', enabled ? 'Đã BẬT chế độ bảo trì!' : 'Đã TẮT chế độ bảo trì!');
+            } else {
+                this.checked = prev; updateTitle(prev);
+                setStatus('circle-xmark','var(--accent)','Lỗi: ' + (d.message || 'không xác định'));
+            }
+        }).catch(()=>{
+            this.checked = prev; updateTitle(prev);
+            setStatus('circle-xmark','var(--accent)','Lỗi kết nối tới server!');
+        });
+    });
+
+    document.getElementById('saveBtn').addEventListener('click', function(){
+        const message = document.getElementById('maintMsg').value;
+        const enabled = maintToggle.checked;
+        setStatus('spinner fa-spin','var(--cyan)','Đang lưu...');
+        fetch('/api/maintenance', {
+            method: 'POST',
+            headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({enabled: enabled, message: message})
+        }).then(r=>r.json()).then(d=>{
+            if(d.status === 'success'){
+                setStatus('circle-check','var(--green)','Đã lưu thay đổi thành công!');
+            } else {
+                setStatus('circle-xmark','var(--accent)','Lỗi: ' + (d.message || 'không xác định'));
+            }
+        }).catch(()=>{
+            setStatus('circle-xmark','var(--accent)','Lỗi kết nối tới server!');
+        });
+    });
+</script>
+</body>
+</html>
